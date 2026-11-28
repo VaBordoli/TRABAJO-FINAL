@@ -405,17 +405,3 @@ html, body {
   cursor: pointer;
 }
 
-@media (max-width: 480px) {
-  .modal-notificacion {
-    padding: 18px;
-  }
-
-  .datos-notificacion {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .datos-notificacion dd {
-    margin-bottom: 10px;
-  }
-}
