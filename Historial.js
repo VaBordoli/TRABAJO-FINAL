@@ -92,10 +92,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const ordenadas = mediciones.slice().sort((primera, segunda) => {
-        const fechaPrimera = new Date(primera.dia_hora).getTime();
-        const fechaSegunda = new Date(segunda.dia_hora).getTime();
-        return fechaSegunda - fechaPrimera;
+      const ordenadas = mediciones.slice().sort((a, b) => {
+        const fechaA = new Date(a.dia_hora).getTime();
+        const fechaB = new Date(b.dia_hora).getTime();
+        return fechaB - fechaA;
       });
 
       ordenadas.forEach(agregarFila);
