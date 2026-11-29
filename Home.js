@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ['mensaje', notificacion.mensaje]
     ];
 
-    datosNotificacion.innerHTML = detalles.map(([etiqueta, valor]) => {
+    datosNotificacion.innerHTML = detalles.map(function ([etiqueta, valor]) {
       let texto;
       if (valor === null || valor === undefined || valor === '') {
         texto = '—';
@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!c) return;
     if (!confirm('¿Estás seguro de eliminar esta parcela?')) return;
     try {
-      await api('DELETE', `/api/campos/${c.id}`, { query: { id_usuario: idUsuario } });
+      await api('DELETE', `/api/campos/${c.id}`, { dAgregar: { id_usuario: idUsuario } });
       campos = await listarCampos();
       renderizarListaGrande();
       actualizarNotificaciones();

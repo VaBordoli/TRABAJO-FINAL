@@ -68,9 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
     humedad.textContent = formatearMedida(medidas.humedad, ' %');
     fila.append(humedad);
 
-    const corriente = document.createElement('td');
-    corriente.textContent = formatearMedida(medidas.conductividad, ' S');
-    fila.append(corriente);
+    const conductividad = document.createElement('td');
+    conductividad.textContent = formatearMedida(medidas.conductividad, ' S');
+    fila.append(conductividad);
 
     filas.append(fila);
   }
@@ -105,9 +105,9 @@ document.addEventListener('DOMContentLoaded', () => {
         estado.textContent = ordenadas.length + ' mediciones históricas';
       }
       contenedorTabla.hidden = false;
-    } catch (error) {
-      console.error(error);
-      estado.textContent = 'No se pudieron cargar las mediciones: ' + error.message;
+    } catch (problema) {
+      console.error(problema);
+      estado.textContent = 'No se pudieron cargar las mediciones: ' + problema.message;
     }
   }
 

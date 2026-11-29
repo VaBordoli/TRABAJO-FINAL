@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const ETIQUETAS_X = {
-    '25m': ['Hace 25 min', 'Hace 15 min', 'Hace 10 min', 'Hace 5 min', 'Ahora'],
+    '30m': ['Hace 30 min', 'Hace 20 min', 'Hace 10 min', 'Hace 5 min', 'Ahora'],
     '7d': ['Hace 7 días', 'Hace 5 días', 'Hace 3 días', 'Hace 24 horas', 'Hace 12 horas']
   };
 
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('titulo-informacion').textContent = `Campo “${nombreParcela}”`;
 
-  const estado = { tipo: 'temperatura', rango: '30s' };
+  const estado = { tipo: 'temperatura', rango: '30m' };
   let numeroPedido = 0;
   let rangos = null;
 
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function cargarDatos() {
     const mio = ++numeroPedido;
     try {
-      if (!MODO_PRUEBA && (!idCampo || !dispositivo)) {
+      if (!idCampo || !dispositivo) {
         throw new Error('No se recibió el ID del campo o del sensor para el gráfico');
       }
       if (!rangos && idCampo) rangos = await pedirRangos(idCampo);
@@ -205,7 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const limites = obtenerLimites();
       const hayLimites = limites.min !== null && limites.max !== null;
       const avisos = [];
-      if (MODO_PRUEBA) avisos.push('Modo de prueba: datos simulados');
       if (!hayLimites) avisos.push('No se pudieron cargar los límites; verificá el campo y la sesión');
       mensajeRangos.textContent = avisos.join(' | ');
       mensajeRangos.hidden = avisos.length === 0;
@@ -235,13 +234,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     grafico.data.labels = etiquetasX;
     grafico.data.datasets[0].data = valores;
-    grafico.data.datasets[1].data = etiquetasX.map(() => {
+    grafico.data.datasets[1].data = etiquetasX.map(function () {
       if (limites.max === null) {
         return null;
       }
       return limitar(limites.max);
     });
-    grafico.data.datasets[2].data = etiquetasX.map(() => {
+    grafico.data.datasets[2].data = etiquetasX.map(function () {
       if (limites.min === null) {
         return null;
       }

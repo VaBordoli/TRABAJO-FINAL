@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     try {
       const r = await api("POST", "/api/auth/registro", {
-        body: { email, nombredeusuario, contraseña }
+        dEnviar: { email, nombredeusuario, contraseña }
       });
       guardarSesion(r.id_usuario);
       window.location.href = PAGINAS.home;

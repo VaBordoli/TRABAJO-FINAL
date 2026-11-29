@@ -68,8 +68,8 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
     ['humedad-max', 'humedad', 'valormaximo'],
     ['temperatura-min', 'temperatura', 'valorminimo'],
     ['temperatura-max', 'temperatura', 'valormaximo'],
-    ['corriente-min', 'conductividad', 'valorminimo'],
-    ['corriente-max', 'conductividad', 'valormaximo']
+    ['conductividad-min', 'conductividad', 'valorminimo'],
+    ['conductividad-max', 'conductividad', 'valormaximo']
   ];
   try {
     const rangos = await pedirRangos(campo.id);
@@ -100,16 +100,16 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
     try {
       if (nuevoNombre !== campo.nombre) {
         await api('PUT', `/api/campos/${campo.id}`, {
-          query: { id_usuario: idUsuario },
-          body: { nombre: nuevoNombre }
+          dAgregar: { id_usuario: idUsuario },
+          dEnviar: { nombre: nuevoNombre }
         });
       }
       await api('PUT', `/api/campos/${campo.id}/valores-predeterminados`, {
-        query: { id_usuario: idUsuario },
-        body: {
+        dAgregar: { id_usuario: idUsuario },
+        dEnviar: {
           humedad: { valorminimo: leer('humedad-min'), valormaximo: leer('humedad-max') },
           temperatura: { valorminimo: leer('temperatura-min'), valormaximo: leer('temperatura-max') },
-          conductividad: { valorminimo: leer('corriente-min'), valormaximo: leer('corriente-max') }
+          conductividad: { valorminimo: leer('conductividad-min'), valormaximo: leer('conductividad-max') }
         }
       });
       irHome();

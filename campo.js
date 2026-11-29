@@ -21,11 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const datos = await pedirValorActual(dispositivo);
       mostrar('temperatura', datos.temperatura);
       mostrar('humedad', datos.humedad);
-      mostrar('corriente', datos.corriente);
+      mostrar('conductividad', datos.conductividad);
     } catch (error) {
       mostrar('temperatura', null);
       mostrar('humedad', null);
-      mostrar('corriente', null);
+      mostrar('conductividad', null);
       console.error(error);
     }
   }

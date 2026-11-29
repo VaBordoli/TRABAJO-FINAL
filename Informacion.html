@@ -10,7 +10,7 @@
     <div class="ventana">
         <div class="barra-titulo">
             <a href="Home.html" id="link-regresar" title="Regresar">
-                <button type="button" class="circulo" aria-label="Regresar">
+                <button type="button" class="circulo">
                               <img src="img/logo.png" alt="Logo ">
                       </header>
                  
@@ -29,13 +29,13 @@
                     </div>
 
                     <div class="grupo-toggle" id="toggle-rango">
-                        <button type="button" class="opcion activa" data-rango="30s">Últimos 30 s</button>
+                        <button type="button" class="opcion activa" data-rango="30m">Últimos 30 min</button>
                         <button type="button" class="opcion" data-rango="7d">7 días</button>
                     </div>
                 </div>
 
                 <div class="grafico-caja">
-                    <canvas id="grafico" role="img" aria-label="Gráfico de línea"></canvas>
+                    <canvas id="grafico"></canvas>
                     <p id="mensaje-grafico" class="mensaje" hidden></p>
                     <p id="mensaje-rangos" class="mensaje-rangos" hidden></p>
                 </div>

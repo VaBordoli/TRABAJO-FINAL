@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('cerrar-sesion').addEventListener('click', cerrarSesion);
 
   try {
-    const r = await api('GET', '/api/auth/perfil', { query: { id_usuario: idUsuario } });
+    const r = await api('GET', '/api/auth/perfil', { dAgregar: { id_usuario: idUsuario } });
     inputNombre.value = r.usuario.nombredeusuario || '';
     inputMail.value = r.usuario.email || '';
   } catch (err) {
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     try {
       await api('DELETE', '/api/auth/usuario', {
-        body: { id_usuario: idUsuario, contraseña: ingresada }
+        dEnviar: { id_usuario: idUsuario, contraseña: ingresada }
       });
       localStorage.removeItem(CLAVE_SESION);
       window.location.href = PAGINAS.bienvenida;

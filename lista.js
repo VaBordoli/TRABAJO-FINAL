@@ -53,11 +53,11 @@ form.addEventListener('submit', async (e) => {
     id_dispositivo: sensor,
     humedad: { valorminimo: leer('humedad-min'), valormaximo: leer('humedad-max') },
     temperatura: { valorminimo: leer('temperatura-min'), valormaximo: leer('temperatura-max') },
-    conductividad: { valorminimo: leer('corriente-min'), valormaximo: leer('corriente-max') }
+    conductividad: { valorminimo: leer('conductividad-min'), valormaximo: leer('conductividad-max') }
   };
 
   try {
-    await api('POST', '/api/campos', { body });
+    await api('POST', '/api/campos', { dEnviar: body });
     window.location.href = PAGINAS.home;
   } catch (err) {
     alert(err.message);
