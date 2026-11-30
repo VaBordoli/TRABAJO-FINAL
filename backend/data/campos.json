@@ -28,5 +28,11 @@
     "id_usuario": 4,
     "nombre": "hvhie",
     "id_dispositivo": "ubwcbie"
+  },
+  {
+    "id": 7,
+    "id_usuario": 5,
+    "nombre": "Pedro",
+    "id_dispositivo": "Pedro_1"
   }
 ]

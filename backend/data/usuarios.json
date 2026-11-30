@@ -16,5 +16,11 @@
     "email": "bcwbw@gmail.com",
     "nombredeusuario": "PECH",
     "contraseña": "scrypt$3d082b604a90fb3bc797ad42dcbf8e3b$371de2152d2178be1204d8df87f2043d41497ee75aa87d7baac6e2cbb397862ecb2c60558df8d43b6abfa452e42f52da9f4d37d830cb9e472c2777e767f45036"
+  },
+  {
+    "id_usuario": 5,
+    "email": "pedro@gmail.com",
+    "nombredeusuario": "pedro",
+    "contraseña": "scrypt$428f98610c91a275dd8c0ba545fda687$8a40ff36d2c74bddb6a6734de0725d4e190729d5a0aa0f35b89696cb6dd927cf1c0f79f57cba3c4b9b4e5d4aa1deea7160851b22dcb8e038baa3aa80b2de011e"
   }
 ]
