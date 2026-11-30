@@ -24,24 +24,48 @@ document.addEventListener('DOMContentLoaded', () => {
   let elementoFocoAnterior = null;
 
   function esc(t) {
-    return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
+  const texto = String(t);
+
+  const reemplazos = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  };
+
+  return texto.replace(/[&<>"']/g, function (simbolo) {
+    return reemplazos[simbolo];
+  });
+}
 
   function deseleccionar() {
-    document.querySelectorAll('.lista-grande .item-lista').forEach(i => i.classList.remove('seleccionado'));
-    primerosTres.forEach(b => b.classList.add('deshabilitado'));
+    const elementosLista = document.querySelectorAll('.lista-grande .item-lista');
+
+    for (let i = 0; i < elementosLista.length; i++) {
+      elementosLista[i].classList.remove('seleccionado');
+    }
+
+    for (let i = 0; i < primerosTres.length; i++) {
+      const boton = primerosTres[i];
+      boton.classList.add('deshabilitado');
+    }
   }
 
   function campoSeleccionado() {
-    const li = document.querySelector('.lista-grande .item-lista.seleccionado');
-    if (!li) {
+    const elementoSeleccionado = document.querySelector('.lista-grande .item-lista.seleccionado');
+    if (!elementoSeleccionado) {
       return null;
     }
 
-    const campo = campos.find(c => String(c.id) === li.dataset.id);
-    if (campo) {
-      return campo;
+    const idSeleccionado = elementoSeleccionado.dataset.id;
+    for (let i = 0; i < campos.length; i++) {
+      const campoActual = campos[i];
+      if (String(campoActual.id) === idSeleccionado) {
+        return campoActual;
+      }
     }
+
     return null;
   }
 
