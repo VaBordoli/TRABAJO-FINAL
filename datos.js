@@ -214,6 +214,9 @@ async function pedirHistorial(dispositivo, tipo, rango) {
 
     return { inicio: inicioTramo, fin: finTramo };
   });
+
+  console.log('Tramos calculados:', tramos);
+
   const sumas = Array(5).fill(0);
   const cuentas = Array(5).fill(0);
   datos.forEach(d => {
@@ -248,6 +251,8 @@ async function pedirHistorial(dispositivo, tipo, rango) {
     return null;
   });
 }
+
+console.log('Sumas:', s, 'Cuentas:', cuentas);
 
 async function pedirNotificaciones() {
   const r = await api('GET', '/api/notificaciones', { dAgregar: { id_usuario: obtenerIdUsuario() } });
