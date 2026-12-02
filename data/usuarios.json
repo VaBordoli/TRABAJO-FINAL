@@ -34,5 +34,11 @@
     "email": "kdnd@gmail.com",
     "nombredeusuario": "GG",
     "contraseña": "scrypt$1f82d5c011aee7247571761ac1fd0476$f94d2c656640f1cff1459893db2878c73cbd9f9faf7c1c060f4a66bffaad0e3ca6a4e4c0a5b9f0c5c1bf1c177cd17e348266da8bd8117c55710953b187e7800a"
+  },
+  {
+    "id_usuario": 8,
+    "email": "ddn@gmail.com",
+    "nombredeusuario": "nien",
+    "contraseña": "scrypt$fc1d8fbbf7425586a1736102ab3520e2$8fd883ecd1aed4af6808040de9548bb8e37860d2a63295c58c01371e2d75345d46c80daa93945255341fee18c7bb84d8e009a6d1f511162fa372482fd6127e03"
   }
 ]
