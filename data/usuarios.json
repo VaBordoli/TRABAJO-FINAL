@@ -22,5 +22,17 @@
     "email": "pedro@gmail.com",
     "nombredeusuario": "pedro",
     "contraseña": "scrypt$428f98610c91a275dd8c0ba545fda687$8a40ff36d2c74bddb6a6734de0725d4e190729d5a0aa0f35b89696cb6dd927cf1c0f79f57cba3c4b9b4e5d4aa1deea7160851b22dcb8e038baa3aa80b2de011e"
+  },
+  {
+    "id_usuario": 6,
+    "email": "vv@gmail.com",
+    "nombredeusuario": "bjfwbf",
+    "contraseña": "scrypt$08fa19d6d1072751c038a30455174644$1ac5cf30549e10b2bd2a54f5e660e347805417c744bc583cc6c8ca523a786962cd6e47328abd6b7fba82ec6958e55853bd012e755685e38d82699d8d4cf8b1e6"
+  },
+  {
+    "id_usuario": 7,
+    "email": "kdnd@gmail.com",
+    "nombredeusuario": "GG",
+    "contraseña": "scrypt$1f82d5c011aee7247571761ac1fd0476$f94d2c656640f1cff1459893db2878c73cbd9f9faf7c1c060f4a66bffaad0e3ca6a4e4c0a5b9f0c5c1bf1c177cd17e348266da8bd8117c55710953b187e7800a"
   }
 ]
