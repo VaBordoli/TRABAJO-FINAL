@@ -28,5 +28,11 @@
     "email": "GG@gmail.com",
     "nombredeusuario": "EMMM",
     "contraseña": "scrypt$652afab431a6260875570e218129fbe8$cdb9be726186a85cb64e8d67bb87692c526ab3c526d72f60f593ffe544ad314739cba21db3923622eeefc8f9ee2c848c98165a77fea7c80f52df7f8b459dc1b8"
+  },
+  {
+    "id_usuario": 7,
+    "email": "Laura@gmail.com",
+    "nombredeusuario": "Laura",
+    "contraseña": "scrypt$0c5c6232c08089163133735ccd094a1b$e834a5496e265b41e87d8591666b0ff79d4ec6fb911a905bfbcc8ad32cc035263aa34b1b14b01ba39b91690bb63ac7cac057ded9b4e81c0005e4e713de7173c0"
   }
 ]
