@@ -57,7 +57,19 @@ form.addEventListener('submit', async (e) => {
   };
 
   try {
-    await api('POST', '/api/campos', { dEnviar: body });
+    const respuesta = await fetch(API_URL + '/api/campos', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!respuesta.ok) {
+      const datosError = await respuesta.json();
+      throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+    }
+
     window.location.href = PAGINAS.home;
   } catch (err) {
     alert(err.message);

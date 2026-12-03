@@ -12,10 +12,24 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
     try {
-      const r = await api("POST", "/api/auth/login", {
-        dEnviar: { email_o_usuario: usuario, contraseña: contra }
+      const respuesta = await fetch(API_URL + "/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email_o_usuario: usuario,
+          contraseña: contra
+        })
       });
-      guardarSesion(r.id_usuario);
+
+      if (!respuesta.ok) {
+        const datosError = await respuesta.json();
+        throw new Error(datosError.message || "Error HTTP: " + respuesta.status);
+      }
+
+      const datos = await respuesta.json();
+      guardarSesion(datos.id_usuario);
       window.location.href = PAGINAS.home;
     } catch (err) {
       alert(err.message);

@@ -62,11 +62,21 @@ html, body {
 .pastilla {
   position: relative;
   width: 8.7%;
+  min-width: 6rem;
   height: 100%;
   border: 0;
   border-radius: 999px;
   background: #aaa6a6;
   cursor: pointer;
+  font-family: sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #000;
+}
+.texto-pastilla {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
 }
 .fila-pastillas {
   position: absolute;

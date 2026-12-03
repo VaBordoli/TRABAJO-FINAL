@@ -20,6 +20,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('titulo-informacion').textContent = `Campo “${nombreParcela}”`;
 
+  const botonCirculo = document.getElementById('boton-circulo');
+  if (botonCirculo) {
+    botonCirculo.addEventListener('click', function (evento) {
+      evento.preventDefault();
+
+      const nuevos = new URLSearchParams();
+      nuevos.set('id', idCampo);
+      nuevos.set('parcela', nombreParcela);
+      nuevos.set('dispositivo', dispositivo);
+      window.location.href = 'campo.html?' + nuevos.toString();
+    });
+  }
+
   const estado = { tipo: 'temperatura', rango: '30m' };
   let numeroPedido = 0;
   let rangos = null;
@@ -256,15 +269,4 @@ document.addEventListener('DOMContentLoaded', () => {
   dibujar(Array(5).fill(null));
   cargarDatos();
   if (INTERVALO_REFRESCO_MS > 0) setInterval(cargarDatos, INTERVALO_REFRESCO_MS);
-
-  const botonCirculo = document.getElementById('boton-circulo');
-  if (botonCirculo) {
-    botonCirculo.addEventListener('click', () => {
-      const nuevos = new URLSearchParams();
-      nuevos.set('id', idCampo);
-      nuevos.set('parcela', nombreParcela);
-      nuevos.set('dispositivo', dispositivo);
-      window.location.href = PAGINAS.campo + '?' + nuevos.toString();
-    });
-  }
 });

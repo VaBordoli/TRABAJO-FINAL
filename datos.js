@@ -65,36 +65,6 @@ function validarLimites() {
   return validos;
 }
 
-async function api(metodo, ruta, { dAgregar, dEnviar } = {}) {
-  let qs = '';
-  if (dAgregar) {
-    qs = '?' + new URLSearchParams(dAgregar).toString();
-  }
-  const opciones = { method: metodo, headers: {} };
-  if (dEnviar !== undefined) {
-    opciones.headers['Content-Type'] = 'application/json';
-    opciones.body = JSON.stringify(dEnviar);
-  }
-  let respuesta;
-  try {
-    respuesta = await fetch(API_URL + ruta + qs, opciones);
-  } catch (e) {
-    throw new Error('No se pudo conectar con el servidor');
-  }
-  let datos = null;
-  try {
-    datos = await respuesta.json();
-  } catch (e) {
-    console.error('La respuesta del servidor no tiene un formato JSON válido', e);
-  }
-  if (!respuesta.ok) {
-    const error = new Error((datos && datos.message) || 'Error HTTP ' + respuesta.status);
-    error.status = respuesta.status;
-    throw error;
-  }
-  return datos;
-}
-
 function guardarSesion(id) { 
   localStorage.setItem(CLAVE_SESION, String(id));
  }
@@ -142,47 +112,93 @@ function requerirSesion() {
 }
 
 async function cerrarSesion() {
-  try { await api('POST', '/api/auth/logout'); }
+  try {
+    const respuesta = await fetch(API_URL + '/api/auth/logout', {
+      method: 'POST'
+    });
+
+    if (!respuesta.ok) {
+      const datosError = await respuesta.json();
+      throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+    }
+  }
   catch (e) { console.error(e); }
   localStorage.removeItem(CLAVE_SESION);
   window.location.href = PAGINAS.bienvenida;
 }
 
 async function listarCampos() {
-  const r = await api('GET', '/api/campos', { dAgregar: { id_usuario: obtenerIdUsuario() } });
-  return r.campos;
-}
-async function pedirRangos(idCampo) {
-  try {
-    const r = await api('GET', `/api/campos/${idCampo}/valores-predeterminados`,
-      { dAgregar: { id_usuario: obtenerIdUsuario() } });
-    return r.valores;
-  } catch (e) {
-    if (e.status === 404) return null;
-    throw e;
+  const parametros = new URLSearchParams();
+  parametros.set('id_usuario', obtenerIdUsuario());
+
+  const respuesta = await fetch(API_URL + '/api/campos?' + parametros.toString());
+  if (!respuesta.ok) {
+    const datosError = await respuesta.json();
+    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
   }
+
+  const datos = await respuesta.json();
+  return datos.campos;
+}
+
+async function pedirRangos(idCampo) {
+  const parametros = new URLSearchParams();
+  parametros.set('id_usuario', obtenerIdUsuario());
+
+  const url = API_URL + `/api/campos/${idCampo}/valores-predeterminados?` + parametros.toString();
+  const respuesta = await fetch(url);
+
+  if (respuesta.status === 404) {
+    return null;
+  }
+  if (!respuesta.ok) {
+    const datosError = await respuesta.json();
+    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+  }
+
+  const datos = await respuesta.json();
+  return datos.valores;
 }
 
 async function pedirValorActual(dispositivo) {
-  try {
-    const r = await api('GET', `/api/sensores/${encodeURIComponent(dispositivo)}/ultimos-datos`,
-      { dAgregar: { id_usuario: obtenerIdUsuario() } });
-    const m = r.dato.medidas_tierras;
-    return { 
-      temperatura: m.temperatura, 
-      humedad: m.humedad, 
-      conductividad: m.conductividad
-     };
-  } catch (e) {
-    if (e.status === 404) return { temperatura: null, humedad: null, conductividad: null };
-    throw e;
+  const parametros = new URLSearchParams();
+  parametros.set('id_usuario', obtenerIdUsuario());
+
+  const ruta = `/api/sensores/${encodeURIComponent(dispositivo)}/ultimos-datos`;
+  const url = API_URL + ruta + '?' + parametros.toString();
+  const respuesta = await fetch(url);
+
+  if (respuesta.status === 404) {
+    return { temperatura: null, humedad: null, conductividad: null };
   }
+  if (!respuesta.ok) {
+    const datosError = await respuesta.json();
+    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+  }
+
+  const datos = await respuesta.json();
+  const medidas = datos.dato.medidas_tierras;
+  return {
+    temperatura: medidas.temperatura,
+    humedad: medidas.humedad,
+    conductividad: medidas.conductividad
+  };
 }
 
 async function pedirMedicionesHistoricas(dispositivo) {
-  const r = await api('GET', `/api/sensores/${encodeURIComponent(dispositivo)}/datos`,
-    { dAgregar: { id_usuario: obtenerIdUsuario() } });
-  return r.datos;
+  const parametros = new URLSearchParams();
+  parametros.set('id_usuario', obtenerIdUsuario());
+
+  const ruta = `/api/sensores/${encodeURIComponent(dispositivo)}/datos`;
+  const url = API_URL + ruta + '?' + parametros.toString();
+  const respuesta = await fetch(url);
+  if (!respuesta.ok) {
+    const datosError = await respuesta.json();
+    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+  }
+
+  const datos = await respuesta.json();
+  return datos.datos;
 }
 
 async function pedirHistorial(dispositivo, tipo, rango) {
@@ -255,8 +271,17 @@ async function pedirHistorial(dispositivo, tipo, rango) {
 console.log('Sumas:', s, 'Cuentas:', cuentas);
 
 async function pedirNotificaciones() {
-  const r = await api('GET', '/api/notificaciones', { dAgregar: { id_usuario: obtenerIdUsuario() } });
-  return r.notificaciones;
+  const parametros = new URLSearchParams();
+  parametros.set('id_usuario', obtenerIdUsuario());
+
+  const respuesta = await fetch(API_URL + '/api/notificaciones?' + parametros.toString());
+  if (!respuesta.ok) {
+    const datosError = await respuesta.json();
+    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+  }
+
+  const datos = await respuesta.json();
+  return datos.notificaciones;
 }
 
 function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }) {
@@ -279,15 +304,25 @@ function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }
       return;
     }
     try {
-      await api('PUT', '/api/auth/usuario', {
-        dEnviar: {
+      const respuesta = await fetch(API_URL + '/api/auth/usuario', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
           id_usuario: idUsuario,
           contraseñaActual: actual,
           dato: dato,
           nuevoValor: nuevo,
           confirmarValor: confirmar
-        }
+        })
       });
+
+      if (!respuesta.ok) {
+        const datosError = await respuesta.json();
+        throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+      }
+
       window.location.href = PAGINAS.home;
     } catch (err) {
       alert(err.message);

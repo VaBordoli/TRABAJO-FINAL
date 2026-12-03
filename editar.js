@@ -99,19 +99,48 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
 
     try {
       if (nuevoNombre !== campo.nombre) {
-        await api('PUT', `/api/campos/${campo.id}`, {
-          dAgregar: { id_usuario: idUsuario },
-          dEnviar: { nombre: nuevoNombre }
-        });
-      }
-      await api('PUT', `/api/campos/${campo.id}/valores-predeterminados`, {
-        dAgregar: { id_usuario: idUsuario },
-        dEnviar: {
-          humedad: { valorminimo: leer('humedad-min'), valormaximo: leer('humedad-max') },
-          temperatura: { valorminimo: leer('temperatura-min'), valormaximo: leer('temperatura-max') },
-          conductividad: { valorminimo: leer('conductividad-min'), valormaximo: leer('conductividad-max') }
+        const parametros = new URLSearchParams();
+        parametros.set('id_usuario', idUsuario);
+
+        const respuestaNombre = await fetch(
+          API_URL + `/api/campos/${campo.id}?` + parametros.toString(),
+          {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ nombre: nuevoNombre })
+          }
+        );
+
+        if (!respuestaNombre.ok) {
+          const datosError = await respuestaNombre.json();
+          throw new Error(datosError.message || 'Error HTTP: ' + respuestaNombre.status);
         }
-      });
+      }
+
+      const parametrosRangos = new URLSearchParams();
+      parametrosRangos.set('id_usuario', idUsuario);
+
+      const respuestaRangos = await fetch(
+        API_URL + `/api/campos/${campo.id}/valores-predeterminados?` + parametrosRangos.toString(),
+        {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            humedad: { valorminimo: leer('humedad-min'), valormaximo: leer('humedad-max') },
+            temperatura: { valorminimo: leer('temperatura-min'), valormaximo: leer('temperatura-max') },
+            conductividad: { valorminimo: leer('conductividad-min'), valormaximo: leer('conductividad-max') }
+          })
+        });
+
+      if (!respuestaRangos.ok) {
+        const datosError = await respuestaRangos.json();
+        throw new Error(datosError.message || 'Error HTTP: ' + respuestaRangos.status);
+      }
+
       irHome();
     } catch (err) {
       alert(err.message);

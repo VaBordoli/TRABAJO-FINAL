@@ -198,7 +198,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!c) return;
     if (!confirm('¿Estás seguro de eliminar esta parcela?')) return;
     try {
-      await api('DELETE', `/api/campos/${c.id}`, { dAgregar: { id_usuario: idUsuario } });
+      const parametros = new URLSearchParams();
+      parametros.set('id_usuario', idUsuario);
+
+      const respuesta = await fetch(
+        API_URL + `/api/campos/${c.id}?` + parametros.toString(),
+        {
+          method: 'DELETE'
+        }
+      );
+
+      if (!respuesta.ok) {
+        const datosError = await respuesta.json();
+        throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+      }
+
       campos = await listarCampos();
       renderizarListaGrande();
       actualizarNotificaciones();

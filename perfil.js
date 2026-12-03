@@ -18,9 +18,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('cerrar-sesion').addEventListener('click', cerrarSesion);
 
   try {
-    const r = await api('GET', '/api/auth/perfil', { dAgregar: { id_usuario: idUsuario } });
-    inputNombre.value = r.usuario.nombredeusuario || '';
-    inputMail.value = r.usuario.email || '';
+    const parametros = new URLSearchParams();
+    parametros.set('id_usuario', idUsuario);
+
+    const respuesta = await fetch(API_URL + '/api/auth/perfil?' + parametros.toString());
+    if (!respuesta.ok) {
+      const datosError = await respuesta.json();
+      const error = new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+      error.status = respuesta.status;
+      throw error;
+    }
+
+    const datos = await respuesta.json();
+    inputNombre.value = datos.usuario.nombredeusuario || '';
+    inputMail.value = datos.usuario.email || '';
   } catch (err) {
     alert(err.message);
     if (err.status === 404) cerrarSesion();
@@ -63,9 +74,24 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
     try {
-      await api('DELETE', '/api/auth/usuario', {
-        dEnviar: { id_usuario: idUsuario, contraseña: ingresada }
+      const respuesta = await fetch(API_URL + '/api/auth/usuario', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          id_usuario: idUsuario,
+          contraseña: ingresada
+        })
       });
+
+      if (!respuesta.ok) {
+        const datosError = await respuesta.json();
+        const error = new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+        error.status = respuesta.status;
+        throw error;
+      }
+
       localStorage.removeItem(CLAVE_SESION);
       window.location.href = PAGINAS.bienvenida;
     } catch (err) {

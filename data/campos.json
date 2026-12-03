@@ -38,19 +38,7 @@
   {
     "id": 8,
     "id_usuario": 6,
-    "nombre": "mfebk",
-    "id_dispositivo": "fkihi"
-  },
-  {
-    "id": 9,
-    "id_usuario": 7,
-    "nombre": "DDD",
+    "nombre": "Fran",
     "id_dispositivo": "sensor-123"
-  },
-  {
-    "id": 10,
-    "id_usuario": 8,
-    "nombre": "ddd",
-    "id_dispositivo": "sensor_123"
   }
 ]
