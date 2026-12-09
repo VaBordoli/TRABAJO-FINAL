@@ -1,10 +1,10 @@
 :root {
-  --color-fondo-ventana: #e8e8e8;
-  --color-barra-titulo: #a8a5a5;
-  --color-circulo: #d9d9d9;
+  --color-fondo-ventana: #BAD98E;
+  --color-barra-titulo: #94AE70;
+  --color-circulo: #BAD98E;
 
-  --color-campo-texto: #dcdcdc;
-  --color-texto: #000000;
+  --color-campo-texto: #98C35D;
+  --color-texto: black;
 
   --color-lista-fondo: #c4c4c4;
   --color-marca: #dcdcdc;

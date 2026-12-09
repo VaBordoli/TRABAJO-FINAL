@@ -46,5 +46,11 @@
     "id_usuario": 7,
     "nombre": "Laura",
     "id_dispositivo": "sensor_4"
+  },
+  {
+    "id": 10,
+    "id_usuario": 8,
+    "nombre": "SEEEE",
+    "id_dispositivo": "sensor-2"
   }
 ]
