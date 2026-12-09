@@ -1,169 +1,175 @@
 :root {
-    --color-fondo-ventana: #e8e8e8;
-    --color-barra-titulo: #a8a5a5;
-    --color-circulo: #d9d9d9;
-  
-    --color-campo-texto: #dcdcdc;
-    --color-texto: #000000;
-  
-    --color-lista-fondo: #c4c4c4;
-  }
-  
-  * {
-    box-sizing: border-box;
-  }
-  
-  html, body {
-    margin: 0;
-    height: 100%;
-    overflow: hidden; 
-  }
-  
-  .ventana {
-    width: 100%;
-    height: 100vh;
-    background: var(--color-fondo-ventana);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  
-  .barra-titulo {
-    background: var(--color-barra-titulo);
-    height: 6vh;
-    display: flex;
-    align-items: center;
-    padding: 0 2%;
-    flex-shrink: 0;
-  }
-  
-  .barra-titulo a {
-    display: flex;
-  }
-  
-  .circulo {
-    display: flex;
-   justify-content: center;  
-   align-items: center;
-   width: 2vw;
-   height: 2vw;
-    border-radius: 50%;
-    background: var(--color-circulo);
-    border: none;
-    padding: 0;
-    cursor: pointer;
-  }
-  
-  .circulo img{
-    width: 80%;       
-    height: auto;
-    display: block;
-  }
+  --color-fondo-ventana: #BAD98E;
+  --color-barra-titulo: #94AE70;
+  --color-circulo: #BAD98E;
 
-  .contenido {
-    flex: 1;
-    min-height: 0;
-    padding: 5% 6%;
-    display: flex;
-    flex-direction: column;
-    gap: 5vh;
-  }
-  
-  .campo-texto {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    align-self: center;
-    flex-shrink: 0;
-    width: 60%;
-    height: 9vh;
-    margin: -4vh 0 0;
-    padding: 0 3%;
-    background: var(--color-campo-texto);
-    font-family: sans-serif;
-    font-size: 4vh;
-    font-weight: 400;
-    color: var(--color-texto);
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  
-  .zona-grafico {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5vh;
-  }
-  
-  .controles {
-    flex-shrink: 0;
-    display: flex;
-    justify-content: space-between;
-  }
-  
-  .grupo-toggle {
-    display: inline-flex;
-    gap: 4px;
-    padding: 0.6vh;
-    background: var(--color-barra-titulo);
-    border-radius: 10px;
-  }
-  
-  .opcion {
-    border: none;
-    background: transparent;
-    padding: 0.6vh 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: sans-serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--color-texto);
-  }
-  
-  .opcion.activa {
-    background: var(--color-campo-texto);
-  }
-  
-  .grafico-caja {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    background: var(--color-lista-fondo);
-    border-radius: 6px;
-    padding: 1.5%;
-  }
-  
-  #grafico {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  
-  .mensaje {
-    position: absolute;
-    top: 0; right: 0; bottom: 0; left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    font-family: sans-serif;
-    font-weight: 600;
-    background: rgba(196, 196, 196, 0.9);
-    border-radius: 6px;
-  }
-  .mensaje[hidden] { display: none; }
+  --color-campo-texto: #98C35D;
+  --color-texto: #000000;
 
-  .mensaje-rangos {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    z-index: 1;
-    margin: 0;
-    padding: 0.4rem 0.6rem;
-    border-radius: 4px;
-    background: rgba(232, 232, 232, 0.9);
-    font: 600 0.75rem sans-serif;
-  }
-  .mensaje-rangos[hidden] { display: none; }
+  --color-lista-fondo: #472B2B;
+  --color-mensaje-fondo: #8A7968; 
+  --color-mensaje-rangos-fondo: rgba(232, 232, 232, 0.9); 
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; 
+}
+
+.ventana {
+  width: 100%;
+  height: 100vh;
+  background: var(--color-fondo-ventana);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.barra-titulo {
+  background: var(--color-barra-titulo);
+  height: 6vh;
+  display: flex;
+  align-items: center;
+  padding: 0 2%;
+  flex-shrink: 0;
+}
+
+.barra-titulo a {
+  display: flex;
+}
+
+.circulo {
+  display: flex;
+  justify-content: center;  
+  align-items: center;
+  width: 2vw;
+  height: 2vw;
+  border-radius: 50%;
+  background: var(--color-circulo);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.circulo img {
+  width: 80%;       
+  height: auto;
+  display: block;
+}
+
+.contenido {
+  flex: 1;
+  min-height: 0;
+  padding: 5% 6%;
+  display: flex;
+  flex-direction: column;
+  gap: 5vh;
+}
+
+.campo-texto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  flex-shrink: 0;
+  width: 60%;
+  height: 9vh;
+  margin: -4vh 0 0;
+  padding: 0 3%;
+  background: var(--color-campo-texto);
+  font-family: sans-serif;
+  font-size: 4vh;
+  font-weight: 400;
+  color: var(--color-texto);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.zona-grafico {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+}
+
+.controles {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.grupo-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.6vh;
+  background: var(--color-barra-titulo);
+  border-radius: 10px;
+}
+
+.opcion {
+  border: none;
+  background: transparent;
+  padding: 0.6vh 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.opcion.activa {
+  background: var(--color-campo-texto);
+}
+
+.grafico-caja {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--color-lista-fondo);
+  border-radius: 6px;
+  padding: 1.5%;
+}
+
+#grafico {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mensaje {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: sans-serif;
+  font-weight: 600;
+  background: var(--color-mensaje-fondo);
+  border-radius: 6px;
+}
+.mensaje[hidden] { 
+  display: none; 
+}
+
+.mensaje-rangos {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  background: var(--color-mensaje-rangos-fondo);
+  font: 600 0.75rem sans-serif;
+}
+.mensaje-rangos[hidden] { 
+  display: none; 
+}

@@ -6,16 +6,17 @@
   --color-campo-texto: #98C35D;
   --color-texto: black;
 
-  --color-lista-fondo: #c4c4c4;
-  --color-marca: #dcdcdc;
-  --color-marca-chica: #a8a5a5;
+  --color-lista-fondo: #472B2B;
+  --color-marca: #94AE70;
+  --color-marca-chica: #94AE70;
 
-  --color-linea-focus: #cfcfcf;
+  --color-linea-focus: #98C35D;
 
-  --color-boton-fondo: #c4c4c4;
-  --color-pildora: #dcdcdc;
-  --color-c-pildora: #a8a5a5;
-  --color-pildora-seleccion: #BCBCBC;
+  --color-texto-p: white;
+  --color-boton-fondo: #94AE70;
+  --color-pildora: #8A7968;
+  --color-c-pildora: #472B2B;
+  --color-pildora-seleccion: #8A7968;
 }
 
 * {
@@ -222,7 +223,11 @@ html, body {
 }
 
 .pildora {
- 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-texto-p);
+  font-family: sans-serif;
   font-size: 70%;
   width: 70%;
   height: 45%;

@@ -133,5 +133,50 @@
       "valorminimo": 4,
       "valormaximo": 6
     }
+  },
+  {
+    "id_campo": 11,
+    "humedad": {
+      "valorminimo": 1,
+      "valormaximo": 2
+    },
+    "temperatura": {
+      "valorminimo": 1,
+      "valormaximo": 2
+    },
+    "conductividad": {
+      "valorminimo": 1,
+      "valormaximo": 2
+    }
+  },
+  {
+    "id_campo": 12,
+    "humedad": {
+      "valorminimo": 1,
+      "valormaximo": 3
+    },
+    "temperatura": {
+      "valorminimo": 4,
+      "valormaximo": 5
+    },
+    "conductividad": {
+      "valorminimo": 3,
+      "valormaximo": 6
+    }
+  },
+  {
+    "id_campo": 13,
+    "humedad": {
+      "valorminimo": 12,
+      "valormaximo": 13
+    },
+    "temperatura": {
+      "valorminimo": 1,
+      "valormaximo": 4
+    },
+    "conductividad": {
+      "valorminimo": 1,
+      "valormaximo": 5
+    }
   }
 ]

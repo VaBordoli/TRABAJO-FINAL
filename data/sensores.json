@@ -1,4 +1,13 @@
-[ {
+[ 
+  {
+    "id_dispositivo": "sensor-2",
+    "dia_hora": "2026-12-09T18:40:00Z",
+    "medidas_tierras": {
+      "humedad": 35,
+      "temperatura": 22,
+      "conductividad": 10
+    }
+  },{
   "id_dispositivo": "sensor-2",
   "dia_hora": "2026-12-09T14:14:00Z",
   "medidas_tierras": {

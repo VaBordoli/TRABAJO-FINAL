@@ -46,5 +46,11 @@
     "email": "ramon@gmail.com",
     "nombredeusuario": "Luca",
     "contraseña": "scrypt$1aa2dbf2d80bca57d5e030caccab6123$b694f41a68a5f4ce83e46f58ce02a5d632c8fe2afd7e3268242675325c32abc527eff95c83699a42187e9f8e0282aa2112b425f66c926f38e68dbca849881e30"
+  },
+  {
+    "id_usuario": 10,
+    "email": "bura@gmail.com",
+    "nombredeusuario": "Bura",
+    "contraseña": "scrypt$1d82b9c2e40b24d5c9090c8293451985$ae32248a5c6884cbbf2d6fc6e1bb719098209dd7264575034483c0eac3cb8bc640b329619202f3a08c1d784fbbc45972a8511f6d6dd81af681521265d67a0bb4"
   }
 ]

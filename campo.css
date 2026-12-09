@@ -1,23 +1,42 @@
-* { box-sizing: border-box; margin: 0; }
+:root {
+  --color-fondo-ventana: #BAD98E;
+  --color-barra-titulo: #94AE70;
+  --color-circulo: #BAD98E;
+
+  --color-campo-texto: #98C35D;
+  --color-pastilla: #94AE70;
+  --color-texto-pastilla: white;
+  --color-pildora: #8A7968;
+  --color-punto: #472B2B;
+  --color-tarjeta: #472B2B;
+  --color-texto-tarjeta: white;
+  
+  --font-family-global: Arial, sans-serif;
+  --font-size-letra: min(3.3vw, 5.9vh);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
 
 html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-family-global);
 }
-
 
 .ventana {
   position: relative;
   width: 100vw;
   height: 100vh;
-  background: #e8e8e8;
-  --letra: min(3.3vw, 5.9vh);
+  background: var(--color-fondo-ventana);
+  --letra: var(--font-size-letra);
 }
 
 .barra-titulo {
-  background: #a8a5a5;
+  background: var(--color-barra-titulo);
   height: 6vh;
   display: flex;
   align-items: center;
@@ -37,8 +56,9 @@ html, body {
   padding: 0;
   overflow: hidden;
   cursor: pointer;
-  background: #fff;
+  background: var(--color-circulo);
 }
+
 .circulo img {
   width: 80%;
   height: auto;
@@ -51,7 +71,7 @@ html, body {
   top: 14.4%;
   width: 58.2%;
   height: 6.9%;
-  background: #d6d6d6;
+  background: var(--color-campo-texto);
   font-size: var(--letra);
   text-align: center;
   display: flex;
@@ -66,18 +86,16 @@ html, body {
   height: 100%;
   border: 0;
   border-radius: 999px;
-  background: #aaa6a6;
+  background: var(--color-pastilla);
   cursor: pointer;
   font-family: sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #000;
+  color: var(--color-texto-pastilla);
+ 
 }
-.texto-pastilla {
-  position: relative;
-  z-index: 1;
-  white-space: nowrap;
-}
+
+
 .fila-pastillas {
   position: absolute;
   top: 25.6%;
@@ -91,17 +109,22 @@ html, body {
 
 .riel {
   position: absolute;
-  left: 14%; top: 31%;
-  width: 52%; height: 38%;
+  left: 14%;
+  top: 31%;
+  width: 52%;
+  height: 38%;
   border-radius: 999px;
-  background: #d6d6d6;
+  background: var(--color-pildora);
 }
+
 .punto {
   position: absolute;
-  right: 10%; top: 31%;
-  width: 17%; height: 38%;
+  right: 10%;
+  top: 31%;
+  width: 17%;
+  height: 38%;
   border-radius: 50%;
-  background: #d6d6d6;
+  background: var(--color-punto);
 }
 
 .tarjeta {
@@ -110,19 +133,30 @@ html, body {
   width: 24%;
   height: 44%;
   border-radius: min(2.7vw, 4.8vh);
-  background: #aaa6a6;
+  background: var(--color-tarjeta);
   text-align: center;
   font-size: var(--letra);
+  color: var(--color-texto-tarjeta)
 }
-.tarjeta:nth-child(1) { left: 7.3%; }
-.tarjeta:nth-child(2) { left: 37.9%; }
-.tarjeta:nth-child(3) { left: 68.7%; }
+
+.tarjeta:nth-child(1) {
+  left: 7.3%;
+}
+
+.tarjeta:nth-child(2) {
+  left: 37.9%;
+}
+
+.tarjeta:nth-child(3) {
+  left: 68.7%;
+}
 
 .titulo {
   position: absolute;
   top: 4%;
   width: 100%;
 }
+
 .numero {
   position: absolute;
   top: 40%;
