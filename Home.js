@@ -14,8 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalNotificacion = document.getElementById('modal-notificacion');
   const datosNotificacion = document.getElementById('datos-notificacion');
   const botonesCerrarModal = [
-    document.getElementById('cerrar-modal-notificacion'),
-    document.getElementById('boton-cerrar-notificacion')
+    document.getElementById('cerrar-modal-notificacion')
   ];
 
   let campos = [];
@@ -102,9 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
     `Descartada: ${idUsuario}|${n.id_dispositivo}|${n.dia_hora}|${n.variable}|${n.mensaje}`;
 
   function renderizarNotificaciones() {
-    const nombres = {};
-    campos.forEach(c => { nombres[c.id_dispositivo] = c.nombre; });
-
     visibles = notificaciones
       .filter(n => !localStorage.getItem(claveDescarte(n)))
       .reverse();
@@ -115,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </li>
     `;
     visibles.forEach((n, i) => {
-      const nombre = nombres[n.id_dispositivo] || n.id_dispositivo;
+      const nombre = n.nombre_campo || n.id_dispositivo;
       html += `
         <li class="item-lista">
           <div class="marca"></div>
@@ -135,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function abrirDetalleNotificacion(notificacion) {
     const detalles = [
-      ['id_dispositivo', notificacion.id_dispositivo],
+      ['nombre_campo', notificacion.nombre_campo],
       ['dia_hora', notificacion.dia_hora],
       ['variable', notificacion.variable],
       ['valor', notificacion.valor],

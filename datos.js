@@ -271,17 +271,120 @@ async function pedirHistorial(dispositivo, tipo, rango) {
 console.log('Sumas:', s, 'Cuentas:', cuentas);
 
 async function pedirNotificaciones() {
-  const parametros = new URLSearchParams();
-  parametros.set('id_usuario', obtenerIdUsuario());
+  const rutas = [
+    'data/sensores.json',
+    'data/campos.json',
+    'data/valores-predeterminados.json',
+    'data/notificaciones.json'
+  ];
+  const respuestas = await Promise.all(rutas.map(function (ruta) {
+    return fetch(ruta, { cache: 'no-store' });
+  }));
 
-  const respuesta = await fetch(API_URL + '/api/notificaciones?' + parametros.toString());
-  if (!respuesta.ok) {
-    const datosError = await respuesta.json();
-    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+  for (let i = 0; i < respuestas.length; i++) {
+    if (!respuestas[i].ok) {
+      throw new Error('No se pudo leer ' + rutas[i] + ': HTTP ' + respuestas[i].status);
+    }
   }
 
-  const datos = await respuesta.json();
-  return datos.notificaciones;
+  const [datosSensores, datosCampos, datosRangos, datosGuardados] = await Promise.all(
+    respuestas.map(function (respuesta) {
+      return respuesta.json();
+    })
+  );
+  const idUsuario = obtenerIdUsuario();
+  const camposUsuario = datosCampos.filter(function (campo) {
+    return String(campo.id_usuario) === String(idUsuario);
+  });
+  const notificaciones = [];
+  const clavesExistentes = new Set();
+
+  function buscarCampoDeNotificacion(notificacion) {
+    if (notificacion.id_campo !== undefined) {
+      return camposUsuario.find(function (campo) {
+        return String(campo.id) === String(notificacion.id_campo);
+      });
+    }
+    return camposUsuario.find(function (campo) {
+      return campo.id_dispositivo === notificacion.id_dispositivo;
+    });
+  }
+
+  datosGuardados.forEach(function (notificacion) {
+    const campo = buscarCampoDeNotificacion(notificacion);
+    if (!campo) return;
+
+    const clave = JSON.stringify([
+      campo.id,
+      notificacion.dia_hora,
+      notificacion.variable
+    ]);
+    clavesExistentes.add(clave);
+    notificaciones.push(Object.assign({}, notificacion, {
+      id_campo: campo.id,
+      id_usuario: campo.id_usuario,
+      nombre_campo: campo.nombre
+    }));
+  });
+
+  const mensajes = {
+    humedad: {
+      bajo: 'La humedad se encuentra bajo los valores mínimos',
+      alto: 'La humedad se encuentra por encima de los valores máximos'
+    },
+    temperatura: {
+      bajo: 'La temperatura se encuentra bajo los valores mínimos',
+      alto: 'La temperatura se encuentra por encima de los valores máximos'
+    },
+    conductividad: {
+      bajo: 'La conductividad eléctrica se encuentra bajo los valores mínimos',
+      alto: 'La conductividad se encuentra por encima de los valores máximos'
+    }
+  };
+
+  camposUsuario.forEach(function (campo) {
+    const rangos = datosRangos.find(function (rango) {
+      return String(rango.id_campo) === String(campo.id);
+    });
+    if (!rangos) return;
+
+    let ultimaMedicion = null;
+    datosSensores.forEach(function (medicion) {
+      if (medicion.id_dispositivo !== campo.id_dispositivo) return;
+      if (!Number.isFinite(Date.parse(medicion.dia_hora))) return;
+      if (!ultimaMedicion ||
+          Date.parse(medicion.dia_hora) > Date.parse(ultimaMedicion.dia_hora)) {
+        ultimaMedicion = medicion;
+      }
+    });
+    if (!ultimaMedicion) return;
+
+    ['humedad', 'temperatura', 'conductividad'].forEach(function (variable) {
+      const rango = rangos[variable];
+      const valor = ultimaMedicion.medidas_tierras[variable];
+      const lado = valor < rango.valorminimo ? 'bajo' :
+        valor > rango.valormaximo ? 'alto' : null;
+      if (!lado) return;
+
+      const clave = JSON.stringify([campo.id, ultimaMedicion.dia_hora, variable]);
+      if (clavesExistentes.has(clave)) return;
+      clavesExistentes.add(clave);
+
+      notificaciones.push({
+        id: clave,
+        id_campo: campo.id,
+        id_usuario: campo.id_usuario,
+        nombre_campo: campo.nombre,
+        id_dispositivo: campo.id_dispositivo,
+        dia_hora: ultimaMedicion.dia_hora,
+        variable: variable,
+        valor: valor,
+        mensaje: mensajes[variable][lado]
+      });
+    });
+  });
+
+  return notificaciones;
 }
 
 function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }) {

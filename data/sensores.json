@@ -1,4 +1,4 @@
-[ 
+[
   {
     "id_dispositivo": "sensor-2",
     "dia_hora": "2026-12-09T18:40:00Z",
@@ -7,15 +7,70 @@
       "temperatura": 22,
       "conductividad": 10
     }
-  },{
-  "id_dispositivo": "sensor-2",
-  "dia_hora": "2026-12-09T14:14:00Z",
-  "medidas_tierras": {
-    "humedad": 35,
-    "temperatura": 22,
-    "conductividad": 10
-  }
-},
+  },
+  {
+    "id_dispositivo": "sensor-2",
+    "dia_hora": "2026-12-09T14:14:00Z",
+    "medidas_tierras": {
+      "humedad": 35,
+      "temperatura": 22,
+      "conductividad": 10
+    }
+  },
+  {
+    "id_dispositivo": "sensor-4",
+    "dia_hora": "2026-12-03T21:13:00Z",
+    "medidas_tierras": {
+      "humedad": 0,
+      "temperatura": 0,
+      "conductividad": 4
+    }
+  },
+  {
+    "id_dispositivo": "sensor-4",
+    "dia_hora": "2026-12-03T21:11:00Z",
+    "medidas_tierras": {
+      "humedad": 50,
+      "temperatura": 39,
+      "conductividad": 4
+    }
+  },
+  {
+    "id_dispositivo": "sensor_4",
+    "dia_hora": "2026-12-03T20:37:00Z",
+    "medidas_tierras": {
+      "humedad": 50,
+      "temperatura": 39,
+      "conductividad": 4
+    }
+  },
+  {
+    "id_dispositivo": "sensor_4",
+    "dia_hora": "2026-12-03T15:35:00Z",
+    "medidas_tierras": {
+      "humedad": 10,
+      "temperatura": 20,
+      "conductividad": 4
+    }
+  },
+  {
+    "id_dispositivo": "sensor_4",
+    "dia_hora": "2026-12-03T15:25:10Z",
+    "medidas_tierras": {
+      "humedad": 80,
+      "temperatura": 5,
+      "conductividad": 4
+    }
+  },
+  {
+    "id_dispositivo": "sensor_4",
+    "dia_hora": "2026-12-03T10:58:10Z",
+    "medidas_tierras": {
+      "humedad": 75,
+      "temperatura": 24,
+      "conductividad": 4
+    }
+  },
   {
     "id_dispositivo": "sensor_123",
     "dia_hora": "2026-12-02T11:24:00Z",
@@ -24,7 +79,17 @@
       "temperatura": 22,
       "conductividad": 10
     }
-  },{
+  },
+  {
+    "id_dispositivo": "sensor_4",
+    "dia_hora": "2026-12-02T10:58:10Z",
+    "medidas_tierras": {
+      "humedad": 65,
+      "temperatura": 31,
+      "conductividad": 4
+    }
+  },
+  {
     "id_dispositivo": "sensor_123",
     "dia_hora": "2026-12-02T10:22:00Z",
     "medidas_tierras": {
@@ -41,13 +106,41 @@
       "temperatura": 20,
       "conductividad": 9
     }
-  }, {
+  },
+  {
+    "id_dispositivo": "sensor_4",
+    "dia_hora": "2026-12-01T10:58:10Z",
+    "medidas_tierras": {
+      "humedad": 80,
+      "temperatura": 5,
+      "conductividad": 4
+    }
+  },
+  {
     "id_dispositivo": "sensor_123",
     "dia_hora": "2026-12-01T10:22:00Z",
     "medidas_tierras": {
       "humedad": 20,
       "temperatura": 15,
       "conductividad": 5
+    }
+  },
+  {
+    "id_dispositivo": "sensor_4",
+    "dia_hora": "2026-11-30T10:58:10Z",
+    "medidas_tierras": {
+      "humedad": 60,
+      "temperatura": 22,
+      "conductividad": 4
+    }
+  },
+  {
+    "id_dispositivo": "sensor_4",
+    "dia_hora": "2026-11-28T10:58:10Z",
+    "medidas_tierras": {
+      "humedad": 40,
+      "temperatura": 15,
+      "conductividad": 4
     }
   }
 ]

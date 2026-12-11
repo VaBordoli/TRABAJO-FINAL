@@ -123,30 +123,30 @@
     "id_campo": 10,
     "humedad": {
       "valorminimo": 3,
-      "valormaximo": 68
+      "valormaximo": 6
     },
     "temperatura": {
-      "valorminimo": 5,
-      "valormaximo": 7
+      "valorminimo": 4,
+      "valormaximo": 4
     },
     "conductividad": {
       "valorminimo": 4,
-      "valormaximo": 6
+      "valormaximo": 4
     }
   },
   {
     "id_campo": 11,
     "humedad": {
-      "valorminimo": 1,
-      "valormaximo": 2
+      "valorminimo": 3,
+      "valormaximo": 8
     },
     "temperatura": {
-      "valorminimo": 1,
-      "valormaximo": 2
+      "valorminimo": 8,
+      "valormaximo": 9
     },
     "conductividad": {
       "valorminimo": 1,
-      "valormaximo": 2
+      "valormaximo": 9
     }
   },
   {
