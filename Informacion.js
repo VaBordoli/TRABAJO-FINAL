@@ -40,6 +40,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('grafico');
   const mensaje = document.getElementById('mensaje-grafico');
   const mensajeRangos = document.getElementById('mensaje-rangos');
+  const estilosGlobales = getComputedStyle(document.documentElement);
+  const colorFondoGrafico = estilosGlobales.getPropertyValue('--color-lista-fondo').trim();
+  const colorTextoGrafico = estilosGlobales.getPropertyValue('--color-texto-grafico').trim();
+  const colorRejillaGrafico = estilosGlobales.getPropertyValue('--color-rejilla-grafico').trim();
+  const colorLineaGrafico = estilosGlobales.getPropertyValue('--color-linea-grafico').trim();
+  const colorLimiteMinimo = estilosGlobales.getPropertyValue('--color-limite-minimo').trim();
+  const colorLimiteMaximo = estilosGlobales.getPropertyValue('--color-limite-maximo').trim();
   if (typeof Chart === 'undefined') {
     mensaje.textContent = 'No se pudo cargar Chart.js. Revisá la conexión a Internet.';
     mensaje.hidden = false;
@@ -86,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!chart.chartArea) return;
       const { ctx, chartArea } = chart;
       ctx.save();
-      ctx.fillStyle = '#a8a5a5';
+      ctx.fillStyle = colorFondoGrafico;
       ctx.fillRect(
         chartArea.left,
         chartArea.top,
@@ -118,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const x = chartArea.right + 5;
         ctx.fillStyle = dataset.borderColor;
         ctx.fillRect(x, y - 9, 40, 18);
-        ctx.fillStyle = '#fff';
+        ctx.fillStyle = colorFondoGrafico;
         ctx.fillText(dataset.label, x + 20, y);
       });
 
@@ -134,8 +141,12 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           label: 'Medición',
           data: Array(5).fill(null),
-          borderColor: '#000',
-          backgroundColor: '#000',
+          borderColor: colorLineaGrafico,
+          backgroundColor: colorLineaGrafico,
+          pointBackgroundColor: colorTextoGrafico,
+          pointBorderColor: colorTextoGrafico,
+          pointHoverBackgroundColor: colorTextoGrafico,
+          pointHoverBorderColor: colorTextoGrafico,
           borderWidth: 2.5,
           pointRadius: 5,
           pointHoverRadius: 6,
@@ -145,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           label: 'Max',
           data: [],
-          borderColor: '#e53935',
+          borderColor: colorLimiteMaximo,
           borderDash: [6, 4],
           borderWidth: 2,
           pointRadius: 0,
@@ -154,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           label: 'Min',
           data: [],
-          borderColor: '#1e88e5',
+          borderColor: colorLimiteMinimo,
           borderDash: [6, 4],
           borderWidth: 2,
           pointRadius: 0,
@@ -170,9 +181,9 @@ document.addEventListener('DOMContentLoaded', () => {
       layout: { padding: { top: 8, right: 52, bottom: 0, left: 8 } },
       scales: {
         x: {
-          grid: { color: '#c4c4c4', lineWidth: 2 },
+          grid: { color: colorRejillaGrafico, lineWidth: 2 },
           ticks: {
-            color: '#000',
+            color: colorTextoGrafico,
             font: { family: 'sans-serif', size: 13, weight: '600' },
             maxRotation: 0,
             autoSkip: false
@@ -181,9 +192,9 @@ document.addEventListener('DOMContentLoaded', () => {
         y: {
           min: 0,
           max: 40,
-          grid: { color: '#c4c4c4', lineWidth: 2 },
+          grid: { color: colorRejillaGrafico, lineWidth: 2 },
           ticks: {
-            color: '#000',
+            color: colorTextoGrafico,
             font: { family: 'sans-serif', size: 13, weight: '600' },
             stepSize: 10,
             callback: valor => `${valor}${ESCALAS[estado.tipo].unidad}`
@@ -193,6 +204,9 @@ document.addEventListener('DOMContentLoaded', () => {
       plugins: {
         legend: { display: false },
         tooltip: {
+          backgroundColor: colorFondoGrafico,
+          titleColor: colorTextoGrafico,
+          bodyColor: colorTextoGrafico,
           filter: contexto => contexto.datasetIndex === 0,
           callbacks: {
             label(contexto) {

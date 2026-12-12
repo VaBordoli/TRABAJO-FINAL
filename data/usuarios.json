@@ -58,5 +58,11 @@
     "email": "adina@gmail.com",
     "nombredeusuario": "Adina",
     "contraseña": "scrypt$d149b1b15ed463cb0b72de8a895dabe9$ae12e6107a6c934130309e17c2011a406c4afed0c7893b23ad6a9085f7987410392810a3e299905e211cdd2aa18d46456accbd28717e7b4472a80f998e374305"
+  },
+  {
+    "id_usuario": 12,
+    "email": "hola@gmail.com",
+    "nombredeusuario": "hola",
+    "contraseña": "scrypt$72a6e262519182ca87c21c07afd506ea$48b4d9bc46240a92a7f86aaefcc999be7f40d400e243f1115b74ab4389fe41c725c44e3662fbac2f464fd3b69d21b4df0e7a078263ad32756bf3fb00e6917e12"
   }
 ]

@@ -5,6 +5,11 @@
 
   --color-campo-texto: #98C35D;
   --color-texto: #000000;
+  --color-texto-grafico: #FFFFFF;
+  --color-rejilla-grafico: rgba(255, 255, 255, 0.3);
+  --color-linea-grafico: #98C35D;
+  --color-limite-minimo: #BAD98E;
+  --color-limite-maximo: #94AE70;
 
   --color-lista-fondo: #472B2B;
   --color-mensaje-fondo: #8A7968; 
@@ -108,7 +113,7 @@ html, body {
   display: inline-flex;
   gap: 4px;
   padding: 0.6vh;
-  background: var(--color-barra-titulo);
+  background: var(--color-lista-fondo);
   border-radius: 10px;
 }
 
@@ -121,11 +126,12 @@ html, body {
   font-family: sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--color-texto);
+  color: var(--color-texto-grafico);
 }
 
 .opcion.activa {
   background: var(--color-campo-texto);
+  color: var(--color-lista-fondo);
 }
 
 .grafico-caja {

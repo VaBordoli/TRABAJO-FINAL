@@ -193,5 +193,20 @@
       "valorminimo": 1,
       "valormaximo": 4
     }
+  },
+  {
+    "id_campo": 15,
+    "humedad": {
+      "valorminimo": 2,
+      "valormaximo": 5
+    },
+    "temperatura": {
+      "valorminimo": 7,
+      "valormaximo": 8
+    },
+    "conductividad": {
+      "valorminimo": 2,
+      "valormaximo": 8
+    }
   }
 ]
