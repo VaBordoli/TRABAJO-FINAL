@@ -52,5 +52,11 @@
     "email": "bura@gmail.com",
     "nombredeusuario": "Bura",
     "contraseña": "scrypt$1d82b9c2e40b24d5c9090c8293451985$ae32248a5c6884cbbf2d6fc6e1bb719098209dd7264575034483c0eac3cb8bc640b329619202f3a08c1d784fbbc45972a8511f6d6dd81af681521265d67a0bb4"
+  },
+  {
+    "id_usuario": 11,
+    "email": "adina@gmail.com",
+    "nombredeusuario": "Adina",
+    "contraseña": "scrypt$d149b1b15ed463cb0b72de8a895dabe9$ae12e6107a6c934130309e17c2011a406c4afed0c7893b23ad6a9085f7987410392810a3e299905e211cdd2aa18d46456accbd28717e7b4472a80f998e374305"
   }
 ]

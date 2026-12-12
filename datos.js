@@ -268,8 +268,6 @@ async function pedirHistorial(dispositivo, tipo, rango) {
   });
 }
 
-console.log('Sumas:', s, 'Cuentas:', cuentas);
-
 async function pedirNotificaciones() {
   const rutas = [
     'data/sensores.json',

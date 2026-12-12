@@ -1,23 +1,23 @@
 :root {
-  --color-fondo-ventana: #e8e8e8;
-  --color-barra-titulo: #a8a5a5;
-  --color-circulo: #d9d9d9;
+  --color-fondo-ventana: #BAD98E;
+  --color-barra-titulo: #94AE70;
+  --color-circulo: #BAD98E;
 
-  --color-campo-texto: #dcdcdc;
+  --color-campo-texto: #98C35D;
   --color-texto: #000000;
 
-  --color-lista-fondo: #c4c4c4;
-  --color-marca: #dcdcdc;
-  --color-marca-chica: #a8a5a5;
+  --color-lista-fondo: #472B2B;
+  --color-marca: #94AE70;
+  --color-marca-chica: #BAD98E;
 
-  --color-linea-focus: #cfcfcf;
+  --color-linea-focus: #94AE70;
 
-  --color-boton-fondo: #c4c4c4;
-  --color-pildora: #dcdcdc;
-  --color-c-pildora: #a8a5a5;
-  --color-pildora-seleccion: #BCBCBC;
+  --color-boton-fondo: #94AE70;
+  --color-pildora: #98C35D;
+  --color-c-pildora: #472B2B;
+  --color-pildora-seleccion: #8A7968;
 
-  --color-modal: #7a7a7a;
+  --color-modal: #472B2B;
 }
 
 * {
@@ -217,7 +217,7 @@ html, body {
 
 .modal-consigna {
   margin: 0;
-  background: #ffffff;
+  background: var(--color-campo-texto);
   padding: 0.6vh 1.2%;
   font-family: sans-serif;
   font-size: 2.4vh;
@@ -297,7 +297,7 @@ input[type="password"]::-webkit-caps-lock-indicator {
 }
 
 .boton-visibilidad-perfil:focus-visible {
-  outline: 2px solid #444;
+  outline: 2px solid var(--color-linea-focus);
 }
 
 .modal-mensaje {

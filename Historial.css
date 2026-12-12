@@ -1,10 +1,10 @@
 :root {
-  --color-fondo-ventana: #e8e8e8;
-  --color-barra-titulo: #a8a5a5;
-  --color-circulo: #d9d9d9;
-  --color-campo-texto: #d6d6d6;
-  --color-lista-fondo: #c4c4c4;
-  --color-tarjeta: #aaa6a6;
+  --color-fondo-ventana: #BAD98E;
+  --color-barra-titulo: #94AE70;
+  --color-circulo: #BAD98E;
+  --color-campo-texto: #98C35D;
+  --color-lista-fondo: #98C35D;
+  --color-tarjeta: #94AE70;
   --color-texto: #000000;
 }
 
@@ -46,7 +46,7 @@ html, body {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--color-circulo);
   cursor: pointer;
 }
 
@@ -137,10 +137,10 @@ html, body {
 }
 
 .tabla-historial tbody tr:nth-child(even) {
-  background: #d6d6d6;
+  background: var(--color-fondo-ventana);
 }
 
 .tabla-historial tbody tr:hover {
-  background: #e8e8e8;
+  background: var(--color-barra-titulo);
 }
 
