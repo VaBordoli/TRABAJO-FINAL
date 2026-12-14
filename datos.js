@@ -12,8 +12,6 @@ const PAGINAS = {
   agregar: 'lista.html'
 };
 
-// Validacion de los valores minimos y maximos de cada variable.
-// La usan las paginas de agregar (lista.html) y editar (editar.html).
 function validarLimites() {
   const rangos = [
     { nombre: 'Humedad', minimo: 'humedad-min', maximo: 'humedad-max' },
@@ -67,8 +65,6 @@ function validarLimites() {
   return validos;
 }
 
-// Los inputs de numeros muestran el valor con su unidad (%, °C, S)
-// y no dejan escribir letras.
 function valorNumerico(input) {
   const n = parseInt(input.value.replace(/\D/g, ''), 10);
   if (isNaN(n)) {
@@ -126,7 +122,6 @@ function requerirSesion() {
   return id;
 }
 
-// Boton con icono para mostrar u ocultar la contraseña.
 function configurarVisibilidadContrasena(idEntrada, idBoton) {
   const entrada = document.getElementById(idEntrada);
   const boton = document.getElementById(idBoton);
@@ -182,7 +177,6 @@ async function pedirRangos(idCampo) {
     const datos = await pedir(url);
     return datos.valores;
   } catch (e) {
-    // El campo todavia no tiene rangos guardados.
     return null;
   }
 }
@@ -194,7 +188,6 @@ async function pedirValorActual(dispositivo) {
     const datos = await pedir(url);
     return datos.dato.medidas_tierras;
   } catch (e) {
-    // Si el sensor todavia no mando nada, mostramos los valores vacios.
     return { temperatura: null, humedad: null, conductividad: null };
   }
 }
@@ -206,8 +199,6 @@ async function pedirMedicionesHistoricas(dispositivo) {
   return datos.datos;
 }
 
-// Devuelve 5 valores para el grafico: promedio de cada quinto
-// del periodo elegido (ultimos 30 minutos o ultimos 7 dias).
 async function pedirHistorial(dispositivo, tipo, rango) {
   const datos = await pedirMedicionesHistoricas(dispositivo);
   const duraciones = {
@@ -244,14 +235,12 @@ async function pedirHistorial(dispositivo, tipo, rango) {
   return valores;
 }
 
-// Trae las notificaciones del usuario desde el servidor.
 async function pedirNotificaciones() {
   const url = API_URL + '/api/notificaciones?id_usuario=' + obtenerIdUsuario();
   const datos = await pedir(url);
   return datos.notificaciones;
 }
 
-// Paginas de editar usuario (nombre, mail o contraseña).
 function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }) {
   const idUsuario = requerirSesion();
   if (!idUsuario) return;

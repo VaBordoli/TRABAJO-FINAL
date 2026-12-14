@@ -46,7 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  // Botones de temperatura/humedad y de 30 min/7 dias.
   function activarToggle(idContenedor, atributo, clave) {
     const botones = document.querySelectorAll('#' + idContenedor + ' .opcion');
     botones.forEach(boton => {

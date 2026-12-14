@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const inputMail = document.getElementById('mail-usuario');
   const inputContra = document.getElementById('contra-usuario');
 
-  // Los datos se muestran solo para lectura; se editan en otras paginas.
   inputNombre.readOnly = true;
   inputMail.readOnly = true;
   inputContra.readOnly = true;
@@ -26,7 +25,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     alert(err.message);
   }
 
-  // Modal para eliminar la cuenta.
   const modal = document.getElementById('modal-eliminar');
   const inputConfirmar = document.getElementById('contra-confirmar');
   const restablecerVisibilidad = configurarVisibilidadContrasena(

@@ -81,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!listaGrande.contains(e.target)) deseleccionar();
   });
 
-  // Guardamos las notificaciones ocultas para que no vuelvan a aparecer.
   function claveDescarte(n) {
     return 'oculta:' + idUsuario + '|' + n.id_dispositivo + '|' + n.dia_hora + '|' + n.variable;
   }

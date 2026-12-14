@@ -1,13 +1,9 @@
-/* Estilos compartidos por todas las paginas de Earth-Grid.
-   Aca van solo las reglas que son iguales en todo el proyecto;
-   cada pagina tiene ademas su propio CSS para lo suyo. */
-
 :root {
-  --color-fondo: #BAD98E;      /* verde claro de fondo */
-  --color-barra: #94AE70;      /* verde de la barra superior y los botones */
-  --color-acento: #98C35D;     /* verde de los titulos y las lineas */
-  --color-pildora: #8A7968;    /* marron claro de las pastillas */
-  --color-panel: #472B2B;      /* marron oscuro de paneles y tarjetas */
+  --color-fondo: #BAD98E;
+  --color-barra: #94AE70;
+  --color-acento: #98C35D;
+  --color-pildora: #8A7968;
+  --color-panel: #472B2B;
   --color-texto: #000000;
   --color-texto-claro: #FFFFFF;
   --color-error: #B3261E;

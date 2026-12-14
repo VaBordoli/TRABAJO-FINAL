@@ -79,7 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Las mostramos de la mas nueva a la mas vieja.
       mediciones.sort((a, b) => new Date(b.dia_hora) - new Date(a.dia_hora));
 
       mediciones.forEach(agregarFila);

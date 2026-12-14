@@ -37,7 +37,6 @@ configurarCamposNumericos();
   inputSensor.value = campo.id_dispositivo;
   inputSensor.readOnly = true;
 
-  // Cargamos los rangos guardados de este campo.
   const IDS_RANGOS = [
     ['humedad-min', 'humedad', 'valorminimo'],
     ['humedad-max', 'humedad', 'valormaximo'],
@@ -73,7 +72,6 @@ configurarCamposNumericos();
     const leer = (id) => valorNumerico(document.getElementById(id));
 
     try {
-      // Si cambió el nombre, lo actualizamos.
       if (nuevoNombre !== campo.nombre) {
         const respuestaNombre = await fetch(
           API_URL + '/api/campos/' + campo.id + '?id_usuario=' + idUsuario,
@@ -91,7 +89,6 @@ configurarCamposNumericos();
         }
       }
 
-      // Guardamos los rangos.
       const respuestaRangos = await fetch(
         API_URL + '/api/campos/' + campo.id + '/valores-predeterminados?id_usuario=' + idUsuario,
         {
