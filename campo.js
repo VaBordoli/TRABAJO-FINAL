@@ -17,9 +17,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function mostrar(id, valor) {
     if (valor === null || valor === undefined) {
       document.getElementById(id).textContent = '--';
-    } else {
-      document.getElementById(id).textContent = valor;
+      return;
     }
+    const numero = Number(valor);
+    document.getElementById(id).textContent = isNaN(numero)
+      ? valor
+      : Math.round(numero * 100) / 100;
   }
 
   async function cargarDatos() {

@@ -4,6 +4,10 @@ html, body {
   font-family: Arial, sans-serif;
 }
 
+.barra-titulo {
+  min-height: 40px;
+}
+
 .circulo {
   min-width: 30px;
   min-height: 30px;

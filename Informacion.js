@@ -6,10 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
     humedad:     { unidad: '%',  minimo: 0, maximo: 100, paso: 25 }
   };
 
-  const ETIQUETAS_X = {
-    '30m': ['Hace 30 min', 'Hace 20 min', 'Hace 10 min', 'Hace 5 min', 'Ahora'],
-    '7d': ['Hace 7 días', 'Hace 5 días', 'Hace 3 días', 'Hace 24 horas', 'Hace 12 horas']
-  };
+  const ETIQUETAS_VACIAS = ['', '', '', '', ''];
+  let etiquetas = ETIQUETAS_VACIAS;
 
   const COLORES = {
     fondo: '#472B2B',
@@ -68,7 +66,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!rangos) {
         rangos = await pedirRangos(idCampo);
       }
-      const valores = await pedirHistorial(dispositivo, estado.tipo, estado.rango);
+      const respuestaHistorial = await pedirHistorial(dispositivo, estado.tipo, estado.rango);
+      const valores = respuestaHistorial.valores;
+      etiquetas = respuestaHistorial.etiquetas;
 
       const hayDatos = valores.some(valor => valor !== null);
       if (hayDatos) {
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return Math.min(Math.max(valor, escala.minimo), escala.maximo);
     };
 
-    grafico.data.labels = ETIQUETAS_X[estado.rango];
+    grafico.data.labels = etiquetas;
     grafico.data.datasets[0].data = valores;
     grafico.data.datasets[1].data = [limiteMaximo, limiteMaximo, limiteMaximo, limiteMaximo, limiteMaximo].map(limitar);
     grafico.data.datasets[2].data = [limiteMinimo, limiteMinimo, limiteMinimo, limiteMinimo, limiteMinimo].map(limitar);
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const grafico = new Chart(canvas, {
     type: 'line',
     data: {
-      labels: ETIQUETAS_X[estado.rango],
+      labels: ETIQUETAS_VACIAS,
       datasets: [
         {
           label: 'Medición',

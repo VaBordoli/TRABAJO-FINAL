@@ -159,8 +159,13 @@ async function cerrarSesion() {
 async function pedir(url) {
   const respuesta = await fetch(url);
   if (!respuesta.ok) {
-    const datosError = await respuesta.json();
-    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+    let mensaje = 'Error HTTP: ' + respuesta.status;
+    try {
+      const datosError = await respuesta.json();
+      mensaje = datosError.message || mensaje;
+    } catch (e) {
+    }
+    throw new Error(mensaje);
   }
   return respuesta.json();
 }
@@ -199,6 +204,18 @@ async function pedirMedicionesHistoricas(dispositivo) {
   return datos.datos;
 }
 
+function etiquetaHace(ms) {
+  const minutos = Math.round(ms / 60000);
+  if (minutos < 60) {
+    return 'Hace ' + minutos + ' min';
+  }
+  const dias = Math.round((minutos / 1440) * 10) / 10;
+  if (dias >= 1) {
+    return 'Hace ' + String(dias).replace('.', ',') + ' días';
+  }
+  return 'Hace ' + Math.round(minutos / 60) + ' horas';
+}
+
 async function pedirHistorial(dispositivo, tipo, rango) {
   const datos = await pedirMedicionesHistoricas(dispositivo);
   const duraciones = {
@@ -209,10 +226,12 @@ async function pedirHistorial(dispositivo, tipo, rango) {
   const ahora = Date.now();
   const inicio = ahora - ventana;
   const valores = [];
+  const etiquetas = [];
 
   for (let i = 0; i < 5; i++) {
     const desde = inicio + (ventana / 5) * i;
     const hasta = inicio + (ventana / 5) * (i + 1);
+    etiquetas.push(etiquetaHace(ahora - desde));
     let suma = 0;
     let cantidad = 0;
 
@@ -232,7 +251,7 @@ async function pedirHistorial(dispositivo, tipo, rango) {
     }
   }
 
-  return valores;
+  return { valores: valores, etiquetas: etiquetas };
 }
 
 async function pedirNotificaciones() {
@@ -244,7 +263,11 @@ async function pedirNotificaciones() {
 function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }) {
   const idUsuario = requerirSesion();
   if (!idUsuario) return;
-  const leer = (id) => document.getElementById(id).value.trim();
+  const sinEspacios = dato !== 'contraseña';
+  const leer = (id) => {
+    const valor = document.getElementById(id).value;
+    return sinEspacios ? valor.trim() : valor;
+  };
 
   document.getElementById('boton-circulo').addEventListener('click', () => {
     window.location.href = PAGINAS.perfil;
