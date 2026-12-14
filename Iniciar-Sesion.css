@@ -204,3 +204,8 @@
     text-align: center;
     margin: 0 auto;
   }
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}

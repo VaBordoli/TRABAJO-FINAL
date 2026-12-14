@@ -4,8 +4,7 @@
   --color-circulo: #BAD98E;
 
   --color-campo-texto: #98C35D;
-  --color-campo-placeholder: black;
-  --color-texto: black;
+  --color-texto: #000000;
 
   --color-lista-fondo: #472B2B;
   --color-marca: #94AE70;
@@ -95,7 +94,7 @@ html, body {
 }
 
 .campo-texto::placeholder{
-  color: var(--color-campo-placeholder)
+  color: var(--color-texto)
 }
 
 .NOSEAMIGO {
@@ -330,4 +329,9 @@ input[type="password"]::-webkit-caps-lock-indicator {
   font-size: 2.4vh;
   color: var(--color-texto);
   cursor: pointer;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
 }
