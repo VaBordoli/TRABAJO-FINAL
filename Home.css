@@ -1,68 +1,4 @@
-:root {
-  --color-fondo-ventana: #BAD98E;
-  --color-barra-titulo: #94AE70;
-  --color-circulo: #BAD98E;
-
-  --color-campo-texto: #98C35D;
-  --color-texto: black;
-
-  --color-lista-fondo: #472B2B;
-  --color-marca: #94AE70;
-  --color-marca-chica: #94AE70;
-
-  --color-linea-focus: #98C35D;
-
-  --color-texto-p: white;
-  --color-boton-fondo: #94AE70;
-  --color-pildora: #8A7968;
-  --color-c-pildora: #472B2B;
-  --color-pildora-seleccion: #8A7968;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  height: 100%;
-}
-
-.ventana {
-  width: 100%;
-  min-height: 100vh;
-  background: var(--color-fondo-ventana);
-  display: flex;
-  flex-direction: column;
-}
-
-.barra-titulo {
-  background: var(--color-barra-titulo);
-  height: 6vh;
-  display: flex;
-  align-items: center;
-  padding: 0 2%;
-  flex-shrink: 0;
-}
-
-.circulo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 2vw;
-  height: 2vw;
-  border-radius: 50%;
-  background: var(--color-circulo);
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.circulo img{
-  width: 80%;
-  height: auto;
-  display: block;
-}
+/* Pantalla principal con la lista de campos y notificaciones (Home.html) */
 
 .contenido {
   flex: 1;
@@ -73,29 +9,12 @@ html, body {
 }
 
 .campo-texto {
-  display: flex;
-  align-self: center;
   width: 60%;
   height: 9vh;
+  align-self: center;
   margin-top: -4vh;
-  background: var(--color-campo-texto);
-  border: none;
-  outline: none;
   padding: 0 3%;
-  font-family: sans-serif;
-  color: var(--color-texto);
   font-size: 4vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.lista .item-encabezado .facu{
-  font-size: 4vh;
-  color: black;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .fila-listas {
@@ -120,7 +39,7 @@ html, body {
 }
 
 .lista {
-  background: var(--color-lista-fondo);
+  background: var(--color-panel);
   border-radius: 6px;
   padding: 3%;
   margin: 0;
@@ -145,11 +64,34 @@ html, body {
   min-width: 10px;
   min-height: 10px;
   border-radius: 50%;
-  background: var(--color-marca);
-  flex-shrink: 0;
+  background: var(--color-barra);
   border: none;
   padding: 0;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.linea {
+  flex: 1;
+  height: 3.2vh;
+  background: var(--color-acento);
+  border-radius: 4px;
+  border: none;
+  outline: none;
+  padding: 0 3%;
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  color: var(--color-texto);
+  min-width: 0;
+}
+
+.item-encabezado .linea {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 6vh;
+  font-size: 4vh;
 }
 
 .lista-chica .linea {
@@ -157,37 +99,7 @@ html, body {
 }
 
 .lista-chica .marca {
-  border-radius: 50%;
-  background: var(--color-marca-chica);
-}
-
-.item-encabezado .linea {
-  width: 100%;
-  height: 6vh;
-}
-
-.linea {
-  flex: 1;
-  height: 3.2vh;
-  background: var(--color-campo-texto);
-  border-radius: 4px;
-  border: none;
-  outline: none;
-  padding: 0 3%;
-  font-family: sans-serif;
-  font-size: 0.8rem;
-  color: var(--color-texto);
-  min-width: 0;
-  display: inline-block;
-  appearance: none;
-}
-
-.linea::placeholder {
-  color: var(--color-placeholder);
-}
-
-.linea:focus {
-  background: var(--color-linea-focus);
+  background: var(--color-fondo);
 }
 
 .fila-botones {
@@ -198,8 +110,6 @@ html, body {
 }
 
 .enlace-boton {
-  text-decoration: none;
-  color: inherit;
   width: 100%;
   background: none;
   border: none;
@@ -210,10 +120,9 @@ html, body {
 }
 
 .boton {
-  
   width: 60%;
   height: 6vh;
-  background: var(--color-boton-fondo);
+  background: var(--color-barra);
   border-radius: 20px;
   display: flex;
   align-items: center;
@@ -222,12 +131,12 @@ html, body {
   cursor: pointer;
 }
 
-.pildora {
+.texto-boton {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-texto-p);
-  font-family: sans-serif;
+  color: var(--color-texto-claro);
+  font-family: Arial, sans-serif;
   font-size: 70%;
   width: 70%;
   height: 45%;
@@ -235,7 +144,7 @@ html, body {
   background: var(--color-pildora);
 }
 
-.c-pildora {
+.punto-boton {
   width: 1.6vw;
   height: 1.6vw;
   max-width: 18px;
@@ -243,10 +152,22 @@ html, body {
   min-width: 10px;
   min-height: 10px;
   border-radius: 50%;
-  background: var(--color-c-pildora);
+  background: var(--color-panel);
   flex-shrink: 0;
   margin-left: 6%;
- 
+}
+
+/* Seleccion de un campo de la lista grande. */
+
+.lista-grande {
+  min-height: 54vh;
+  max-height: 54vh;
+  overflow-y: auto;
+}
+
+.lista-grande .item-lista {
+  position: relative;
+  cursor: pointer;
 }
 
 .marca,
@@ -255,19 +176,8 @@ html, body {
   z-index: 1;
 }
 
-.lista-grande .item-lista {
-  position: relative;
-  cursor: pointer;
-}
-
-.lista-grande {
-  min-height: 54vh;
-  max-height: 54vh;
-  overflow-y: auto;
-}
-
-.item-lista.seleccionado .marca {
-  background: var(--color-c-pildora);
+.lista-grande .item-lista.seleccionado .marca {
+  background: var(--color-panel);
 }
 
 .pildora-seleccion {
@@ -278,19 +188,23 @@ html, body {
   transform: translate(-50%, -50%);
   width: 104%;
   height: 160%;
-  background: var(--color-pildora-seleccion);
+  background: var(--color-pildora);
   border-radius: 999px;
   pointer-events: none;
   z-index: 0;
 }
+
 .item-lista.seleccionado .pildora-seleccion {
   display: block;
 }
+
 .enlace-boton.deshabilitado {
   opacity: 0.4;
   pointer-events: none;
   cursor: default;
 }
+
+/* Notificaciones. */
 
 .lista-chica {
   max-height: 54vh;
@@ -310,11 +224,7 @@ html, body {
 }
 
 .linea.notificacion:hover {
-  background: var(--color-linea-focus);
-}
-
-.linea.notificacion:focus-visible {
-  outline: 2px solid var(--color-linea-focus);
+  background: var(--color-acento);
 }
 
 .borrar-notificacion {
@@ -325,7 +235,7 @@ html, body {
   border: none;
   border-radius: 50%;
   padding: 0;
-  background: var(--color-marca-chica);
+  background: var(--color-fondo);
   color: var(--color-texto);
   font-size: 0.7rem;
   line-height: 1;
@@ -333,32 +243,18 @@ html, body {
   flex-shrink: 0;
 }
 
-.modal-notificacion-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.4);
-}
+/* Detalle de una notificacion. */
 
-.modal-notificacion-overlay[hidden] {
-  display: none;
-}
-
-.modal-notificacion {
+.modal-caja {
   width: min(560px, 100%);
   max-height: 85vh;
   overflow-y: auto;
   padding: 24px;
   border-radius: 12px;
-  background: var(--color-fondo-ventana);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  background: var(--color-fondo);
 }
 
-.encabezado-modal-notificacion {
+.modal-encabezado {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -366,35 +262,33 @@ html, body {
   margin-bottom: 20px;
 }
 
-.encabezado-modal-notificacion h2 {
+.modal-titulo {
   margin: 0;
-  font: 600 1.25rem sans-serif;
+  font: 600 1.25rem Arial, sans-serif;
 }
 
-.cerrar-modal-notificacion {
+.modal-cerrar {
   flex: 0 0 auto;
   width: 36px;
   height: 36px;
   border: 0;
   border-radius: 50%;
-  background: var(--color-boton-fondo);
+  background: var(--color-barra);
   font-size: 1.5rem;
   cursor: pointer;
 }
 
-.datos-notificacion {
+.modal-datos {
   display: grid;
   grid-template-columns: minmax(110px, 0.4fr) minmax(0, 1fr);
   gap: 12px 16px;
   margin: 0;
-  overflow-wrap: anywhere;
 }
 
-.datos-notificacion dt {
+.modal-datos dt {
   font-weight: 700;
 }
 
-.datos-notificacion dd {
+.modal-datos dd {
   margin: 0;
 }
-

@@ -17,21 +17,17 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.href = PAGINAS.home;
       return;
     }
-
-    const nuevos = new URLSearchParams();
-    nuevos.set('id', idCampo);
-    nuevos.set('parcela', parcela);
-    nuevos.set('dispositivo', dispositivo);
-    window.location.href = PAGINAS.campo + '?' + nuevos.toString();
+    window.location.href = PAGINAS.campo + '?id=' + idCampo +
+      '&parcela=' + encodeURIComponent(parcela) +
+      '&dispositivo=' + encodeURIComponent(dispositivo);
   });
 
   function formatearFecha(valor) {
     if (!valor) {
       return 'Fecha no disponible';
     }
-
     const fecha = new Date(valor);
-    if (Number.isNaN(fecha.getTime())) {
+    if (isNaN(fecha.getTime())) {
       return String(valor);
     }
     return fecha.toLocaleString('es-AR');
@@ -41,38 +37,32 @@ document.addEventListener('DOMContentLoaded', () => {
     if (valor === null || valor === undefined || valor === '') {
       return '—';
     }
-
     const numero = Number(valor);
-    if (!Number.isFinite(numero)) {
+    if (isNaN(numero)) {
       return '—';
     }
-    return new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 }).format(numero) + unidad;
+    return Math.round(numero * 100) / 100 + unidad;
   }
 
   function agregarFila(medicion) {
     const medidas = medicion.medidas_tierras || {};
+
     const fila = document.createElement('tr');
+
     const celdaFecha = document.createElement('td');
-    const fecha = document.createElement('time');
+    celdaFecha.textContent = formatearFecha(medicion.dia_hora);
 
-    fecha.dateTime = medicion.dia_hora || '';
-    fecha.textContent = formatearFecha(medicion.dia_hora);
-    celdaFecha.append(fecha);
-    fila.append(celdaFecha);
+    const celdaTemperatura = document.createElement('td');
+    celdaTemperatura.textContent = formatearMedida(medidas.temperatura, ' °C');
 
-    const temperatura = document.createElement('td');
-    temperatura.textContent = formatearMedida(medidas.temperatura, ' °C');
-    fila.append(temperatura);
+    const celdaHumedad = document.createElement('td');
+    celdaHumedad.textContent = formatearMedida(medidas.humedad, ' %');
 
-    const humedad = document.createElement('td');
-    humedad.textContent = formatearMedida(medidas.humedad, ' %');
-    fila.append(humedad);
+    const celdaConductividad = document.createElement('td');
+    celdaConductividad.textContent = formatearMedida(medidas.conductividad, ' S');
 
-    const conductividad = document.createElement('td');
-    conductividad.textContent = formatearMedida(medidas.conductividad, ' S');
-    fila.append(conductividad);
-
-    filas.append(fila);
+    fila.append(celdaFecha, celdaTemperatura, celdaHumedad, celdaConductividad);
+    filas.appendChild(fila);
   }
 
   async function cargarMediciones() {
@@ -83,27 +73,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const mediciones = await pedirMedicionesHistoricas(dispositivo);
-      if (!Array.isArray(mediciones)) {
-        throw new Error('El servidor devolvió un historial inválido');
-      }
 
       if (mediciones.length === 0) {
         estado.textContent = 'Todavía no hay mediciones históricas para este sensor.';
         return;
       }
 
-      const ordenadas = mediciones.slice().sort((a, b) => {
-        const fechaA = new Date(a.dia_hora).getTime();
-        const fechaB = new Date(b.dia_hora).getTime();
-        return fechaB - fechaA;
-      });
+      // Las mostramos de la mas nueva a la mas vieja.
+      mediciones.sort((a, b) => new Date(b.dia_hora) - new Date(a.dia_hora));
 
-      ordenadas.forEach(agregarFila);
-      if (ordenadas.length === 1) {
-        estado.textContent = '1 medición histórica';
-      } else {
-        estado.textContent = ordenadas.length + ' mediciones históricas';
-      }
+      mediciones.forEach(agregarFila);
+      estado.textContent = mediciones.length + ' mediciones históricas';
       contenedorTabla.hidden = false;
     } catch (problema) {
       console.error(problema);

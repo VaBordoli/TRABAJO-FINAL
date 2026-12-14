@@ -2,14 +2,15 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Editar campo</title>
-  <link rel="stylesheet" href="editar.css?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth-Grid - Editar Campo</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="editar.css">
 </head>
 <body>
-  <header class="barra">
-    <a class="circulo-barra" id="link-regresar" href="Home.html" title="Volver">
-      <img src="img/logo.png" alt="Logo ">
+  <header class="barra-titulo">
+    <a class="circulo" id="link-regresar" href="Home.html" title="Volver">
+      <img src="img/logo.png" alt="Logo">
     </a>
   </header>
 
@@ -23,18 +24,13 @@
         <h2 class="subtitulo">Nombre y Parcelas</h2>
 
         <div class="fila-campo">
-          <span class="circulo"></span>
+          <span class="punto"></span>
           <input type="text" id="nombre-parcela" class="pildora" placeholder="Nombre de Campos" required>
         </div>
 
         <div class="fila-campo">
-          <span class="circulo"></span>
+          <span class="punto"></span>
           <input type="text" id="nSensor" class="pildora" placeholder="Nombre del Sensor" readonly>
-          <svg class="candado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="11" width="16" height="10" rx="1.5"/>
-            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            <circle cx="12" cy="16" r="1" fill="currentColor"/>
-          </svg>
         </div>
       </section>
 
@@ -43,7 +39,7 @@
         <h2 class="subtitulo">Valores Predeterminados</h2>
 
         <div class="fila-valor">
-          <span class="circulo"></span>
+          <span class="punto"></span>
           <div class="pildora etiqueta-valor">Humedad</div>
         </div>
         <div class="par-limites">
@@ -56,7 +52,7 @@
         </div>
 
         <div class="fila-valor">
-          <span class="circulo"></span>
+          <span class="punto"></span>
           <div class="pildora etiqueta-valor">Temperatura</div>
         </div>
         <div class="par-limites">
@@ -69,7 +65,7 @@
         </div>
 
         <div class="fila-valor">
-          <span class="circulo"></span>
+          <span class="punto"></span>
           <div class="pildora etiqueta-valor">Conductividad</div>
         </div>
         <div class="par-limites">
@@ -86,12 +82,13 @@
 
     <div class="zona-guardar">
       <button type="submit" class="boton-guardar">
-        <span class="pildora-guardar">Guardar</span>
-        <span class="circulo-claro"></span>
+        <span class="texto-boton">Guardar</span>
+        <span class="punto-boton"></span>
       </button>
     </div>
   </form>
-<script src="datos.js"></script>
+
+  <script src="datos.js"></script>
   <script src="editar.js"></script>
 </body>
 </html>

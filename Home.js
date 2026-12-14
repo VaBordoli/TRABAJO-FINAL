@@ -2,178 +2,187 @@ document.addEventListener('DOMContentLoaded', () => {
   const idUsuario = requerirSesion();
   if (!idUsuario) return;
 
-  const listaGrandeEl = document.querySelector('.lista-grande');
-  const listaChicaEl = document.querySelector('.lista-chica');
-  const botones = document.querySelectorAll('.fila-botones .enlace-boton');
-  const primerosTres = Array.from(botones).slice(0, 3);
+  const listaGrande = document.querySelector('.lista-grande');
+  const listaChica = document.querySelector('.lista-chica');
   const botonAgregar = document.getElementById('boton-agregar');
-  const botonEliminar = botones[0];
-  const botonInformacion = botones[1];
-  const botonEditar = botones[2];
+  const botonEliminar = document.getElementById('boton-eliminar');
+  const botonInformacion = document.getElementById('boton-informacion');
+  const botonEditar = document.getElementById('boton-editar');
   const botonCirculo = document.getElementById('boton-circulo');
-  const modalNotificacion = document.getElementById('modal-notificacion');
-  const datosNotificacion = document.getElementById('datos-notificacion');
-  const botonesCerrarModal = [
-    document.getElementById('cerrar-modal-notificacion')
-  ];
+  const modal = document.getElementById('modal-notificacion');
+  const datosModal = document.getElementById('datos-notificacion');
 
   let campos = [];
   let notificaciones = [];
   let visibles = [];
-  let elementoFocoAnterior = null;
-
-  function esc(t) {
-  const texto = String(t);
-
-  const reemplazos = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  };
-
-  return texto.replace(/[&<>"']/g, function (simbolo) {
-    return reemplazos[simbolo];
-  });
-}
 
   function deseleccionar() {
-    const elementosLista = document.querySelectorAll('.lista-grande .item-lista');
-
-    for (let i = 0; i < elementosLista.length; i++) {
-      elementosLista[i].classList.remove('seleccionado');
-    }
-
-    for (let i = 0; i < primerosTres.length; i++) {
-      const boton = primerosTres[i];
+    document.querySelectorAll('.lista-grande .item-lista').forEach(item => {
+      item.classList.remove('seleccionado');
+    });
+    [botonEliminar, botonInformacion, botonEditar].forEach(boton => {
       boton.classList.add('deshabilitado');
-    }
+    });
   }
 
   function campoSeleccionado() {
-    const elementoSeleccionado = document.querySelector('.lista-grande .item-lista.seleccionado');
-    if (!elementoSeleccionado) {
+    const item = document.querySelector('.lista-grande .item-lista.seleccionado');
+    if (!item) {
       return null;
     }
-
-    const idSeleccionado = elementoSeleccionado.dataset.id;
-    for (let i = 0; i < campos.length; i++) {
-      const campoActual = campos[i];
-      if (String(campoActual.id) === idSeleccionado) {
-        return campoActual;
+    const idSeleccionado = item.dataset.id;
+    let campo = null;
+    campos.forEach(c => {
+      if (String(c.id) === idSeleccionado) {
+        campo = c;
       }
-    }
-
-    return null;
+    });
+    return campo;
   }
 
-  function renderizarListaGrande() {
-    listaGrandeEl.innerHTML = '';
-    campos.forEach(c => {
-      const li = document.createElement('li');
-      li.className = 'item-lista';
-      li.dataset.id = c.id;
-      li.innerHTML = `
-        <button type="button" class="marca"></button>
-        <input class="linea" readonly value="${esc(c.nombre)}">
-        <div class="pildora-seleccion"></div>
-      `;
-      listaGrandeEl.appendChild(li);
+  function crearListaGrande() {
+    listaGrande.innerHTML = '';
+    campos.forEach(campo => {
+      const item = document.createElement('li');
+      item.className = 'item-lista';
+      item.dataset.id = campo.id;
+
+      const marca = document.createElement('button');
+      marca.type = 'button';
+      marca.className = 'marca';
+
+      const linea = document.createElement('input');
+      linea.className = 'linea';
+      linea.readOnly = true;
+      linea.value = campo.nombre;
+
+      const seleccion = document.createElement('div');
+      seleccion.className = 'pildora-seleccion';
+
+      item.append(marca, linea, seleccion);
+      listaGrande.appendChild(item);
     });
     deseleccionar();
   }
 
-  listaGrandeEl.addEventListener('click', (e) => {
-    const li = e.target.closest('.item-lista');
-    if (!li) return;
-    e.stopPropagation();
-    document.querySelectorAll('.lista-grande .item-lista').forEach(i => i.classList.remove('seleccionado'));
-    li.classList.add('seleccionado');
-    primerosTres.forEach(b => b.classList.remove('deshabilitado'));
+  listaGrande.addEventListener('click', (e) => {
+    const item = e.target.closest('.item-lista');
+    if (!item) return;
+    document.querySelectorAll('.lista-grande .item-lista').forEach(i => {
+      i.classList.remove('seleccionado');
+    });
+    item.classList.add('seleccionado');
+    [botonEliminar, botonInformacion, botonEditar].forEach(boton => {
+      boton.classList.remove('deshabilitado');
+    });
   });
 
   document.addEventListener('click', (e) => {
-    if (!listaGrandeEl.contains(e.target)) deseleccionar();
+    if (!listaGrande.contains(e.target)) deseleccionar();
   });
 
-  const claveDescarte = (n) =>
-    `Descartada: ${idUsuario}|${n.id_dispositivo}|${n.dia_hora}|${n.variable}|${n.mensaje}`;
+  // Guardamos las notificaciones ocultas para que no vuelvan a aparecer.
+  function claveDescarte(n) {
+    return 'oculta:' + idUsuario + '|' + n.id_dispositivo + '|' + n.dia_hora + '|' + n.variable;
+  }
 
-  function renderizarNotificaciones() {
-    visibles = notificaciones
-      .filter(n => !localStorage.getItem(claveDescarte(n)))
-      .reverse();
-
-    let html = `
-      <li class="item-lista item-encabezado">
-        <div class="linea facu"> Panel de Notificaciones</div>
-      </li>
-    `;
-    visibles.forEach((n, i) => {
-      const nombre = n.nombre_campo || n.id_dispositivo;
-      html += `
-        <li class="item-lista">
-          <div class="marca"></div>
-          <button type="button" class="linea notificacion" data-i="${i}">Parcela "${esc(nombre)}": ${esc(n.mensaje)}</button>
-          <button type="button" class="borrar-notificacion" data-i="${i}">✕</button>
-        </li>
-      `;
+  function nombreDelCampo(idDispositivo) {
+    let nombre = idDispositivo;
+    campos.forEach(campo => {
+      if (campo.id_dispositivo === idDispositivo) {
+        nombre = campo.nombre;
+      }
     });
-    listaChicaEl.innerHTML = html;
+    return nombre;
   }
 
-  function cerrarDetalleNotificacion() {
-    modalNotificacion.hidden = true;
-    datosNotificacion.replaceChildren();
-    if (elementoFocoAnterior instanceof HTMLElement) elementoFocoAnterior.focus();
+  function crearListaNotificaciones() {
+    visibles = notificaciones.filter(n => !localStorage.getItem(claveDescarte(n)));
+    visibles.reverse();
+
+    listaChica.innerHTML = '';
+
+    const encabezado = document.createElement('li');
+    encabezado.className = 'item-lista item-encabezado';
+    const titulo = document.createElement('div');
+    titulo.className = 'linea';
+    titulo.textContent = 'Panel de Notificaciones';
+    encabezado.appendChild(titulo);
+    listaChica.appendChild(encabezado);
+
+    visibles.forEach((n, i) => {
+      const item = document.createElement('li');
+      item.className = 'item-lista';
+
+      const marca = document.createElement('div');
+      marca.className = 'marca';
+
+      const texto = document.createElement('button');
+      texto.type = 'button';
+      texto.className = 'linea notificacion';
+      texto.textContent = 'Parcela "' + nombreDelCampo(n.id_dispositivo) + '": ' + n.mensaje;
+
+      const botonBorrar = document.createElement('button');
+      botonBorrar.type = 'button';
+      botonBorrar.className = 'borrar-notificacion';
+      botonBorrar.textContent = '✕';
+
+      texto.dataset.i = i;
+      botonBorrar.dataset.i = i;
+
+      item.append(marca, texto, botonBorrar);
+      listaChica.appendChild(item);
+    });
   }
 
-  function abrirDetalleNotificacion(notificacion) {
+  function cerrarModal() {
+    modal.hidden = true;
+    datosModal.replaceChildren();
+  }
+
+  function abrirModal(notificacion) {
     const detalles = [
-      ['nombre_campo', notificacion.nombre_campo],
-      ['dia_hora', notificacion.dia_hora],
-      ['variable', notificacion.variable],
-      ['valor', notificacion.valor],
-      ['mensaje', notificacion.mensaje]
+      ['Parcela', nombreDelCampo(notificacion.id_dispositivo)],
+      ['Fecha y hora', notificacion.dia_hora],
+      ['Variable', notificacion.variable],
+      ['Valor', notificacion.valor],
+      ['Mensaje', notificacion.mensaje]
     ];
 
-    datosNotificacion.innerHTML = detalles.map(function ([etiqueta, valor]) {
-      let texto;
-      if (valor === null || valor === undefined || valor === '') {
-        texto = '—';
+    datosModal.replaceChildren();
+    detalles.forEach(function (par) {
+      const dt = document.createElement('dt');
+      dt.textContent = par[0];
+      const dd = document.createElement('dd');
+      if (par[1] === null || par[1] === undefined || par[1] === '') {
+        dd.textContent = '—';
       } else {
-        texto = String(valor);
+        dd.textContent = par[1];
       }
-      return `<dt>${etiqueta}</dt><dd>${esc(texto)}</dd>`;
-    }).join('');
-    elementoFocoAnterior = document.activeElement;
-    modalNotificacion.hidden = false;
-    document.getElementById('cerrar-modal-notificacion').focus();
+      datosModal.append(dt, dd);
+    });
+    modal.hidden = false;
   }
 
-  listaChicaEl.addEventListener('click', (e) => {
-    const boton = e.target.closest('.borrar-notificacion');
-    if (boton) {
-      if (!confirm('¿Estás seguro de que cumpliste la consigna?')) return;
-      const n = visibles[Number(boton.dataset.i)];
+  listaChica.addEventListener('click', (e) => {
+    const botonBorrar = e.target.closest('.borrar-notificacion');
+    if (botonBorrar) {
+      if (!confirm('¿Ocultar esta notificación?')) return;
+      const n = visibles[Number(botonBorrar.dataset.i)];
       if (n) localStorage.setItem(claveDescarte(n), 'si');
-      renderizarNotificaciones();
+      crearListaNotificaciones();
       return;
     }
 
-    const notificacion = e.target.closest('.notificacion');
-    if (!notificacion) return;
-    const n = visibles[Number(notificacion.dataset.i)];
-    if (n) abrirDetalleNotificacion(n);
+    const boton = e.target.closest('.notificacion');
+    if (!boton) return;
+    const n = visibles[Number(boton.dataset.i)];
+    if (n) abrirModal(n);
   });
 
-  botonesCerrarModal.forEach(boton => boton.addEventListener('click', cerrarDetalleNotificacion));
-  modalNotificacion.addEventListener('click', e => {
-    if (e.target === modalNotificacion) cerrarDetalleNotificacion();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !modalNotificacion.hidden) cerrarDetalleNotificacion();
+  document.getElementById('cerrar-modal-notificacion').addEventListener('click', cerrarModal);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) cerrarModal();
   });
 
   async function actualizarNotificaciones() {
@@ -182,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (error) {
       console.error('No se pudieron leer las notificaciones', error);
     }
-    renderizarNotificaciones();
+    crearListaNotificaciones();
   }
 
   botonAgregar.addEventListener('click', () => {
@@ -190,27 +199,19 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   botonEliminar.addEventListener('click', async () => {
-    const c = campoSeleccionado();
-    if (!c) return;
+    const campo = campoSeleccionado();
+    if (!campo) return;
     if (!confirm('¿Estás seguro de eliminar esta parcela?')) return;
     try {
-      const parametros = new URLSearchParams();
-      parametros.set('id_usuario', idUsuario);
-
-      const respuesta = await fetch(
-        API_URL + `/api/campos/${c.id}?` + parametros.toString(),
-        {
-          method: 'DELETE'
-        }
-      );
-
+      const respuesta = await fetch(API_URL + '/api/campos/' + campo.id + '?id_usuario=' + idUsuario, {
+        method: 'DELETE'
+      });
       if (!respuesta.ok) {
         const datosError = await respuesta.json();
         throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
       }
-
       campos = await listarCampos();
-      renderizarListaGrande();
+      crearListaGrande();
       actualizarNotificaciones();
     } catch (err) {
       alert(err.message);
@@ -218,21 +219,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   botonInformacion.addEventListener('click', () => {
-    const c = campoSeleccionado();
-    if (!c) return;
-    const params = new URLSearchParams();
-    params.set('id', c.id);
-    params.set('parcela', c.nombre);
-    params.set('dispositivo', c.id_dispositivo);
-    window.location.href = PAGINAS.campo + '?' + params.toString();
+    const campo = campoSeleccionado();
+    if (!campo) return;
+    window.location.href = PAGINAS.campo + '?id=' + campo.id +
+      '&parcela=' + encodeURIComponent(campo.nombre) +
+      '&dispositivo=' + encodeURIComponent(campo.id_dispositivo);
   });
 
   botonEditar.addEventListener('click', () => {
-    const c = campoSeleccionado();
-    if (!c) return;
-    const params = new URLSearchParams();
-    params.set('id', c.id);
-    window.location.href = PAGINAS.editar + '?' + params.toString();
+    const campo = campoSeleccionado();
+    if (!campo) return;
+    window.location.href = PAGINAS.editar + '?id=' + campo.id;
   });
 
   botonCirculo.addEventListener('click', () => {
@@ -245,8 +242,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       alert(err.message);
     }
-    renderizarListaGrande();
+    crearListaGrande();
     actualizarNotificaciones();
   })();
+
   setInterval(actualizarNotificaciones, 5000);
 });

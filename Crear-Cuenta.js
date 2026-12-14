@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   configurarVisibilidadContrasena("contra", "alternar-contra");
-  const botonContinuar = document.querySelector(".enlace-boton-chico");
+  const botonContinuar = document.getElementById("boton-continuar");
 
   botonContinuar.addEventListener("click", async function (e) {
     e.preventDefault();

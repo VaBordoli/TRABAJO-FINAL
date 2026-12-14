@@ -1,66 +1,14 @@
-
-:root {
-  --color-fondo-body: #BAD98E;
-  --color-barra: #94AE70;
-  --color-circulo-barra: #BAD98E;
-
-  --color-campo-texto: #98C35D;
-  --color-panel: #472B2B;
-  --color-punto-panel: #94AE70;
-  --color-texto-pildora: black;
-  --color-borde-focus-pildora: #94AE70;
-  --color-borde-error-pildora: #b3261e;
-
-  --color-boton-guardar: #94AE70;
-  --color-p-guardar: #8A7968;
-  --color-texto-guardar: white; 
-  --color-marca-boton-guardar: #472B2B;
-  --font-family-global: Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-family-global);
-}
+/* Pantalla de edicion de un campo (editar.html) */
 
 body {
-  background: var(--color-fondo-body);
+  background: var(--color-fondo);
   min-height: 100vh;
-}
-
-.barra {
-  position: relative;
-  background: var(--color-barra);
-  height: 38px;
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-}
-
-.circulo-barra {
-  position: absolute;
-  right: 96%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 2vw;
-  height: 2vw;
-  border-radius: 50%;
-  background: var(--color-circulo-barra);
-}
-
-.circulo-barra img {
-  width: 80%;
-  height: auto;
-  display: block;
 }
 
 .titulo {
   width: min(793px, 90%);
   margin: 30px auto 18px;
-  background: var(--color-campo-texto);
+  background: var(--color-acento);
   text-align: center;
   font-size: 24px;
   font-weight: 400;
@@ -97,11 +45,11 @@ body {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--color-punto-panel);
+  background: var(--color-barra);
 }
 
 .subtitulo {
-  background: var(--color-campo-texto);
+  background: var(--color-acento);
   border-radius: 20px;
   width: 280px;
   margin: 0 auto 28px;
@@ -127,53 +75,41 @@ body {
   margin-bottom: 12px;
 }
 
-.circulo {
+.punto {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--color-punto-panel);
+  background: var(--color-barra);
   flex-shrink: 0;
 }
 
 .pildora {
-  background: var(--color-campo-texto);
+  background: var(--color-acento);
   border: none;
   border-radius: 20px;
   padding: 8px 20px;
+  font-family: Arial, sans-serif;
   font-size: 12px;
   text-align: center;
-  color: var(--color-texto-pildora);
+  color: var(--color-texto);
   width: 150px;
   outline: none;
 }
 
-.pildora::placeholder {
-  color: var(--color-placeholder-pildora);
-}
-
 .pildora:focus {
-  box-shadow: 0 0 0 2px var(--color-borde-focus-pildora);
+  box-shadow: 0 0 0 2px var(--color-barra);
 }
 
 .pildora.campo-num:invalid {
-  box-shadow: 0 0 0 2px var(--color-borde-error-pildora);
+  box-shadow: 0 0 0 2px var(--color-error);
 }
 
 .pildora[readonly] {
   cursor: not-allowed;
-  color: var(--color-texto-pildora);
 }
 
 .etiqueta-valor {
   cursor: default;
-  color: var(--color-texto-readonly);
-}
-
-.candado {
-  width: 26px;
-  height: 26px;
-  color: var(--color-borde-focus-pildora);
-  flex-shrink: 0;
 }
 
 .par-limites {
@@ -203,24 +139,25 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--color-boton-guardar);
+  background: var(--color-barra);
   border: none;
   border-radius: 30px;
   padding: 5px;
   cursor: pointer;
 }
 
-.pildora-guardar {
-  background: var(--color-p-guardar);
+.texto-boton {
+  background: var(--color-pildora);
   border-radius: 20px;
   padding: 6px 24px;
+  font-family: Arial, sans-serif;
   font-size: 13px;
-  color: var(--color-texto-guardar)
+  color: var(--color-texto-claro);
 }
 
-.circulo-claro {
+.punto-boton {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--color-marca-boton-guardar);
+  background: var(--color-panel);
 }

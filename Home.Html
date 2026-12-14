@@ -2,8 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Pantalla de listas</title>
-  <link rel="stylesheet" href="Home.css?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth-Grid - Inicio</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="Home.css">
 </head>
 <body>
 
@@ -11,64 +13,43 @@
 
     <header class="barra-titulo">
       <button type="button" class="circulo" id="boton-circulo">
-            <img src="img/logo.png" alt="Logo ">
-        
-    
+        <img src="img/logo.png" alt="Logo">
       </button>
     </header>
 
-
     <main class="contenido">
 
-      <div class="campo-texto"> Bienvenido a Earth-Grid</div>
+      <div class="campo-texto">Bienvenido a Earth-Grid</div>
 
       <section class="fila-listas">
 
         <article class="columna columna-grande">
 
-          <ul class="lista lista-grande">
-            
-          </ul>
+          <ul class="lista lista-grande"></ul>
 
           <nav class="fila-botones">
-            <button type="button" class="enlace-boton">
+            <button type="button" class="enlace-boton" id="boton-eliminar">
               <div class="boton">
-                <div class="pildora">
-                  Eliminar
-                </div>
-                <div class="c-pildora">
-                 
-                </div>
+                <div class="texto-boton">Eliminar</div>
+                <div class="punto-boton"></div>
               </div>
             </button>
-            <button type="button" class="enlace-boton">
+            <button type="button" class="enlace-boton" id="boton-informacion">
               <div class="boton">
-                <div class="pildora">
-                  Informacion
-                </div>
-                <div class="c-pildora">
-                 
-                </div>
+                <div class="texto-boton">Informacion</div>
+                <div class="punto-boton"></div>
               </div>
             </button>
-            <button type="button" class="enlace-boton">
+            <button type="button" class="enlace-boton" id="boton-editar">
               <div class="boton">
-                <div class="pildora">
-                  Editar
-                </div>
-                <div class="c-pildora">
-            
-                </div>
+                <div class="texto-boton">Editar</div>
+                <div class="punto-boton"></div>
               </div>
             </button>
             <button type="button" class="enlace-boton" id="boton-agregar">
               <div class="boton">
-                <div class="pildora">
-                  Agregar
-                </div>
-                <div class="c-pildora">
-                  
-                </div>
+                <div class="texto-boton">Agregar</div>
+                <div class="punto-boton"></div>
               </div>
             </button>
           </nav>
@@ -77,31 +58,7 @@
 
         <article class="columna columna-chica">
 
-          <ul class="lista lista-chica">
-            <li class="item-lista item-encabezado">
-              <div class="linea facu"> Panel de Notificaciones</div> 
-            </li>
-            <li class="item-lista">
-              <div class="marca"></div>
-              <input class="linea" readonly>
-            </li>
-            <li class="item-lista">
-              <div class="marca"></div>
-              <input class="linea" readonly>
-            </li>
-            <li class="item-lista">
-              <div class="marca"></div>
-              <input class="linea" readonly>
-            </li>
-            <li class="item-lista">
-              <div class="marca"></div>
-              <input class="linea" readonly>
-            </li>
-            <li class="item-lista">
-              <div class="marca"></div>
-              <input class="linea" readonly>
-            </li>
-          </ul>
+          <ul class="lista lista-chica"></ul>
 
         </article>
 
@@ -110,13 +67,13 @@
     </main>
   </div>
 
-  <div class="modal-notificacion-overlay" id="modal-notificacion" hidden>
-    <section class="modal-notificacion">
-      <header class="encabezado-modal-notificacion">
-        <h2 id="titulo-modal-notificacion">Detalle de notificación</h2>
-        <button type="button" class="cerrar-modal-notificacion" id="cerrar-modal-notificacion">×</button>
+  <div class="modal-fondo" id="modal-notificacion" hidden>
+    <section class="modal-caja">
+      <header class="modal-encabezado">
+        <h2 class="modal-titulo">Detalle de notificación</h2>
+        <button type="button" class="modal-cerrar" id="cerrar-modal-notificacion">×</button>
       </header>
-      <dl class="datos-notificacion" id="datos-notificacion"></dl>
+      <dl class="modal-datos" id="datos-notificacion"></dl>
     </section>
   </div>
 

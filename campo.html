@@ -2,8 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Campo</title>
-  <link rel="stylesheet" href="campo.css?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth-Grid - Campo</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="campo.css">
 </head>
 <body>
 
@@ -17,11 +19,17 @@
 
     <div class="contenido">
 
-      <div class="campo-texto">Campo “<span id="nombre-campo"></span>”</div>
+      <div class="campo-texto">Campo "<span id="nombre-campo"></span>"</div>
 
       <div class="fila-pastillas">
-        <button type="button" class="pastilla" id="boton-historial"><div class="riel">Historial</div><div class="punto"></div></button>
-        <button type="button" class="pastilla" id="boton-informacion"><div class="riel">Grafico</div><div class="punto"></div></button>
+        <button type="button" class="pastilla" id="boton-historial">
+          <div class="pastilla-texto">Historial</div>
+          <div class="punto"></div>
+        </button>
+        <button type="button" class="pastilla" id="boton-informacion">
+          <div class="pastilla-texto">Grafico</div>
+          <div class="punto"></div>
+        </button>
       </div>
 
       <div class="fila-tarjetas">

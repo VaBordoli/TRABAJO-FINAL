@@ -1,210 +1,88 @@
-* {
-    box-sizing: border-box;
-  }
-  
-  html, body {
-    margin: 0;
-    height: 100%;
-  }
-  
-  .ventana {
-    width: 100%;
-    min-height: 100vh;
-    background: #BAD98E;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  input {
-    color: white;
-  }
-  .barra-titulo {
-    background: #94AE70;
-    height: 6vh;
-    display: flex;
-    align-items: center;
-    padding: 0 2%;
-    flex-shrink: 0;
-  }
-  
-  .circulo {
-    display: flex;
-    justify-content: center;  
-    align-items: center;
-    width: 2vw;
-    height: 2vw;
-    border-radius: 50%;
-    background: #BAD98E;
-  }
-  
-.circulo img{
-  width: 80%;       
-  height: auto;
-  display: block;
-}
-  
-  .contenido {
+/* Pantalla de crear cuenta (Crear-Cuenta.html) */
 
-    flex: 1;
-    padding:  40px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 30px; 
-  }
-  
-  .nose{
+.contenido {
+  flex: 1;
+  padding: 40px 20px;
   display: flex;
-  flex-direction: column;    
-  align-items: center;       
-  gap: 15px;                
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+.grupo-formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
   width: 50%;
-  }
-  .campo-texto {
-    width: 100%;
-    height: 6vh;
-    background: #98C35D;
-    border: none;
-    font-family: sans-serif;
-    font-size: 3vh;
-    color: black;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+}
 
-  .franquito{
-    width: 50%;
-    height: 6vh;
-    background: #472B2B;
-    border: none;
-  }
+.campo-texto {
+  width: 100%;
+  height: 6vh;
+  font-size: 3vh;
+}
 
-  .control-contrasena {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
+.columna-botones {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5vh;
+}
 
-  .control-contrasena .franquito {
-    display: block;
-    width: 50%;
-    height: 100%;
-    margin: 0 auto;
-    padding: 0;
-    border: 0;
-    outline: none;
-    background: #472B2B;
-    color: white; 
-    text-align: left;
-  }
+.enlace-boton {
+  margin: 0 5vh;
+  width: 100%;
+}
 
-  .franquito::placeholder{
-    color: white;
-  }
+.boton {
+  width: 100%;
+  height: 12vh;
+  background: var(--color-barra);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
 
-  input[type="password"]::-webkit-caps-lock-indicator {
-    display: none !important;
-    visibility: hidden;
-  }
+.pildora {
+  width: 65%;
+  height: 50%;
+  border-radius: 20px;
+  background: var(--color-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  color: var(--color-texto-claro);
+  text-align: center;
+  padding: 0 8px;
+}
 
-  .boton-visibilidad {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    display: grid;
-    place-items: center;
-    transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    padding: 2px;
-    border: 0;
-    background: #472B2B;
-    isolation: isolate;
-    cursor: pointer;
-  }
+.entrada {
+  width: 50%;
+  height: 6vh;
+  background: var(--color-panel);
+  border: none;
+}
 
-  .boton-visibilidad img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-  }
+.entrada::placeholder {
+  color: var(--color-texto-claro);
+}
 
-  .boton-visibilidad:focus-visible {
-    outline: 2px solid white;
-    border-radius: 4px;
-  }
-  
-  .columna-botones {
-    width: 60%; 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5vh;
-  }
-  
-  .enlace-boton {
-    margin: 0vh 5vh;
-    text-decoration: none;
-    color: inherit;
-    width: 100%;
-  }
-  
-  .enlace-boton .boton {
-    width: 100%;
-  }
-  
-  .boton {
-    width: 24%;
-    height: 12vh;
-    background: #94AE70;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-  
-  .pildora {
-    width: 65%;
-    height: 50%;
-    border-radius: 20px;
-    background: #472B2B;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: sans-serif;
-    font-size: 0.8rem;
-    color: white;
-    text-align: center;
-    padding: 0 8px;
-  }
-  
-  .enlace-boton-chico {
-    text-decoration: none;
-    display: flex;
-    justify-content: center;
-  }
-  
-  .boton-chico {
-    display: block;
-    width: 150px;          
-    padding: 1.2vh 6%;
-    border-radius: 20px;
-    background: #472B2B;
-    font-family: sans-serif;
-    font-size: 0.8rem;
-    color: white;
-    cursor: pointer;
-    text-align: center;
-    margin: 0 auto;
-  }
-
-input::-ms-reveal,
-input::-ms-clear {
-  display: none;
+.control-contrasena .entrada {
+  display: block;
+  width: 50%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: var(--color-panel);
+  color: var(--color-texto-claro);
+  text-align: left;
 }

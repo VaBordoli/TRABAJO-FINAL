@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
   configurarVisibilidadContrasena("contra", "alternar-contra");
-  const [inputUsuario, inputContra] = document.querySelectorAll(".franquito");
-  const botonContinuar = document.querySelector(".enlace-boton-chico");
+  const inputUsuario = document.getElementById("usuario");
+  const inputContra = document.getElementById("contra");
+  const botonContinuar = document.getElementById("boton-continuar");
 
   botonContinuar.addEventListener("click", async function (e) {
     e.preventDefault();

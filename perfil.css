@@ -1,71 +1,8 @@
-:root {
-  --color-fondo-ventana: #BAD98E;
-  --color-barra-titulo: #94AE70;
-  --color-circulo: #BAD98E;
-
-  --color-campo-texto: #98C35D;
-  --color-texto: #000000;
-
-  --color-lista-fondo: #472B2B;
-  --color-marca: #94AE70;
-  --color-marca-chica: #BAD98E;
-
-  --color-linea-focus: #94AE70;
-
-  --color-boton-fondo: #94AE70;
-  --color-pildora: #98C35D;
-  --color-c-pildora: #472B2B;
-  --color-pildora-seleccion: #8A7968;
-
-  --color-modal: #472B2B;
-}
-
-* {
-  box-sizing: border-box;
-}
+/* Pantallas de perfil y de editar usuario
+   (Perfil.html, Editar-Nombre.html, Editar-Mail.html, Editar-Contra.html) */
 
 html, body {
-  width: 100%;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
   overflow: hidden;
-}
-
-.ventana {
-  width: 100%;
-  min-height: 100vh;
-  background: var(--color-fondo-ventana);
-  display: flex;
-  flex-direction: column;
-}
-
-.barra-titulo {
-  background: var(--color-barra-titulo);
-  height: 6vh;
-  display: flex;
-  align-items: center;
-  padding: 0 2%;
-  flex-shrink: 0;
-}
-
-.circulo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 2vw;
-  height: 2vw;
-  border-radius: 50%;
-  background: var(--color-circulo);
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.circulo img {
-  width: 80%;
-  height: auto;
-  display: block;
 }
 
 .contenido {
@@ -77,39 +14,32 @@ html, body {
 }
 
 .campo-texto {
-  display: flex;
   align-self: center;
   width: 60%;
   height: 9vh;
   margin: 2vh;
-  background: var(--color-campo-texto);
-  border: none;
-  outline: none;
   padding: 0 3%;
-  font-family: sans-serif;
-  color: var(--color-texto);
   font-size: 4vh;
-  justify-content: center;
-  align-items: center;
 }
 
-.campo-texto::placeholder{
-  color: var(--color-texto)
+.campo-texto::placeholder {
+  color: var(--color-texto);
 }
 
-.NOSEAMIGO {
+.perfil-datos {
   display: flex;
   justify-content: center;
   flex-direction: column;
 }
 
-.sacas-p {
+.boton-limpio {
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
-  outline: none;
 }
+
+/* Boton de cerrar sesion. */
 
 .boton {
   position: relative;
@@ -118,12 +48,12 @@ html, body {
   left: 40%;
   width: 20vw;
   height: 10vh;
-  background: var(--color-boton-fondo);
-  border: none; 
+  background: var(--color-barra);
+  border: none;
   border-radius: 500px;
 }
 
-.p-b-cerrar-sesion {
+.texto-boton {
   position: absolute;
   top: 50%;
   width: 60%;
@@ -133,7 +63,7 @@ html, body {
   justify-content: center;
   transform: translateY(-50%);
   border-radius: 999px;
-  background: var(--color-pildora);
+  background: var(--color-acento);
 }
 
 .continuar {
@@ -141,10 +71,20 @@ html, body {
   left: 41.3%;
   width: 20vw;
   height: 10vh;
-  background: var(--color-boton-fondo);
-  border-radius: 500px; 
-  border: none; 
+  background: var(--color-barra);
+  border-radius: 500px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--color-texto);
+  text-decoration: none;
+  cursor: pointer;
 }
+
+/* Filas del perfil con su lapiz para editar. */
 
 .fila-perfil {
   position: relative;
@@ -160,7 +100,7 @@ html, body {
   margin: 0;
 }
 
-.fila-perfil > a {
+.enlace-editar {
   position: absolute;
   top: 50%;
   left: calc(100% + 1vw);
@@ -196,23 +136,36 @@ html, body {
   display: block;
 }
 
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.1);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 100;
+/* Inputs de contraseña dentro del perfil. */
+
+.perfil-datos .control-contrasena {
+  align-self: center;
+  width: 60%;
+  height: 9vh;
+  margin: 2vh;
 }
 
-.modal-overlay[hidden] {
-  display: none;
+.perfil-datos .control-contrasena .campo-texto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 44px 0 3%;
+  text-align: left;
 }
+
+.perfil-datos .boton-visibilidad,
+.modal-caja .boton-visibilidad {
+  right: 8px;
+  border-radius: 50%;
+  background: var(--color-acento);
+}
+
+/* Modal para eliminar la cuenta. */
 
 .modal-caja {
   width: 73%;
-  background: var(--color-modal);
+  background: var(--color-panel);
   border-radius: 4vh;
   padding: 5vh 4%;
   display: flex;
@@ -223,95 +176,45 @@ html, body {
 
 .modal-consigna {
   margin: 0;
-  background: var(--color-campo-texto);
+  background: var(--color-acento);
   padding: 0.6vh 1.2%;
-  font-family: sans-serif;
+  font-family: Arial, sans-serif;
   font-size: 2.4vh;
   text-align: center;
   color: var(--color-texto);
 }
 
+.modal-caja .control-contrasena {
+  width: 50%;
+  height: auto;
+  margin: 0;
+}
+
+.modal-caja .control-contrasena .modal-input {
+  width: 100%;
+  padding: 0 36px;
+}
+
 .modal-input {
   width: 50%;
   height: 6vh;
-  background: var(--color-campo-texto);
+  background: var(--color-acento);
   border: none;
   border-radius: 1vh;
   outline: none;
   padding: 0 3%;
-  font-family: sans-serif;
+  font-family: Arial, sans-serif;
   font-size: 2.6vh;
   text-align: center;
   color: var(--color-texto);
 }
 
-.control-contrasena-perfil {
-  position: relative;
-  width: 50%;
-}
-
-.control-contrasena-perfil .modal-input {
-  width: 100%;
-  padding: 0 36px;
-}
-
-.control-contrasena-editar {
-  position: relative;
-  align-self: center;
-  width: 60%;
-  height: 9vh;
-  margin: 2vh;
-}
-
-.control-contrasena-editar .campo-texto {
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0 44px 0 3%;
-  text-align: left;
-}
-
-input[type="password"]::-webkit-caps-lock-indicator {
-  display: none !important;
-  visibility: hidden;
-}
-
-.boton-visibilidad-perfil {
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  padding: 2px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--color-campo-texto);
-  isolation: isolate;
-  transform: translateY(-50%);
-  cursor: pointer;
-}
-
-.boton-visibilidad-perfil img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-.boton-visibilidad-perfil:focus-visible {
-  outline: 2px solid var(--color-linea-focus);
-}
-
 .modal-mensaje {
   margin: 0;
   min-height: 3vh;
-  font-family: sans-serif;
+  font-family: Arial, sans-serif;
   font-size: 2.2vh;
-  color: #ffffff;
+  color: var(--color-texto-claro);
 }
 
 .modal-botones {
@@ -326,14 +229,9 @@ input[type="password"]::-webkit-caps-lock-indicator {
   height: 5vh;
   border: none;
   border-radius: 1vh;
-  background: var(--color-campo-texto);
-  font-family: sans-serif;
+  background: var(--color-acento);
+  font-family: Arial, sans-serif;
   font-size: 2.4vh;
   color: var(--color-texto);
   cursor: pointer;
-}
-
-input::-ms-reveal,
-input::-ms-clear {
-  display: none;
 }

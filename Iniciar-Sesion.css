@@ -1,211 +1,79 @@
-:root {
-  --color-fondo-ventana: #BAD98E;
-  --color-barra-titulo: #94AE70;
-  --color-circulo: #BAD98E;
-  --color-campo-texto: #98C35D;
-  --color-texto: #000000;
-  --color-pildora: #472B2B;
-  --color-boton-fondo: #94AE70;
-  --color-texto-pildora: #FFFFFF;
-  --color-texto-boton-chico: #FFFFFF;
-  --font-family-global: sans-serif;
+/* Pantalla de inicio de sesion (Iniciar-Sesion.html) */
+
+.contenido {
+  flex: 1;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
 }
 
-* {
-    box-sizing: border-box;
-  }
-  
-  html, body {
-    margin: 0;
-    height: 100%;
-  }
-  
-  .ventana {
-    width: 100%;
-    min-height: 100vh;
-    background: var(--color-fondo-ventana);
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .barra-titulo {
-    background: var(--color-barra-titulo);
-    height: 6vh;
-    display: flex;
-    align-items: center;
-    padding: 0 2%;
-    flex-shrink: 0;
-  }
-  
-  .circulo {
-    display: flex;
-    justify-content: center;  
-    align-items: center;
-    width: 2vw;
-    height: 2vw;
-    border-radius: 50%;
-    background: var(--color-circulo);
-  }
-  
-.circulo img{
-  width: 80%;       
-  height: auto;
+.campo-texto {
+  width: 50%;
+  height: 6vh;
+  font-size: 3vh;
+}
+
+.columna-botones {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 5vh;
+}
+
+.enlace-boton {
+  width: 100%;
+}
+
+.boton {
+  width: 100%;
+  height: 12vh;
+  background: var(--color-barra);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pildora {
+  width: 85%;
+  height: 50%;
+  border-radius: 20px;
+  background: var(--color-panel);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  color: var(--color-texto-claro);
+  text-align: center;
+  padding: 0 8px;
+}
+
+.entrada {
   display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--color-texto-claro);
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  text-align: left;
 }
-  
-  .contenido {
-    flex: 1;
-    padding:  40px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 30px; 
-  }
-  
-  .campo-texto {
-    width: 50%;
-    height: 6vh;
-    background: var(--color-campo-texto);
-    border: none;
-    font-family: var(--font-family-global);
-    font-size: 3vh;
-    color: var(--color-texto);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
 
-  .franquito{
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    margin: 0;
-    padding: 0 12px;
-    background: transparent;
-    border: 0;
-    outline: none;
-    color: var(--color-texto-pildora);
-    font-family: var(--font-family-global);
-    font-size: 0.8rem;
-    text-align: left;
-  }
+.entrada::placeholder {
+  color: var(--color-texto-claro);
+}
 
-  .franquito::placeholder {
-    color: var(--color-texto-pildora);
-  }
-
-  .control-contrasena {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .control-contrasena .franquito {
-    padding-right: 36px;
-  }
-
-  input[type="password"]::-webkit-caps-lock-indicator {
-    display: none !important;
-    visibility: hidden;
-  }
-
-  .boton-visibilidad {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    display: grid;
-    place-items: center;
-    transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    padding: 2px;
-    border: 0;
-    background: var(--color-pildora);
-    isolation: isolate;
-    cursor: pointer;
-  }
-
-  .boton-visibilidad img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-  }
-
-  .boton-visibilidad:focus-visible {
-    outline: 2px solid var(--color-texto-pildora);
-    border-radius: 4px;
-  }
-  
-  .columna-botones {
-    width: 30%; 
-    display: flex;
-    flex-direction: column;
-    gap: 5vh;
-  }
-  
-  .enlace-boton {
-    text-decoration: none;
-    color: inherit;
-    width: 100%;
-  }
-  
-  .enlace-boton .boton {
-    width: 100%;
-  }
-  
-  .boton {
-    width: 24%;
-    height: 12vh;
-    background: var(--color-boton-fondo);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-  
-  .pildora {
-    width: 85%;
-    height: 50%;
-    border-radius: 20px;
-    background: var(--color-pildora);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-family-global);
-    font-size: 0.8rem;
-    color: var(--color-texto-pildora);
-    text-align: center;
-    padding: 0 8px;
-  }
-  
-  .enlace-boton-chico {
-    text-decoration: none;
-    display: flex;
-    justify-content: center;
-  }
-  
-  .boton-chico {
-    display: block;
-    width: 150px;          
-    padding: 1.2vh 6%;
-    border-radius: 20px;
-    background: var(--color-pildora);
-    font-family: var(--font-family-global);
-    font-size: 0.8rem;
-    color: var(--color-texto-boton-chico);
-    cursor: pointer;
-    text-align: center;
-    margin: 0 auto;
-  }
-
-input::-ms-reveal,
-input::-ms-clear {
-  display: none;
+.control-contrasena .entrada {
+  padding-right: 36px;
 }

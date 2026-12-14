@@ -4,7 +4,7 @@ const CLAVE_SESION = 'id_usuario';
 const PAGINAS = {
   bienvenida: 'Bienvenida.html',
   home: 'Home.html',
-  perfil: 'perfil.html',
+  perfil: 'Perfil.html',
   campo: 'campo.html',
   informacion: 'Informacion.html',
   historial: 'Historial.html',
@@ -12,6 +12,8 @@ const PAGINAS = {
   agregar: 'lista.html'
 };
 
+// Validacion de los valores minimos y maximos de cada variable.
+// La usan las paginas de agregar (lista.html) y editar (editar.html).
 function validarLimites() {
   const rangos = [
     { nombre: 'Humedad', minimo: 'humedad-min', maximo: 'humedad-max' },
@@ -65,10 +67,48 @@ function validarLimites() {
   return validos;
 }
 
-function guardarSesion(id) { 
+// Los inputs de numeros muestran el valor con su unidad (%, °C, S)
+// y no dejan escribir letras.
+function valorNumerico(input) {
+  const n = parseInt(input.value.replace(/\D/g, ''), 10);
+  if (isNaN(n)) {
+    return 0;
+  }
+  return n;
+}
+
+function mostrarValor(input, n) {
+  let max = Infinity;
+  if (input.dataset.max) {
+    max = Number(input.dataset.max);
+  }
+  n = Math.max(0, Math.min(n, max));
+  input.value = n + input.dataset.sufijo;
+  return n;
+}
+
+function configurarCamposNumericos() {
+  document.querySelectorAll('.campo-num').forEach(function (input) {
+    input.addEventListener('input', function () {
+      const texto = input.value.replace(/\D/g, '');
+      if (texto === '') {
+        input.value = '';
+        validarLimites();
+        return;
+      }
+
+      const n = mostrarValor(input, parseInt(texto, 10));
+      const pos = String(n).length;
+      input.setSelectionRange(pos, pos);
+      validarLimites();
+    });
+  });
+}
+
+function guardarSesion(id) {
   localStorage.setItem(CLAVE_SESION, String(id));
- }
- 
+}
+
 function obtenerIdUsuario() {
   const n = Number(localStorage.getItem(CLAVE_SESION));
   if (n > 0) {
@@ -76,6 +116,17 @@ function obtenerIdUsuario() {
   }
   return null;
 }
+
+function requerirSesion() {
+  const id = obtenerIdUsuario();
+  if (!id) {
+    window.location.href = PAGINAS.bienvenida;
+    return null;
+  }
+  return id;
+}
+
+// Boton con icono para mostrar u ocultar la contraseña.
 function configurarVisibilidadContrasena(idEntrada, idBoton) {
   const entrada = document.getElementById(idEntrada);
   const boton = document.getElementById(idBoton);
@@ -91,300 +142,116 @@ function configurarVisibilidadContrasena(idEntrada, idBoton) {
     const mostrar = entrada.type === 'password';
     if (mostrar) {
       entrada.type = 'text';
-    } else {
-      entrada.type = 'password';
-    }
-    if (mostrar) {
       icono.src = 'img/contrasena-visible.png';
     } else {
+      entrada.type = 'password';
       icono.src = 'img/contrasena-oculta.png';
     }
   });
   return ocultar;
 }
-function requerirSesion() {
-  const id = obtenerIdUsuario();
-  if (!id) {
-    window.location.href = PAGINAS.bienvenida;
-    return null;
-  }
-  return id;
-}
 
 async function cerrarSesion() {
   try {
-    const respuesta = await fetch(API_URL + '/api/auth/logout', {
-      method: 'POST'
-    });
-
-    if (!respuesta.ok) {
-      const datosError = await respuesta.json();
-      throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
-    }
+    await fetch(API_URL + '/api/auth/logout', { method: 'POST' });
+  } catch (e) {
+    console.error(e);
   }
-  catch (e) { console.error(e); }
   localStorage.removeItem(CLAVE_SESION);
   window.location.href = PAGINAS.bienvenida;
 }
 
-async function listarCampos() {
-  const parametros = new URLSearchParams();
-  parametros.set('id_usuario', obtenerIdUsuario());
-
-  const respuesta = await fetch(API_URL + '/api/campos?' + parametros.toString());
+async function pedir(url) {
+  const respuesta = await fetch(url);
   if (!respuesta.ok) {
     const datosError = await respuesta.json();
     throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
   }
+  return respuesta.json();
+}
 
-  const datos = await respuesta.json();
+async function listarCampos() {
+  const url = API_URL + '/api/campos?id_usuario=' + obtenerIdUsuario();
+  const datos = await pedir(url);
   return datos.campos;
 }
 
 async function pedirRangos(idCampo) {
-  const parametros = new URLSearchParams();
-  parametros.set('id_usuario', obtenerIdUsuario());
-
-  const url = API_URL + `/api/campos/${idCampo}/valores-predeterminados?` + parametros.toString();
-  const respuesta = await fetch(url);
-
-  if (respuesta.status === 404) {
+  const url = API_URL + '/api/campos/' + idCampo + '/valores-predeterminados?id_usuario=' + obtenerIdUsuario();
+  try {
+    const datos = await pedir(url);
+    return datos.valores;
+  } catch (e) {
+    // El campo todavia no tiene rangos guardados.
     return null;
   }
-  if (!respuesta.ok) {
-    const datosError = await respuesta.json();
-    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
-  }
-
-  const datos = await respuesta.json();
-  return datos.valores;
 }
 
 async function pedirValorActual(dispositivo) {
-  const parametros = new URLSearchParams();
-  parametros.set('id_usuario', obtenerIdUsuario());
-
-  const ruta = `/api/sensores/${encodeURIComponent(dispositivo)}/ultimos-datos`;
-  const url = API_URL + ruta + '?' + parametros.toString();
-  const respuesta = await fetch(url);
-
-  if (respuesta.status === 404) {
+  const ruta = API_URL + '/api/sensores/' + encodeURIComponent(dispositivo) + '/ultimos-datos';
+  const url = ruta + '?id_usuario=' + obtenerIdUsuario();
+  try {
+    const datos = await pedir(url);
+    return datos.dato.medidas_tierras;
+  } catch (e) {
+    // Si el sensor todavia no mando nada, mostramos los valores vacios.
     return { temperatura: null, humedad: null, conductividad: null };
   }
-  if (!respuesta.ok) {
-    const datosError = await respuesta.json();
-    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
-  }
-
-  const datos = await respuesta.json();
-  const medidas = datos.dato.medidas_tierras;
-  return {
-    temperatura: medidas.temperatura,
-    humedad: medidas.humedad,
-    conductividad: medidas.conductividad
-  };
 }
 
 async function pedirMedicionesHistoricas(dispositivo) {
-  const parametros = new URLSearchParams();
-  parametros.set('id_usuario', obtenerIdUsuario());
-
-  const ruta = `/api/sensores/${encodeURIComponent(dispositivo)}/datos`;
-  const url = API_URL + ruta + '?' + parametros.toString();
-  const respuesta = await fetch(url);
-  if (!respuesta.ok) {
-    const datosError = await respuesta.json();
-    throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
-  }
-
-  const datos = await respuesta.json();
+  const ruta = API_URL + '/api/sensores/' + encodeURIComponent(dispositivo) + '/datos';
+  const url = ruta + '?id_usuario=' + obtenerIdUsuario();
+  const datos = await pedir(url);
   return datos.datos;
 }
 
+// Devuelve 5 valores para el grafico: promedio de cada quinto
+// del periodo elegido (ultimos 30 minutos o ultimos 7 dias).
 async function pedirHistorial(dispositivo, tipo, rango) {
   const datos = await pedirMedicionesHistoricas(dispositivo);
-  const clave = tipo;
-  const dia = 24 * 3600 * 1000;
-  let edades;
-  if (rango === '30m') {
-    edades = [30 * 60 * 1000, 20 * 60 * 1000, 10 * 60 * 1000, 5 * 60 * 1000, 0];
-  } else {
-    edades = [7 * dia, 5 * dia, 3 * dia, dia, 12 * 3600 * 1000];
-  }
-  const ventana = edades[0];
+  const duraciones = {
+    '30m': 30 * 60 * 1000,
+    '7d': 7 * 24 * 60 * 60 * 1000
+  };
+  const ventana = duraciones[rango] || duraciones['30m'];
   const ahora = Date.now();
   const inicio = ahora - ventana;
-  const puntos = edades.map(function (edad) {
-    return ahora - edad;
-  });
-  const tramos = puntos.map(function (punto, i) {
-    let inicioTramo = inicio;
-    if (i > 0) {
-      inicioTramo = (puntos[i - 1] + punto) / 2;
-    }
+  const valores = [];
 
-    let finTramo = ahora + 1;
-    if (i < puntos.length - 1) {
-      finTramo = (punto + puntos[i + 1]) / 2;
-    }
+  for (let i = 0; i < 5; i++) {
+    const desde = inicio + (ventana / 5) * i;
+    const hasta = inicio + (ventana / 5) * (i + 1);
+    let suma = 0;
+    let cantidad = 0;
 
-    return { inicio: inicioTramo, fin: finTramo };
-  });
+    datos.forEach(function (medicion) {
+      const t = new Date(medicion.dia_hora).getTime();
+      const valor = medicion.medidas_tierras ? medicion.medidas_tierras[tipo] : null;
+      if (t >= desde && t < hasta && typeof valor === 'number') {
+        suma = suma + valor;
+        cantidad++;
+      }
+    });
 
-  console.log('Tramos calculados:', tramos);
-
-  const sumas = Array(5).fill(0);
-  const cuentas = Array(5).fill(0);
-  datos.forEach(d => {
-    let t;
-    if (typeof d.dia_hora === 'number') {
-      t = d.dia_hora;
+    if (cantidad > 0) {
+      valores.push(suma / cantidad);
     } else {
-      t = new Date(d.dia_hora).getTime();
+      valores.push(null);
     }
-    const original = d.medidas_tierras && d.medidas_tierras[clave];
-    const v = Number(original);
-    if (original === null || original === undefined || original === '' ||
-        !Number.isFinite(t) || !Number.isFinite(v) || t < inicio || t > ahora + 5 * 60 * 1000) return;
-    const tiempo = Math.min(t, ahora);
-    const i = tramos.findIndex((tramo, indice) => {
-      if (tiempo < tramo.inicio) {
-        return false;
-      }
-      if (indice === tramos.length - 1) {
-        return tiempo <= tramo.fin;
-      }
-      return tiempo < tramo.fin;
-    });
-    if (i < 0) return;
-    sumas[i] += v;
-    cuentas[i]++;
-  });
-  return sumas.map(function (s, i) {
-    if (cuentas[i] > 0) {
-      return s / cuentas[i];
-    }
-    return null;
-  });
+  }
+
+  return valores;
 }
 
+// Trae las notificaciones del usuario desde el servidor.
 async function pedirNotificaciones() {
-  const rutas = [
-    'data/sensores.json',
-    'data/campos.json',
-    'data/valores-predeterminados.json',
-    'data/notificaciones.json'
-  ];
-  const respuestas = await Promise.all(rutas.map(function (ruta) {
-    return fetch(ruta, { cache: 'no-store' });
-  }));
-
-  for (let i = 0; i < respuestas.length; i++) {
-    if (!respuestas[i].ok) {
-      throw new Error('No se pudo leer ' + rutas[i] + ': HTTP ' + respuestas[i].status);
-    }
-  }
-
-  const [datosSensores, datosCampos, datosRangos, datosGuardados] = await Promise.all(
-    respuestas.map(function (respuesta) {
-      return respuesta.json();
-    })
-  );
-  const idUsuario = obtenerIdUsuario();
-  const camposUsuario = datosCampos.filter(function (campo) {
-    return String(campo.id_usuario) === String(idUsuario);
-  });
-  const notificaciones = [];
-  const clavesExistentes = new Set();
-
-  function buscarCampoDeNotificacion(notificacion) {
-    if (notificacion.id_campo !== undefined) {
-      return camposUsuario.find(function (campo) {
-        return String(campo.id) === String(notificacion.id_campo);
-      });
-    }
-    return camposUsuario.find(function (campo) {
-      return campo.id_dispositivo === notificacion.id_dispositivo;
-    });
-  }
-
-  datosGuardados.forEach(function (notificacion) {
-    const campo = buscarCampoDeNotificacion(notificacion);
-    if (!campo) return;
-
-    const clave = JSON.stringify([
-      campo.id,
-      notificacion.dia_hora,
-      notificacion.variable
-    ]);
-    clavesExistentes.add(clave);
-    notificaciones.push(Object.assign({}, notificacion, {
-      id_campo: campo.id,
-      id_usuario: campo.id_usuario,
-      nombre_campo: campo.nombre
-    }));
-  });
-
-  const mensajes = {
-    humedad: {
-      bajo: 'La humedad se encuentra bajo los valores mínimos',
-      alto: 'La humedad se encuentra por encima de los valores máximos'
-    },
-    temperatura: {
-      bajo: 'La temperatura se encuentra bajo los valores mínimos',
-      alto: 'La temperatura se encuentra por encima de los valores máximos'
-    },
-    conductividad: {
-      bajo: 'La conductividad eléctrica se encuentra bajo los valores mínimos',
-      alto: 'La conductividad se encuentra por encima de los valores máximos'
-    }
-  };
-
-  camposUsuario.forEach(function (campo) {
-    const rangos = datosRangos.find(function (rango) {
-      return String(rango.id_campo) === String(campo.id);
-    });
-    if (!rangos) return;
-
-    let ultimaMedicion = null;
-    datosSensores.forEach(function (medicion) {
-      if (medicion.id_dispositivo !== campo.id_dispositivo) return;
-      if (!Number.isFinite(Date.parse(medicion.dia_hora))) return;
-      if (!ultimaMedicion ||
-          Date.parse(medicion.dia_hora) > Date.parse(ultimaMedicion.dia_hora)) {
-        ultimaMedicion = medicion;
-      }
-    });
-    if (!ultimaMedicion) return;
-
-    ['humedad', 'temperatura', 'conductividad'].forEach(function (variable) {
-      const rango = rangos[variable];
-      const valor = ultimaMedicion.medidas_tierras[variable];
-      const lado = valor < rango.valorminimo ? 'bajo' :
-        valor > rango.valormaximo ? 'alto' : null;
-      if (!lado) return;
-
-      const clave = JSON.stringify([campo.id, ultimaMedicion.dia_hora, variable]);
-      if (clavesExistentes.has(clave)) return;
-      clavesExistentes.add(clave);
-
-      notificaciones.push({
-        id: clave,
-        id_campo: campo.id,
-        id_usuario: campo.id_usuario,
-        nombre_campo: campo.nombre,
-        id_dispositivo: campo.id_dispositivo,
-        dia_hora: ultimaMedicion.dia_hora,
-        variable: variable,
-        valor: valor,
-        mensaje: mensajes[variable][lado]
-      });
-    });
-  });
-
-  return notificaciones;
+  const url = API_URL + '/api/notificaciones?id_usuario=' + obtenerIdUsuario();
+  const datos = await pedir(url);
+  return datos.notificaciones;
 }
 
+// Paginas de editar usuario (nombre, mail o contraseña).
 function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }) {
   const idUsuario = requerirSesion();
   if (!idUsuario) return;

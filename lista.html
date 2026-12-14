@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pantalla de listas</title>
-  <link rel="stylesheet" href="lista.css?v=2">
+  <title>Earth-Grid - Agregar Campo</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="lista.css">
 </head>
 <body>
   <form id="form-agregar" class="ventana">
 
     <header class="barra-titulo">
       <button type="button" class="circulo">
-        <img src="img/logo.png" alt="Logo ">
+        <img src="img/logo.png" alt="Logo">
       </button>
     </header>
 
-    <div class="campo-texto">Creacion de Campos</div>
+    <div class="campo-texto">Creación de Campos</div>
 
     <ul class="lista lista-izq">
       <li class="item-lista item-encabezado">
@@ -42,10 +43,10 @@
       </li>
 
       <li class="item-lista">
-        <input class="linea linea-mm mm-izq campo-num" id="humedad-min" type="text" inputmode="numeric" autocomplete="off"
+        <input class="linea linea-min campo-num" id="humedad-min" type="text" inputmode="numeric" autocomplete="off"
                data-sufijo="%" data-max="100" placeholder="Valor Min." required>
 
-        <input class="linea linea-mm mm-der campo-num" id="humedad-max" type="text" inputmode="numeric" autocomplete="off"
+        <input class="linea linea-max campo-num" id="humedad-max" type="text" inputmode="numeric" autocomplete="off"
                data-sufijo="%" data-max="100" placeholder="Valor Max" required>
       </li>
 
@@ -55,10 +56,10 @@
       </li>
 
       <li class="item-lista">
-        <input class="linea linea-mm mm-izq campo-num" id="temperatura-min" type="text" inputmode="numeric" autocomplete="off"
+        <input class="linea linea-min campo-num" id="temperatura-min" type="text" inputmode="numeric" autocomplete="off"
                data-sufijo="°C" placeholder="Valor Min." required>
 
-        <input class="linea linea-mm mm-der campo-num" id="temperatura-max" type="text" inputmode="numeric" autocomplete="off"
+        <input class="linea linea-max campo-num" id="temperatura-max" type="text" inputmode="numeric" autocomplete="off"
                data-sufijo="°C" placeholder="Valor Max" required>
       </li>
 
@@ -68,23 +69,23 @@
       </li>
 
       <li class="item-lista">
-        <input class="linea linea-mm mm-izq campo-num" id="conductividad-min" type="text" inputmode="numeric" autocomplete="off"
+        <input class="linea linea-min campo-num" id="conductividad-min" type="text" inputmode="numeric" autocomplete="off"
                data-sufijo="S" placeholder="Valor Min." required>
 
-        <input class="linea linea-mm mm-der campo-num" id="conductividad-max" type="text" inputmode="numeric" autocomplete="off"
+        <input class="linea linea-max campo-num" id="conductividad-max" type="text" inputmode="numeric" autocomplete="off"
                data-sufijo="S" placeholder="Valor Max" required>
       </li>
     </ul>
 
     <button type="submit" class="enlace-boton">
       <div class="boton">
-        <div class="pildora">Guardar</div>
-        <div class="c-pildora"></div>
+        <div class="texto-boton">Guardar</div>
+        <div class="punto-boton"></div>
       </div>
     </button>
 
   </form>
-<script src="datos.js"></script>
+  <script src="datos.js"></script>
   <script src="lista.js"></script>
 </body>
 </html>

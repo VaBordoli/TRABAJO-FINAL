@@ -2,58 +2,55 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Ejemplo de ventana</title>
-
-  <link rel="stylesheet" href="Iniciar-Sesion.css?">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth-Grid - Iniciar Sesión</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="Iniciar-Sesion.css">
 </head>
 <body>
 
- 
   <div class="ventana">
 
     <div class="barra-titulo">
-      <div class="circulo ">
+      <div class="circulo">
         <img src="img/logo.png" alt="Logo">
       </div>
     </div>
 
     <div class="contenido">
-            
 
-      <div class="campo-texto">Iniciar Sesion</div>
-            
+      <div class="campo-texto">Iniciar Sesión</div>
 
       <div class="columna-botones">
-        
-        <a class="enlace-boton">
-          <div class="boton boton-superior">
+
+        <div class="enlace-boton">
+          <div class="boton">
             <div class="pildora">
-              <input type="text" class="franquito" placeholder="Nombre de Usuario" >
+              <input type="text" id="usuario" class="entrada" placeholder="Nombre de Usuario">
             </div>
           </div>
-        </a>
-        
-        <a  class="enlace-boton">
-          <div class="boton boton-inferior">
+        </div>
+
+        <div class="enlace-boton">
+          <div class="boton">
             <div class="pildora">
               <div class="control-contrasena">
-                <input type="password" id="contra" class="franquito" placeholder="Contraseña" autocomplete="current-password">
+                <input type="password" id="contra" class="entrada" placeholder="Contraseña" autocomplete="current-password">
                 <button type="button" class="boton-visibilidad" id="alternar-contra">
                   <img src="img/contrasena-oculta.png" alt="">
                 </button>
               </div>
             </div>
           </div>
-        </a>
+        </div>
       </div>
 
-      <a href="Home.html" class="enlace-boton-chico">
-        <div class="boton-chico">Continuar</div>
-      </a>
+      <button type="button" id="boton-continuar" class="boton-chico">Continuar</button>
 
     </div>
   </div>
-<script src="datos.js"></script>
+
+  <script src="datos.js"></script>
   <script src="Iniciar-Sesion.js"></script>
 
 </body>

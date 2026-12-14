@@ -1,47 +1,46 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informacion</title>
-    <link rel="stylesheet" href="Informacion.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth-Grid - Gráfico</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="Informacion.css">
 </head>
 <body>
-    <div class="ventana">
-        <div class="barra-titulo">
-           
-                <button type="button" class="circulo" id="boton-circulo">
-                              <img src="img/logo.png" alt="Logo ">
-                  </button>
-            
-        </div>
-
-        <div class="contenido">
-            <h1 id="titulo-informacion" class="campo-texto"></h1>
-
-            <div class="zona-grafico">
-                <div class="controles">
-                    <div class="grupo-toggle" id="toggle-tipo">
-                        <button type="button" class="opcion activa" data-tipo="temperatura">Temp°C</button>
-                        <button type="button" class="opcion" data-tipo="humedad">Hum %</button>
-                    </div>
-
-                    <div class="grupo-toggle" id="toggle-rango">
-                        <button type="button" class="opcion activa" data-rango="30m">Últimos 30 min</button>
-                        <button type="button" class="opcion" data-rango="7d">7 días</button>
-                    </div>
-                </div>
-
-                <div class="grafico-caja">
-                    <canvas id="grafico"></canvas>
-                    <p id="mensaje-grafico" class="mensaje" hidden></p>
-                    <p id="mensaje-rangos" class="mensaje-rangos" hidden></p>
-                </div>
-            </div>
-        </div>
+  <div class="ventana">
+    <div class="barra-titulo">
+      <button type="button" class="circulo" id="boton-circulo">
+        <img src="img/logo.png" alt="Logo">
+      </button>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="datos.js"></script>
-    <script src="Informacion.js"></script>
+
+    <div class="contenido">
+      <h1 id="titulo-informacion" class="campo-texto"></h1>
+
+      <div class="zona-grafico">
+        <div class="controles">
+          <div class="grupo-toggle" id="toggle-tipo">
+            <button type="button" class="opcion activa" data-tipo="temperatura">Temp°C</button>
+            <button type="button" class="opcion" data-tipo="humedad">Hum %</button>
+          </div>
+
+          <div class="grupo-toggle" id="toggle-rango">
+            <button type="button" class="opcion activa" data-rango="30m">Últimos 30 min</button>
+            <button type="button" class="opcion" data-rango="7d">7 días</button>
+          </div>
+        </div>
+
+        <div class="grafico-caja">
+          <canvas id="grafico"></canvas>
+          <p id="mensaje-grafico" class="mensaje" hidden></p>
+          <p id="mensaje-rangos" class="mensaje-rangos" hidden></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="datos.js"></script>
+  <script src="Informacion.js"></script>
 </body>
 </html>

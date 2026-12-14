@@ -1,52 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="perfil.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth-Grid - Editar Usuario</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="perfil.css">
 </head>
 <body>
 
+  <div class="ventana">
 
-    <div class="ventana">
+    <header class="barra-titulo">
+      <button type="button" class="circulo" id="boton-circulo">
+        <img src="img/logo.png" alt="Logo">
+      </button>
+    </header>
 
+    <main class="contenido">
+      <section class="perfil-datos">
+        <div class="campo-texto">Editar Usuario</div>
+        <input class="campo-texto" id="nuevo-usuario" type="text" placeholder="Nuevo Usuario" required>
 
-      <header class="barra-titulo">
-        <button type="button" class="circulo" id="boton-circulo">
-              <img src="img/logo.png" alt="Logo ">
-          
-      
-        </button>
-      </header>
- 
-   
-        <main class="contenido">
-    <section class="NOSEAMIGO">
-          <div class="campo-texto"> "Editar Usuario"</div>
-          <input class="campo-texto" id="nuevo-usuario" type="text" placeholder="Nuevo Usuario" required>
+        <div class="control-contrasena">
+          <input class="campo-texto" id="intro-contra" type="password" placeholder="Introducir Contraseña" autocomplete="current-password" required>
+          <button type="button" class="boton-visibilidad" id="alternar-intro-contra">
+            <img src="img/contrasena-oculta.png" alt="">
+          </button>
+        </div>
 
-          <div class="control-contrasena-editar">
-            <input class="campo-texto" id="intro-contra" type="password" placeholder="Introducir Contraseña" autocomplete="current-password" required>
-            <button type="button" class="boton-visibilidad-perfil" id="alternar-intro-contra">
-              <img src="img/contrasena-oculta.png" alt="">
-            </button>
-          </div>
+        <input class="campo-texto" id="confir-usuario" type="text" placeholder="Confirmar Usuario" required>
+      </section>
 
-          <input class="campo-texto" id="confir-usuario" type="text" placeholder="Confirmar Usuario" required>
+      <button id="cerrar-sesion" class="boton-limpio boton">
+        <div class="texto-boton">Cerrar Sesión</div>
+      </button>
 
-   </section>
+      <button type="button" id="link-regresar" class="boton-limpio continuar">Continuar</button>
+    </main>
+  </div>
 
-   <button id="cerrar-sesion" class="sacar-p boton">
-    <div class="p-b-cerrar-sesion"> Cerrar Sesion</div>
-   </button>
-
-   <a href="Home.html" id="link-regresar" >
-    <button class="continuar sacar-p">Continuar</button>
-</a>
-        </main>
-      </div>
-      <script src="datos.js"></script>
-    <script src="Editar-Nombre.js"></script>
+  <script src="datos.js"></script>
+  <script src="Editar-Nombre.js"></script>
 </body>
 </html>

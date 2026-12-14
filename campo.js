@@ -8,6 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('nombre-campo').textContent = parcela;
 
+  function volverACampo(pagina) {
+    window.location.href = pagina + '?id=' + idCampo +
+      '&parcela=' + encodeURIComponent(parcela) +
+      '&dispositivo=' + encodeURIComponent(dispositivo);
+  }
+
   function mostrar(id, valor) {
     if (valor === null || valor === undefined) {
       document.getElementById(id).textContent = '--';
@@ -18,10 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function cargarDatos() {
     try {
-      const datos = await pedirValorActual(dispositivo);
-      mostrar('temperatura', datos.temperatura);
-      mostrar('humedad', datos.humedad);
-      mostrar('conductividad', datos.conductividad);
+      const medidas = await pedirValorActual(dispositivo);
+      mostrar('temperatura', medidas.temperatura);
+      mostrar('humedad', medidas.humedad);
+      mostrar('conductividad', medidas.conductividad);
     } catch (error) {
       mostrar('temperatura', null);
       mostrar('humedad', null);
@@ -38,18 +44,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('boton-historial').addEventListener('click', () => {
-    const nuevos = new URLSearchParams();
-    nuevos.set('id', idCampo);
-    nuevos.set('parcela', parcela);
-    nuevos.set('dispositivo', dispositivo);
-    window.location.href = PAGINAS.historial + '?' + nuevos.toString();
+    volverACampo(PAGINAS.historial);
   });
 
   document.getElementById('boton-informacion').addEventListener('click', () => {
-    const nuevos = new URLSearchParams();
-    nuevos.set('id', idCampo);
-    nuevos.set('parcela', parcela);
-    nuevos.set('dispositivo', dispositivo);
-    window.location.href = PAGINAS.informacion + '?' + nuevos.toString();
+    volverACampo(PAGINAS.informacion);
   });
 });

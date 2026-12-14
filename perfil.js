@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const inputMail = document.getElementById('mail-usuario');
   const inputContra = document.getElementById('contra-usuario');
 
+  // Los datos se muestran solo para lectura; se editan en otras paginas.
   inputNombre.readOnly = true;
   inputMail.readOnly = true;
   inputContra.readOnly = true;
@@ -18,26 +19,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('cerrar-sesion').addEventListener('click', cerrarSesion);
 
   try {
-    const parametros = new URLSearchParams();
-    parametros.set('id_usuario', idUsuario);
-
-    const respuesta = await fetch(API_URL + '/api/auth/perfil?' + parametros.toString());
-    if (!respuesta.ok) {
-      const datosError = await respuesta.json();
-      const error = new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
-      error.status = respuesta.status;
-      throw error;
-    }
-
-    const datos = await respuesta.json();
+    const datos = await pedir(API_URL + '/api/auth/perfil?id_usuario=' + idUsuario);
     inputNombre.value = datos.usuario.nombredeusuario || '';
     inputMail.value = datos.usuario.email || '';
   } catch (err) {
     alert(err.message);
-    if (err.status === 404) cerrarSesion();
   }
 
-  const botonEliminar = document.getElementById('eliminar-cuenta');
+  // Modal para eliminar la cuenta.
   const modal = document.getElementById('modal-eliminar');
   const inputConfirmar = document.getElementById('contra-confirmar');
   const restablecerVisibilidad = configurarVisibilidadContrasena(
@@ -45,29 +34,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     'alternar-contra-confirmar'
   );
   const mensaje = document.getElementById('mensaje-eliminar');
-  const botonCancelar = document.getElementById('cancelar-eliminar');
-  const botonConfirmar = document.getElementById('confirmar-eliminar');
 
   function abrirModal() {
     restablecerVisibilidad();
     inputConfirmar.value = '';
     mensaje.textContent = '';
     modal.hidden = false;
-    inputConfirmar.focus();
   }
   function cerrarModal() {
-    restablecerVisibilidad();
     modal.hidden = true;
     inputConfirmar.value = '';
   }
 
-  botonEliminar.addEventListener('click', abrirModal);
-  botonCancelar.addEventListener('click', cerrarModal);
+  document.getElementById('eliminar-cuenta').addEventListener('click', abrirModal);
+  document.getElementById('cancelar-eliminar').addEventListener('click', cerrarModal);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) cerrarModal();
   });
 
-  botonConfirmar.addEventListener('click', async () => {
+  document.getElementById('confirmar-eliminar').addEventListener('click', async () => {
     const ingresada = inputConfirmar.value;
     if (!ingresada) {
       mensaje.textContent = 'Ingresá tu contraseña';
@@ -87,15 +72,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (!respuesta.ok) {
         const datosError = await respuesta.json();
-        const error = new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
-        error.status = respuesta.status;
-        throw error;
+        throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
       }
 
       localStorage.removeItem(CLAVE_SESION);
       window.location.href = PAGINAS.bienvenida;
     } catch (err) {
-      if (err.status === 401) {
+      if (err.message.toLowerCase().includes('contraseña')) {
         mensaje.textContent = 'La contraseña no coincide';
       } else {
         mensaje.textContent = err.message;

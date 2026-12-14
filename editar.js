@@ -1,34 +1,5 @@
-function valorNumerico(input) {
-  const n = parseInt(input.value.replace(/\D/g, ''), 10);
-  if (isNaN(n)) {
-    return 0;
-  }
-  return n;
-}
-function mostrar(input, n) {
-  let max = Infinity;
-  if (input.dataset.max) {
-    max = Number(input.dataset.max);
-  }
-  n = Math.max(0, Math.min(n, max));
-  input.value = n + input.dataset.sufijo;
-  return n;
-}
-document.querySelectorAll('.campo-num').forEach(function (input) {
-  input.addEventListener('input', function () {
-    const texto = input.value.replace(/\D/g, '');
-    if (texto === '') {
-      input.value = '';
-      validarLimites();
-      return;
-    }
+configurarCamposNumericos();
 
-    const n = mostrar(input, parseInt(texto, 10));
-    const pos = String(n).length;
-    input.setSelectionRange(pos, pos);
-    validarLimites();
-  });
-});
 (async function () {
   const idUsuario = requerirSesion();
   if (!idUsuario) return;
@@ -43,12 +14,15 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
 
   const inputNombre = document.getElementById('nombre-parcela');
   const inputSensor = document.getElementById('nSensor');
-  const botonCirculo = document.getElementById('boton-circulo');
-  if (botonCirculo) botonCirculo.addEventListener('click', irHome);
 
   let campo;
   try {
-    campo = (await listarCampos()).find(c => String(c.id) === idCampo);
+    const campos = await listarCampos();
+    campos.forEach(function (c) {
+      if (String(c.id) === idCampo) {
+        campo = c;
+      }
+    });
   } catch (err) {
     alert(err.message);
     return;
@@ -63,7 +37,8 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
   inputSensor.value = campo.id_dispositivo;
   inputSensor.readOnly = true;
 
-  const MAPA = [
+  // Cargamos los rangos guardados de este campo.
+  const IDS_RANGOS = [
     ['humedad-min', 'humedad', 'valorminimo'],
     ['humedad-max', 'humedad', 'valormaximo'],
     ['temperatura-min', 'temperatura', 'valorminimo'],
@@ -74,8 +49,8 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
   try {
     const rangos = await pedirRangos(campo.id);
     if (rangos) {
-      MAPA.forEach(([id, tipo, lado]) => {
-        mostrar(document.getElementById(id), Number(rangos[tipo][lado]) || 0);
+      IDS_RANGOS.forEach(function (fila) {
+        mostrarValor(document.getElementById(fila[0]), Number(rangos[fila[1]][fila[2]]) || 0);
       });
     }
   } catch (err) {
@@ -98,12 +73,10 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
     const leer = (id) => valorNumerico(document.getElementById(id));
 
     try {
+      // Si cambió el nombre, lo actualizamos.
       if (nuevoNombre !== campo.nombre) {
-        const parametros = new URLSearchParams();
-        parametros.set('id_usuario', idUsuario);
-
         const respuestaNombre = await fetch(
-          API_URL + `/api/campos/${campo.id}?` + parametros.toString(),
+          API_URL + '/api/campos/' + campo.id + '?id_usuario=' + idUsuario,
           {
             method: 'PUT',
             headers: {
@@ -112,18 +85,15 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
             body: JSON.stringify({ nombre: nuevoNombre })
           }
         );
-
         if (!respuestaNombre.ok) {
           const datosError = await respuestaNombre.json();
           throw new Error(datosError.message || 'Error HTTP: ' + respuestaNombre.status);
         }
       }
 
-      const parametrosRangos = new URLSearchParams();
-      parametrosRangos.set('id_usuario', idUsuario);
-
+      // Guardamos los rangos.
       const respuestaRangos = await fetch(
-        API_URL + `/api/campos/${campo.id}/valores-predeterminados?` + parametrosRangos.toString(),
+        API_URL + '/api/campos/' + campo.id + '/valores-predeterminados?id_usuario=' + idUsuario,
         {
           method: 'PUT',
           headers: {
@@ -134,8 +104,8 @@ document.querySelectorAll('.campo-num').forEach(function (input) {
             temperatura: { valorminimo: leer('temperatura-min'), valormaximo: leer('temperatura-max') },
             conductividad: { valorminimo: leer('conductividad-min'), valormaximo: leer('conductividad-max') }
           })
-        });
-
+        }
+      );
       if (!respuestaRangos.ok) {
         const datosError = await respuestaRangos.json();
         throw new Error(datosError.message || 'Error HTTP: ' + respuestaRangos.status);

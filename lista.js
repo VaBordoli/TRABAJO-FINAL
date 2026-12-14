@@ -1,36 +1,8 @@
-function valorNumerico(input) {
-  const n = parseInt(input.value.replace(/\D/g, ''), 10);
-  if (isNaN(n)) {
-    return 0;
-  }
-  return n;
-}
-function mostrar(input, n) {
-  let max = Infinity;
-  if (input.dataset.max) {
-    max = Number(input.dataset.max);
-  }
-  n = Math.max(0, Math.min(n, max));
-  input.value = n + input.dataset.sufijo;
-  return n;
-}
-document.querySelectorAll('.campo-num').forEach(function (input) {
-  input.addEventListener('input', function () {
-    const texto = input.value.replace(/\D/g, '');
-    if (texto === '') {
-      input.value = '';
-      validarLimites();
-      return;
-    }
+configurarCamposNumericos();
 
-    const n = mostrar(input, parseInt(texto, 10));
-    const pos = String(n).length;
-    input.setSelectionRange(pos, pos);
-    validarLimites();
-  });
-});
 const idUsuario = requerirSesion();
 const form = document.getElementById('form-agregar');
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!idUsuario) return;
@@ -47,7 +19,7 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
-  const body = {
+  const cuerpo = {
     id_usuario: idUsuario,
     nombre: nombre,
     id_dispositivo: sensor,
@@ -62,7 +34,7 @@ form.addEventListener('submit', async (e) => {
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(body)
+      body: JSON.stringify(cuerpo)
     });
 
     if (!respuesta.ok) {

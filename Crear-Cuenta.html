@@ -2,70 +2,67 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Ejemplo de ventana</title>
-
-  <link rel="stylesheet" href="Crear-Cuenta.css?v=3">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth-Grid - Crear Cuenta</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="Crear-Cuenta.css">
 </head>
 <body>
 
- 
   <div class="ventana">
 
     <div class="barra-titulo">
-      <div class="circulo ">
+      <div class="circulo">
         <img src="img/logo.png" alt="Logo">
       </div>
     </div>
 
     <div class="contenido">
 
-      <div class="nose">
-            
+      <div class="grupo-formulario">
 
-      <div class="campo-texto">Crear Cuenta</div>
-            
+        <div class="campo-texto">Crear Cuenta</div>
 
-      <div class="columna-botones">
+        <div class="columna-botones">
 
-        <a class="enlace-boton">
-          <div class="boton boton-superior">
-            <div class="pildora">
-              <input type="text" id="mail"  class="franquito" placeholder="Mail" >
-            </div>
-          </div>
-        </a>
-        
-        <a class="enlace-boton">
-          <div class="boton boton-superior">
-            <div class="pildora">
-              <input type="text" id="nUsuario" class="franquito" placeholder="Nombre de Usuario" >
-            </div>
-          </div>
-        </a>
-        
-        <a  class="enlace-boton">
-          <div class="boton boton-inferior">
-            <div class="pildora">
-              <div class="control-contrasena">
-                <input type="password" id="contra" class="franquito" placeholder="Contraseña" autocomplete="new-password">
-                <button type="button" class="boton-visibilidad" id="alternar-contra">
-                  <img src="img/contrasena-oculta.png" alt="">
-                </button>
+          <div class="enlace-boton">
+            <div class="boton">
+              <div class="pildora">
+                <input type="text" id="mail" class="entrada" placeholder="Mail">
               </div>
             </div>
           </div>
-        </a>
+
+          <div class="enlace-boton">
+            <div class="boton">
+              <div class="pildora">
+                <input type="text" id="nUsuario" class="entrada" placeholder="Nombre de Usuario">
+              </div>
+            </div>
+          </div>
+
+          <div class="enlace-boton">
+            <div class="boton">
+              <div class="pildora">
+                <div class="control-contrasena">
+                  <input type="password" id="contra" class="entrada" placeholder="Contraseña" autocomplete="new-password">
+                  <button type="button" class="boton-visibilidad" id="alternar-contra">
+                    <img src="img/contrasena-oculta.png" alt="">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="boton-continuar" class="boton-chico">Continuar</button>
+
       </div>
-
-      <a href="Home.html" class="enlace-boton-chico">
-        <div class="boton-chico">Continuar</div>
-      </a>
-
-    </div>
 
     </div>
   </div>
-<script src="datos.js"></script>
+
+  <script src="datos.js"></script>
   <script src="Crear-Cuenta.js"></script>
 
 </body>
