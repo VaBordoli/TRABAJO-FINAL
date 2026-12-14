@@ -119,6 +119,7 @@ html, body {
   width: 20vw;
   height: 10vh;
   background: var(--color-boton-fondo);
+  border: none; 
   border-radius: 500px;
 }
 
@@ -141,7 +142,8 @@ html, body {
   width: 20vw;
   height: 10vh;
   background: var(--color-boton-fondo);
-  border-radius: 500px;
+  border-radius: 500px; 
+  border: none; 
 }
 
 .fila-perfil {
