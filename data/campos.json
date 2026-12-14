@@ -94,5 +94,11 @@
     "id_usuario": 12,
     "nombre": "hola",
     "id_dispositivo": "sensor_6"
+  },
+  {
+    "id": 16,
+    "id_usuario": 13,
+    "nombre": "hola",
+    "id_dispositivo": "sensor-9"
   }
 ]

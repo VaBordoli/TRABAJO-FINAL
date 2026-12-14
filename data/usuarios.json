@@ -64,5 +64,11 @@
     "email": "hola@gmail.com",
     "nombredeusuario": "hola",
     "contraseña": "scrypt$72a6e262519182ca87c21c07afd506ea$48b4d9bc46240a92a7f86aaefcc999be7f40d400e243f1115b74ab4389fe41c725c44e3662fbac2f464fd3b69d21b4df0e7a078263ad32756bf3fb00e6917e12"
+  },
+  {
+    "id_usuario": 13,
+    "email": "yo@gmail.com",
+    "nombredeusuario": "yo",
+    "contraseña": "scrypt$e4988ac05e3119914f87e562b7b04ce8$dadf0811d8ac10e78993a26ccce3b997396baf217e94f34f7054c6489a905f6c2a54b722eff834b3f5ea2b76c075e99ef3d00dcfd48986bcbe333fbd7c358d93"
   }
 ]
