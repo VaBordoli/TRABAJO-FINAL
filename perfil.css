@@ -4,7 +4,8 @@
   --color-circulo: #BAD98E;
 
   --color-campo-texto: #98C35D;
-  --color-texto: #000000;
+  --color-campo-placeholder: black;
+  --color-texto: black;
 
   --color-lista-fondo: #472B2B;
   --color-marca: #94AE70;
@@ -91,6 +92,10 @@ html, body {
   font-size: 4vh;
   justify-content: center;
   align-items: center;
+}
+
+.campo-texto::placeholder{
+  color: var(--color-campo-placeholder)
 }
 
 .NOSEAMIGO {
