@@ -45,6 +45,9 @@ html, body {
   height: 2vw;
   border-radius: 50%;
   background: var(--color-fondo);
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .circulo img {
