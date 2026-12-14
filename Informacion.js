@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const idCampo = params.get('id') || '';
   const dispositivo = params.get('dispositivo') || '';
 
-  document.getElementById('titulo-informacion').textContent = 'Campo "' + nombreParcela + '"';
+  document.getElementById('titulo-informacion').textContent = 'Campo “' + nombreParcela + '”';
 
   document.getElementById('boton-circulo').addEventListener('click', () => {
     window.location.href = PAGINAS.campo + '?id=' + idCampo +

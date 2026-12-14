@@ -9,11 +9,15 @@
 }
 
 .campo-texto {
+  align-self: center;
   width: 60%;
   height: 9vh;
-  align-self: center;
   margin-top: -4vh;
+  border: none;
+  outline: none;
   padding: 0 3%;
+  font-family: sans-serif;
+  color: var(--color-texto);
   font-size: 4vh;
 }
 
@@ -65,10 +69,29 @@
   min-height: 10px;
   border-radius: 50%;
   background: var(--color-barra);
+  flex-shrink: 0;
   border: none;
   padding: 0;
   cursor: pointer;
-  flex-shrink: 0;
+}
+
+.lista-chica .linea {
+  border-radius: 10px;
+}
+
+.lista-chica .marca {
+  border-radius: 50%;
+  background: var(--color-barra);
+}
+
+.item-encabezado .linea {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 6vh;
+  font-size: 4vh;
+  color: var(--color-texto);
 }
 
 .linea {
@@ -79,27 +102,16 @@
   border: none;
   outline: none;
   padding: 0 3%;
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 0.8rem;
   color: var(--color-texto);
   min-width: 0;
+  display: inline-block;
+  appearance: none;
 }
 
-.item-encabezado .linea {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 6vh;
-  font-size: 4vh;
-}
-
-.lista-chica .linea {
-  border-radius: 10px;
-}
-
-.lista-chica .marca {
-  background: var(--color-fondo);
+.linea:focus {
+  background: var(--color-acento);
 }
 
 .fila-botones {
@@ -136,7 +148,7 @@
   align-items: center;
   justify-content: center;
   color: var(--color-texto-claro);
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 70%;
   width: 70%;
   height: 45%;
@@ -157,18 +169,7 @@
   margin-left: 6%;
 }
 
-/* Seleccion de un campo de la lista grande. */
-
-.lista-grande {
-  min-height: 54vh;
-  max-height: 54vh;
-  overflow-y: auto;
-}
-
-.lista-grande .item-lista {
-  position: relative;
-  cursor: pointer;
-}
+/* Seleccion de un campo en la lista grande. */
 
 .marca,
 .lista-grande .linea {
@@ -176,7 +177,18 @@
   z-index: 1;
 }
 
-.lista-grande .item-lista.seleccionado .marca {
+.lista-grande .item-lista {
+  position: relative;
+  cursor: pointer;
+}
+
+.lista-grande {
+  min-height: 54vh;
+  max-height: 54vh;
+  overflow-y: auto;
+}
+
+.item-lista.seleccionado .marca {
   background: var(--color-panel);
 }
 
@@ -204,8 +216,6 @@
   cursor: default;
 }
 
-/* Notificaciones. */
-
 .lista-chica {
   max-height: 54vh;
   overflow-y: auto;
@@ -227,6 +237,10 @@
   background: var(--color-acento);
 }
 
+.linea.notificacion:focus-visible {
+  outline: 2px solid var(--color-acento);
+}
+
 .borrar-notificacion {
   width: 1.6vw;
   height: 1.6vw;
@@ -235,7 +249,7 @@
   border: none;
   border-radius: 50%;
   padding: 0;
-  background: var(--color-fondo);
+  background: var(--color-barra);
   color: var(--color-texto);
   font-size: 0.7rem;
   line-height: 1;
@@ -245,6 +259,21 @@
 
 /* Detalle de una notificacion. */
 
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-fondo[hidden] {
+  display: none;
+}
+
 .modal-caja {
   width: min(560px, 100%);
   max-height: 85vh;
@@ -252,6 +281,7 @@
   padding: 24px;
   border-radius: 12px;
   background: var(--color-fondo);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
 }
 
 .modal-encabezado {
@@ -264,7 +294,7 @@
 
 .modal-titulo {
   margin: 0;
-  font: 600 1.25rem Arial, sans-serif;
+  font: 600 1.25rem sans-serif;
 }
 
 .modal-cerrar {
@@ -283,6 +313,7 @@
   grid-template-columns: minmax(110px, 0.4fr) minmax(0, 1fr);
   gap: 12px 16px;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .modal-datos dt {

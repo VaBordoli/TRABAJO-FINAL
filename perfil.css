@@ -2,7 +2,15 @@
    (Perfil.html, Editar-Nombre.html, Editar-Mail.html, Editar-Contra.html) */
 
 html, body {
+  width: 100%;
+  height: 100vh;
+  padding: 0;
   overflow: hidden;
+}
+
+.ventana {
+  width: 100%;
+  min-height: 100vh;
 }
 
 .contenido {
@@ -18,7 +26,11 @@ html, body {
   width: 60%;
   height: 9vh;
   margin: 2vh;
+  border: none;
+  outline: none;
   padding: 0 3%;
+  font-family: sans-serif;
+  color: var(--color-texto);
   font-size: 4vh;
 }
 
@@ -37,6 +49,7 @@ html, body {
   border: none;
   padding: 0;
   cursor: pointer;
+  outline: none;
 }
 
 /* Boton de cerrar sesion. */
@@ -74,14 +87,6 @@ html, body {
   background: var(--color-barra);
   border-radius: 500px;
   border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
-  font-size: 0.9rem;
-  color: var(--color-texto);
-  text-decoration: none;
-  cursor: pointer;
 }
 
 /* Filas del perfil con su lapiz para editar. */
@@ -100,7 +105,7 @@ html, body {
   margin: 0;
 }
 
-.enlace-editar {
+.fila-perfil > a {
   position: absolute;
   top: 50%;
   left: calc(100% + 1vw);
@@ -138,6 +143,19 @@ html, body {
 
 /* Inputs de contraseña dentro del perfil. */
 
+.control-contrasena {
+  position: relative;
+}
+
+.modal-caja .control-contrasena {
+  width: 50%;
+}
+
+.modal-caja .control-contrasena .modal-input {
+  width: 100%;
+  padding: 0 36px;
+}
+
 .perfil-datos .control-contrasena {
   align-self: center;
   width: 60%;
@@ -154,14 +172,31 @@ html, body {
   text-align: left;
 }
 
-.perfil-datos .boton-visibilidad,
-.modal-caja .boton-visibilidad {
+.boton-visibilidad {
   right: 8px;
   border-radius: 50%;
   background: var(--color-acento);
 }
 
+.boton-visibilidad:focus-visible {
+  outline: 2px solid var(--color-barra);
+}
+
 /* Modal para eliminar la cuenta. */
+
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-fondo[hidden] {
+  display: none;
+}
 
 .modal-caja {
   width: 73%;
@@ -178,21 +213,10 @@ html, body {
   margin: 0;
   background: var(--color-acento);
   padding: 0.6vh 1.2%;
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 2.4vh;
   text-align: center;
   color: var(--color-texto);
-}
-
-.modal-caja .control-contrasena {
-  width: 50%;
-  height: auto;
-  margin: 0;
-}
-
-.modal-caja .control-contrasena .modal-input {
-  width: 100%;
-  padding: 0 36px;
 }
 
 .modal-input {
@@ -203,7 +227,7 @@ html, body {
   border-radius: 1vh;
   outline: none;
   padding: 0 3%;
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 2.6vh;
   text-align: center;
   color: var(--color-texto);
@@ -212,7 +236,7 @@ html, body {
 .modal-mensaje {
   margin: 0;
   min-height: 3vh;
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 2.2vh;
   color: var(--color-texto-claro);
 }
@@ -230,7 +254,7 @@ html, body {
   border: none;
   border-radius: 1vh;
   background: var(--color-acento);
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 2.4vh;
   color: var(--color-texto);
   cursor: pointer;

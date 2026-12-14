@@ -1,8 +1,42 @@
 /* Pantalla de edicion de un campo (editar.html) */
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
 body {
   background: var(--color-fondo);
   min-height: 100vh;
+}
+
+.barra {
+  position: relative;
+  background: var(--color-barra);
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.circulo-barra {
+  position: absolute;
+  right: 96%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2vw;
+  height: 2vw;
+  border-radius: 50%;
+  background: var(--color-fondo);
+}
+
+.circulo-barra img {
+  width: 80%;
+  height: auto;
+  display: block;
 }
 
 .titulo {
@@ -88,7 +122,6 @@ body {
   border: none;
   border-radius: 20px;
   padding: 8px 20px;
-  font-family: Arial, sans-serif;
   font-size: 12px;
   text-align: center;
   color: var(--color-texto);
@@ -106,10 +139,18 @@ body {
 
 .pildora[readonly] {
   cursor: not-allowed;
+  color: var(--color-texto);
 }
 
 .etiqueta-valor {
   cursor: default;
+}
+
+.candado {
+  width: 26px;
+  height: 26px;
+  color: var(--color-barra);
+  flex-shrink: 0;
 }
 
 .par-limites {
@@ -150,7 +191,6 @@ body {
   background: var(--color-pildora);
   border-radius: 20px;
   padding: 6px 24px;
-  font-family: Arial, sans-serif;
   font-size: 13px;
   color: var(--color-texto-claro);
 }

@@ -2,10 +2,13 @@
    Las listas usan posiciones absolutas con la variable --y por fila. */
 
 html, body {
+  width: 100%;
   overflow: hidden;
 }
 
 .ventana {
+  position: relative;
+  width: 100vw;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
@@ -17,6 +20,8 @@ html, body {
   top: 13.74%;
   width: 58.39%;
   height: 6.73%;
+  font-family: sans-serif;
+  color: var(--color-texto);
   font-size: 4vh;
 }
 
@@ -34,8 +39,6 @@ html, body {
 
 .lista-izq { left: 12.17%; }
 .lista-der { left: 54.61%; }
-
-/* Punto decorativo de la esquina de cada lista. */
 
 .lista::before {
   content: "";
@@ -71,19 +74,13 @@ html, body {
   height: 7.74%;
   transform: translateY(-50%);
   border-radius: 999px;
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   color: var(--color-texto);
   font-size: 2vh;
   display: flex;
   justify-content: center;
   align-items: center;
   background: var(--color-acento);
-}
-
-input.linea {
-  text-align: center;
-  border: none;
-  outline: none;
 }
 
 .linea::placeholder {
@@ -101,10 +98,10 @@ input.linea {
   width: 61.58%;
   height: 10.71%;
   transform: none;
+  font-family: sans-serif;
+  color: var(--color-texto);
   font-size: 3vh;
 }
-
-/* Posicion de cada fila de la lista izquierda. */
 
 .lista-izq .item-lista:nth-child(2) { --y: 38.1%; }
 .lista-izq .item-lista:nth-child(3) { --y: 62.5%; }
@@ -115,8 +112,6 @@ input.linea {
 }
 
 .lista-izq .item-lista:nth-child(3) .linea { width: 33%; }
-
-/* Posicion de cada fila de la lista derecha. */
 
 .lista-der .item-lista:nth-child(2) { --y: 26%; }
 .lista-der .item-lista:nth-child(3) { --y: 37%; }
@@ -135,6 +130,12 @@ input.linea {
 .linea-max {
   left: 53%;
   width: 38%;
+}
+
+input.linea {
+  text-align: center;
+  border: none;
+  outline: none;
 }
 
 .campo-num:invalid {

@@ -1,5 +1,10 @@
 /* Pantalla de inicio de sesion (Iniciar-Sesion.html) */
 
+.ventana {
+  width: 100%;
+  min-height: 100vh;
+}
+
 .contenido {
   flex: 1;
   padding: 40px 20px;
@@ -13,7 +18,10 @@
 .campo-texto {
   width: 50%;
   height: 6vh;
+  border: none;
+  font-family: sans-serif;
   font-size: 3vh;
+  color: var(--color-texto);
 }
 
 .columna-botones {
@@ -27,8 +35,12 @@
   width: 100%;
 }
 
-.boton {
+.enlace-boton .boton {
   width: 100%;
+}
+
+.boton {
+  width: 24%;
   height: 12vh;
   background: var(--color-barra);
   border-radius: 6px;
@@ -47,7 +59,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 0.8rem;
   color: var(--color-texto-claro);
   text-align: center;
@@ -65,7 +77,7 @@
   border: 0;
   outline: none;
   color: var(--color-texto-claro);
-  font-family: Arial, sans-serif;
+  font-family: sans-serif;
   font-size: 0.8rem;
   text-align: left;
 }
@@ -74,6 +86,33 @@
   color: var(--color-texto-claro);
 }
 
+.control-contrasena {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .control-contrasena .entrada {
   padding-right: 36px;
+}
+
+.enlace-boton-chico {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+}
+
+.boton-chico {
+  display: block;
+  width: 150px;
+  padding: 1.2vh 6%;
+  border-radius: 20px;
+  background: var(--color-panel);
+  font-family: sans-serif;
+  font-size: 0.8rem;
+  color: var(--color-texto-claro);
+  cursor: pointer;
+  text-align: center;
+  margin: 0 auto;
 }

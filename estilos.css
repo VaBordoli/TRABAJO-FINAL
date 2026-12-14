@@ -1,10 +1,13 @@
+/* Estilos compartidos por todas las paginas de Earth-Grid.
+   Aca van solo las reglas que son iguales en todo el proyecto;
+   cada pagina tiene ademas su propio CSS para lo suyo. */
 
 :root {
-  --color-fondo: #BAD98E;   
-  --color-barra: #94AE70;     
-  --color-acento: #98C35D;   
-  --color-pildora: #8A7968;    
-  --color-panel: #472B2B;      
+  --color-fondo: #BAD98E;      /* verde claro de fondo */
+  --color-barra: #94AE70;      /* verde de la barra superior y los botones */
+  --color-acento: #98C35D;     /* verde de los titulos y las lineas */
+  --color-pildora: #8A7968;    /* marron claro de las pastillas */
+  --color-panel: #472B2B;      /* marron oscuro de paneles y tarjetas */
   --color-texto: #000000;
   --color-texto-claro: #FFFFFF;
   --color-error: #B3261E;
@@ -19,16 +22,10 @@ html, body {
   height: 100%;
 }
 
-body {
-  font-family: Arial, sans-serif;
-}
-
 .ventana {
-  width: 100%;
-  min-height: 100vh;
-  background: var(--color-fondo);
   display: flex;
   flex-direction: column;
+  background: var(--color-fondo);
 }
 
 .barra-titulo {
@@ -46,14 +43,8 @@ body {
   align-items: center;
   width: 2vw;
   height: 2vw;
-  border: none;
   border-radius: 50%;
   background: var(--color-fondo);
-  padding: 0;
-  cursor: pointer;
-  text-decoration: none;
-  overflow: hidden;
-  flex-shrink: 0;
 }
 
 .circulo img {
@@ -64,8 +55,6 @@ body {
 
 .campo-texto {
   background: var(--color-acento);
-  color: var(--color-texto);
-  font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -74,13 +63,6 @@ body {
 .enlace-boton {
   text-decoration: none;
   color: inherit;
-}
-
-.control-contrasena {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 
 .boton-visibilidad {
@@ -95,6 +77,7 @@ body {
   padding: 2px;
   border: 0;
   background: var(--color-panel);
+  isolation: isolate;
   cursor: pointer;
 }
 
@@ -106,38 +89,14 @@ body {
   mix-blend-mode: multiply;
 }
 
-.boton-chico {
-  display: block;
-  width: 150px;
-  padding: 1.2vh 6%;
-  border: none;
-  border-radius: 20px;
-  background: var(--color-panel);
-  font-family: Arial, sans-serif;
-  font-size: 0.8rem;
-  color: var(--color-texto-claro);
-  cursor: pointer;
-  text-align: center;
-  margin: 0 auto;
-}
-
-.modal-fondo {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.4);
-}
-
-.modal-fondo[hidden] {
-  display: none;
+.boton-visibilidad:focus-visible {
+  outline: 2px solid var(--color-texto-claro);
+  border-radius: 4px;
 }
 
 input[type="password"]::-webkit-caps-lock-indicator {
-  display: none;
+  display: none !important;
+  visibility: hidden;
 }
 
 input::-ms-reveal,

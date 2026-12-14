@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Earth-Grid - Perfil</title>
-  <link rel="stylesheet" href="estilos.css">
-  <link rel="stylesheet" href="perfil.css">
+  <link rel="stylesheet" href="estilos.css?v=2">
+  <link rel="stylesheet" href="perfil.css?v=2">
 </head>
 <body>
 
@@ -23,21 +23,21 @@
 
         <div class="fila-perfil">
           <input class="campo-texto" id="nombre-usuario" type="text" placeholder="Nombre Usuario" required>
-          <a href="Editar-Nombre.html" class="enlace-editar">
+          <a href="Editar-Nombre.html">
             <img src="img/lapiz-editar.png" alt="Editar nombre" class="icono-editar">
           </a>
         </div>
 
         <div class="fila-perfil">
           <input class="campo-texto" id="mail-usuario" type="text" placeholder="Mail" required>
-          <a href="Editar-Mail.html" class="enlace-editar">
+          <a href="Editar-Mail.html">
             <img src="img/lapiz-editar.png" alt="Editar mail" class="icono-editar">
           </a>
         </div>
 
         <div class="fila-perfil">
           <input class="campo-texto" id="contra-usuario" type="text" placeholder="Contraseña" required>
-          <a href="Editar-Contra.html" class="enlace-editar">
+          <a href="Editar-Contra.html">
             <img src="img/lapiz-editar.png" alt="Editar contraseña" class="icono-editar">
           </a>
         </div>
@@ -51,7 +51,9 @@
         <img src="img/tacho.png" alt="Eliminar cuenta">
       </button>
 
-      <a href="Home.html" id="link-regresar" class="continuar">Continuar</a>
+      <a href="Home.html" id="link-regresar">
+        <button type="button" class="continuar boton-limpio">Continuar</button>
+      </a>
     </main>
   </div>
 
