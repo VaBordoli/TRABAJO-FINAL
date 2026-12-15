@@ -54,7 +54,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function agregarFila(medicion) {
-    const medidas = medicion.medidas_tierras || {};
+    let medidas = medicion.medidas_tierras;
+    if (!medidas) {
+      medidas = {};
+    }
 
     const fila = document.createElement('tr');
 
