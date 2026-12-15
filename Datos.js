@@ -242,7 +242,7 @@ function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }
     e.preventDefault();
     const nuevo = leer(idNuevo);
     const confirmar = leer(idConfirmar);
-    const actual = leer(idContraActual);
+    const actual = document.getElementById(idContraActual).value;
     if (!nuevo || !confirmar || !actual) {
       alert('Completá todos los campos');
       return;
