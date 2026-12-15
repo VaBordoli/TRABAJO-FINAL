@@ -19,8 +19,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   try {
     const datos = await pedir(API_URL + '/api/auth/perfil?id_usuario=' + idUsuario);
-    inputNombre.value = datos.usuario.nombredeusuario || '';
-    inputMail.value = datos.usuario.email || '';
+    if (datos.usuario.nombredeusuario) {
+      inputNombre.value = datos.usuario.nombredeusuario;
+    }
+    if (datos.usuario.email) {
+      inputMail.value = datos.usuario.email;
+    }
   } catch (err) {
     alert(err.message);
   }
@@ -70,7 +74,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (!respuesta.ok) {
         const datosError = await respuesta.json();
-        throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+        let mensajeError = 'Error HTTP: ' + respuesta.status;
+        if (datosError.message) {
+          mensajeError = datosError.message;
+        }
+        throw new Error(mensajeError);
       }
 
       localStorage.removeItem(CLAVE_SESION);

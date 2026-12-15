@@ -17,7 +17,7 @@
   },
    {
     "id_dispositivo": "sensor--9",
-    "dia_hora": "2026-12-14T23:59:00Z",
+    "dia_hora": "2026-12-13T23:59:00Z",
     "medidas_tierras": {
       "humedad": 35,
       "temperatura": 23,

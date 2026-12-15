@@ -39,7 +39,11 @@ form.addEventListener('submit', async (e) => {
 
     if (!respuesta.ok) {
       const datosError = await respuesta.json();
-      throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+      let mensajeError = 'Error HTTP: ' + respuesta.status;
+      if (datosError.message) {
+        mensajeError = datosError.message;
+      }
+      throw new Error(mensajeError);
     }
 
     window.location.href = PAGINAS.home;

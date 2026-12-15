@@ -162,7 +162,9 @@ async function pedir(url) {
     let mensaje = 'Error HTTP: ' + respuesta.status;
     try {
       const datosError = await respuesta.json();
-      mensaje = datosError.message || mensaje;
+      if (datosError.message) {
+        mensaje = datosError.message;
+      }
     } catch (e) {
     }
     throw new Error(mensaje);
@@ -216,7 +218,10 @@ function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }
   const sinEspacios = dato !== 'contraseña';
   const leer = (id) => {
     const valor = document.getElementById(id).value;
-    return sinEspacios ? valor.trim() : valor;
+    if (sinEspacios) {
+      return valor.trim();
+    }
+    return valor;
   };
 
   document.getElementById('boton-circulo').addEventListener('click', () => {
@@ -250,7 +255,11 @@ function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }
 
       if (!respuesta.ok) {
         const datosError = await respuesta.json();
-        throw new Error(datosError.message || 'Error HTTP: ' + respuesta.status);
+        let mensajeError = 'Error HTTP: ' + respuesta.status;
+        if (datosError.message) {
+          mensajeError = datosError.message;
+        }
+        throw new Error(mensajeError);
       }
 
       window.location.href = PAGINAS.home;

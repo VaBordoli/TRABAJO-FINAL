@@ -31,9 +31,18 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const params = new URLSearchParams(window.location.search);
-  const nombreParcela = params.get('parcela') || '';
-  const idCampo = params.get('id') || '';
-  const dispositivo = params.get('dispositivo') || '';
+  let nombreParcela = params.get('parcela');
+  if (nombreParcela === null) {
+    nombreParcela = '';
+  }
+  let idCampo = params.get('id');
+  if (idCampo === null) {
+    idCampo = '';
+  }
+  let dispositivo = params.get('dispositivo');
+  if (dispositivo === null) {
+    dispositivo = '';
+  }
 
   document.getElementById('titulo-informacion').textContent = 'Campo “' + nombreParcela + '”';
 
@@ -99,7 +108,11 @@ document.addEventListener('DOMContentLoaded', () => {
             mejor = indice;
           }
         });
-        valores[mejor] = medicion.medidas_tierras ? medicion.medidas_tierras[estado.tipo] : null;
+        if (medicion.medidas_tierras) {
+          valores[mejor] = medicion.medidas_tierras[estado.tipo];
+        } else {
+          valores[mejor] = null;
+        }
       });
 
       const hayDatos = valores.some(valor => valor !== null);
@@ -113,7 +126,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const escala = ESCALAS[estado.tipo];
       let limiteMinimo = null;
       let limiteMaximo = null;
-      const rangoCampo = rangos ? rangos[estado.tipo] : null;
+      let rangoCampo = null;
+      if (rangos) {
+        rangoCampo = rangos[estado.tipo];
+      }
       if (rangoCampo) {
         mensajeRangos.hidden = true;
         limiteMinimo = Number(rangoCampo.valorminimo);
@@ -134,7 +150,11 @@ document.addEventListener('DOMContentLoaded', () => {
       grafico.update();
     } catch (error) {
       console.error('Error al pedir datos:', error);
-      mensaje.textContent = error.message || 'No se pudieron obtener los datos';
+      if (error.message) {
+        mensaje.textContent = error.message;
+      } else {
+        mensaje.textContent = 'No se pudieron obtener los datos';
+      }
       mensaje.hidden = false;
     }
   }

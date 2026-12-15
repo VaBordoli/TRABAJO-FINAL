@@ -49,7 +49,12 @@ configurarCamposNumericos();
     const rangos = await pedirRangos(campo.id);
     if (rangos) {
       IDS_RANGOS.forEach(function (fila) {
-        mostrarValor(document.getElementById(fila[0]), Number(rangos[fila[1]][fila[2]]) || 0);
+        const numero = Number(rangos[fila[1]][fila[2]]);
+        if (numero) {
+          mostrarValor(document.getElementById(fila[0]), numero);
+        } else {
+          mostrarValor(document.getElementById(fila[0]), 0);
+        }
       });
     }
   } catch (err) {
@@ -85,7 +90,11 @@ configurarCamposNumericos();
         );
         if (!respuestaNombre.ok) {
           const datosError = await respuestaNombre.json();
-          throw new Error(datosError.message || 'Error HTTP: ' + respuestaNombre.status);
+          let mensajeError = 'Error HTTP: ' + respuestaNombre.status;
+          if (datosError.message) {
+            mensajeError = datosError.message;
+          }
+          throw new Error(mensajeError);
         }
       }
 
@@ -105,7 +114,11 @@ configurarCamposNumericos();
       );
       if (!respuestaRangos.ok) {
         const datosError = await respuestaRangos.json();
-        throw new Error(datosError.message || 'Error HTTP: ' + respuestaRangos.status);
+        let mensajeError = 'Error HTTP: ' + respuestaRangos.status;
+        if (datosError.message) {
+          mensajeError = datosError.message;
+        }
+        throw new Error(mensajeError);
       }
 
       irHome();

@@ -2,9 +2,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!requerirSesion()) return;
 
   const params = new URLSearchParams(window.location.search);
-  const parcela = params.get('parcela') || '';
-  const idCampo = params.get('id') || '';
-  const dispositivo = params.get('dispositivo') || '';
+  let parcela = params.get('parcela');
+  if (parcela === null) {
+    parcela = '';
+  }
+  let idCampo = params.get('id');
+  if (idCampo === null) {
+    idCampo = '';
+  }
+  let dispositivo = params.get('dispositivo');
+  if (dispositivo === null) {
+    dispositivo = '';
+  }
 
   document.getElementById('nombre-campo').textContent = parcela;
 
@@ -20,9 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     const numero = Number(valor);
-    document.getElementById(id).textContent = isNaN(numero)
-      ? valor
-      : Math.round(numero * 100) / 100;
+    if (isNaN(numero)) {
+      document.getElementById(id).textContent = valor;
+    } else {
+      document.getElementById(id).textContent = Math.round(numero * 100) / 100;
+    }
   }
 
   async function cargarDatos() {

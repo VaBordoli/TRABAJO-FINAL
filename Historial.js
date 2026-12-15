@@ -2,9 +2,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!requerirSesion()) return;
 
   const parametros = new URLSearchParams(window.location.search);
-  const idCampo = parametros.get('id') || '';
-  const parcela = parametros.get('parcela') || '';
-  const dispositivo = parametros.get('dispositivo') || '';
+  let idCampo = parametros.get('id');
+  if (idCampo === null) {
+    idCampo = '';
+  }
+  let parcela = parametros.get('parcela');
+  if (parcela === null) {
+    parcela = '';
+  }
+  let dispositivo = parametros.get('dispositivo');
+  if (dispositivo === null) {
+    dispositivo = '';
+  }
   const titulo = document.getElementById('titulo-historial');
   const estado = document.getElementById('estado-historial');
   const contenedorTabla = document.getElementById('tabla-contenedor');
