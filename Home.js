@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
   const idUsuario = requerirSesion();
   if (!idUsuario) return;
 
@@ -17,10 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let visibles = [];
 
   function deseleccionar() {
-    document.querySelectorAll('.lista-grande .item-lista').forEach(item => {
+    document.querySelectorAll('.lista-grande .item-lista').forEach(function (item) {
       item.classList.remove('seleccionado');
     });
-    [botonEliminar, botonInformacion, botonEditar].forEach(boton => {
+    [botonEliminar, botonInformacion, botonEditar].forEach(function (boton) {
       boton.classList.add('deshabilitado');
     });
   }
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const idSeleccionado = item.dataset.id;
     let campo = null;
-    campos.forEach(c => {
+    campos.forEach(function (c) {
       if (String(c.id) === idSeleccionado) {
         campo = c;
       }
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function crearListaGrande() {
     listaGrande.innerHTML = '';
-    campos.forEach(campo => {
+    campos.forEach(function (campo) {
       const item = document.createElement('li');
       item.className = 'item-lista';
       item.dataset.id = campo.id;
@@ -65,19 +65,19 @@ document.addEventListener('DOMContentLoaded', () => {
     deseleccionar();
   }
 
-  listaGrande.addEventListener('click', (e) => {
+  listaGrande.addEventListener('click', function (e) {
     const item = e.target.closest('.item-lista');
     if (!item) return;
-    document.querySelectorAll('.lista-grande .item-lista').forEach(i => {
+    document.querySelectorAll('.lista-grande .item-lista').forEach(function (i) {
       i.classList.remove('seleccionado');
     });
     item.classList.add('seleccionado');
-    [botonEliminar, botonInformacion, botonEditar].forEach(boton => {
+    [botonEliminar, botonInformacion, botonEditar].forEach(function (boton) {
       boton.classList.remove('deshabilitado');
     });
   });
 
-  document.addEventListener('click', (e) => {
+  document.addEventListener('click', function (e) {
     if (!listaGrande.contains(e.target)) deseleccionar();
   });
 
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function nombreDelCampo(idDispositivo) {
     let nombre = idDispositivo;
-    campos.forEach(campo => {
+    campos.forEach(function (campo) {
       if (campo.id_dispositivo === idDispositivo) {
         nombre = campo.nombre;
       }
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function crearListaNotificaciones() {
-    visibles = notificaciones.filter(n => !localStorage.getItem(claveDescarte(n)));
+    visibles = notificaciones.filter(function (n) { return !localStorage.getItem(claveDescarte(n)); });
     visibles.reverse();
 
     listaChica.innerHTML = '';
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
     encabezado.appendChild(titulo);
     listaChica.appendChild(encabezado);
 
-    visibles.forEach((n, i) => {
+    visibles.forEach(function (n, i) {
       const item = document.createElement('li');
       item.className = 'item-lista';
 
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.hidden = false;
   }
 
-  listaChica.addEventListener('click', (e) => {
+  listaChica.addEventListener('click', function (e) {
     const botonBorrar = e.target.closest('.borrar-notificacion');
     if (botonBorrar) {
       if (!confirm('¿Ocultar esta notificación?')) return;
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('cerrar-modal-notificacion').addEventListener('click', cerrarModal);
-  modal.addEventListener('click', e => {
+  modal.addEventListener('click', function (e) {
     if (e.target === modal) cerrarModal();
   });
 
@@ -193,11 +193,11 @@ document.addEventListener('DOMContentLoaded', () => {
     crearListaNotificaciones();
   }
 
-  botonAgregar.addEventListener('click', () => {
+  botonAgregar.addEventListener('click', function () {
     window.location.href = PAGINAS.agregar;
   });
 
-  botonEliminar.addEventListener('click', async () => {
+  botonEliminar.addEventListener('click', async function () {
     const campo = campoSeleccionado();
     if (!campo) return;
     if (!confirm('¿Estás seguro de eliminar esta parcela?')) return;
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  botonInformacion.addEventListener('click', () => {
+  botonInformacion.addEventListener('click', function () {
     const campo = campoSeleccionado();
     if (!campo) return;
     window.location.href = PAGINAS.campo + '?id=' + campo.id +
@@ -229,17 +229,17 @@ document.addEventListener('DOMContentLoaded', () => {
       '&dispositivo=' + encodeURIComponent(campo.id_dispositivo);
   });
 
-  botonEditar.addEventListener('click', () => {
+  botonEditar.addEventListener('click', function () {
     const campo = campoSeleccionado();
     if (!campo) return;
     window.location.href = PAGINAS.editar + '?id=' + campo.id;
   });
 
-  botonCirculo.addEventListener('click', () => {
+  botonCirculo.addEventListener('click', function () {
     window.location.href = PAGINAS.perfil;
   });
 
-  (async () => {
+  (async function () {
     try {
       campos = await listarCampos();
     } catch (err) {

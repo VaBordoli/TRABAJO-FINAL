@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
   if (!requerirSesion()) return;
 
   const params = new URLSearchParams(window.location.search);
@@ -53,15 +53,15 @@ document.addEventListener('DOMContentLoaded', () => {
   cargarDatos();
   setInterval(cargarDatos, 5000);
 
-  document.getElementById('boton-circulo').addEventListener('click', () => {
+  document.getElementById('boton-circulo').addEventListener('click', function () {
     window.location.href = PAGINAS.home;
   });
 
-  document.getElementById('boton-historial').addEventListener('click', () => {
+  document.getElementById('boton-historial').addEventListener('click', function () {
     volverACampo(PAGINAS.historial);
   });
 
-  document.getElementById('boton-informacion').addEventListener('click', () => {
+  document.getElementById('boton-informacion').addEventListener('click', function () {
     volverACampo(PAGINAS.informacion);
   });
 });

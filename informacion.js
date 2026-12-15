@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
   if (!requerirSesion()) return;
 
   const ESCALAS = {
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('titulo-informacion').textContent = 'Campo “' + nombreParcela + '”';
 
-  document.getElementById('boton-circulo').addEventListener('click', () => {
+  document.getElementById('boton-circulo').addEventListener('click', function () {
     window.location.href = PAGINAS.campo + '?id=' + idCampo +
       '&parcela=' + encodeURIComponent(nombreParcela) +
       '&dispositivo=' + encodeURIComponent(dispositivo);
@@ -67,9 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function activarToggle(idContenedor, atributo, clave) {
     const botones = document.querySelectorAll('#' + idContenedor + ' .opcion');
-    botones.forEach(boton => {
-      boton.addEventListener('click', () => {
-        botones.forEach(b => b.classList.remove('activa'));
+    botones.forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        botones.forEach(function (b) { b.classList.remove('activa'); });
         boton.classList.add('activa');
         estado[clave] = boton.dataset[atributo];
         cargarDatos();
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       const marcas = MARCAS_MIN[estado.rango];
-      const valores = marcas.map(() => null);
+      const valores = marcas.map(function () { return null; });
       enRango.forEach(function (medicion) {
         const minutos = (Date.now() - new Date(medicion.dia_hora).getTime()) / 60000;
         let mejor = 0;
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      const hayDatos = valores.some(valor => valor !== null);
+      const hayDatos = valores.some(function (valor) { return valor !== null; });
       if (hayDatos) {
         mensaje.hidden = true;
       } else {
@@ -141,12 +141,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       grafico.data.labels = ETIQUETAS_X[estado.rango];
       grafico.data.datasets[0].data = valores;
-      grafico.data.datasets[1].data = marcas.map(() => limiteMaximo);
-      grafico.data.datasets[2].data = marcas.map(() => limiteMinimo);
+      grafico.data.datasets[1].data = marcas.map(function () { return limiteMaximo; });
+      grafico.data.datasets[2].data = marcas.map(function () { return limiteMinimo; });
       grafico.options.scales.y.min = escala.minimo;
       grafico.options.scales.y.max = escala.maximo;
       grafico.options.scales.y.ticks.stepSize = escala.paso;
-      grafico.options.scales.y.ticks.callback = (valor) => valor + escala.unidad;
+      grafico.options.scales.y.ticks.callback = function (valor) { return valor + escala.unidad; };
       grafico.update();
     } catch (error) {
       console.error('Error al pedir datos:', error);
@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         tooltip: {
           callbacks: {
-            label: (item) => item.dataset.label + ': ' + item.parsed.y + ESCALAS[estado.tipo].unidad
+            label: function (item) { return item.dataset.label + ': ' + item.parsed.y + ESCALAS[estado.tipo].unidad; }
           }
         }
       }

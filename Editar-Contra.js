@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
   configurarVisibilidadContrasena('nueva-contra', 'alternar-nueva-contra');
   configurarVisibilidadContrasena('intro-contra', 'alternar-intro-contra');
   configurarVisibilidadContrasena('confir-contra', 'alternar-confir-contra');

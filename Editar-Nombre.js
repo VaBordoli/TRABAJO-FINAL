@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
   configurarVisibilidadContrasena('intro-contra', 'alternar-intro-contra');
   configurarEdicionUsuario({
     dato: 'nombredeusuario',

@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', async function () {
   const idUsuario = requerirSesion();
   if (!idUsuario) return;
 
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   inputContra.value = '';
   inputContra.placeholder = '••••••••';
 
-  document.getElementById('boton-circulo').addEventListener('click', () => {
+  document.getElementById('boton-circulo').addEventListener('click', function () {
     window.location.href = PAGINAS.home;
   });
   document.getElementById('cerrar-sesion').addEventListener('click', cerrarSesion);
@@ -50,11 +50,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.getElementById('eliminar-cuenta').addEventListener('click', abrirModal);
   document.getElementById('cancelar-eliminar').addEventListener('click', cerrarModal);
-  modal.addEventListener('click', (e) => {
+  modal.addEventListener('click', function (e) {
     if (e.target === modal) cerrarModal();
   });
 
-  document.getElementById('confirmar-eliminar').addEventListener('click', async () => {
+  document.getElementById('confirmar-eliminar').addEventListener('click', async function () {
     const ingresada = inputConfirmar.value;
     if (!ingresada) {
       mensaje.textContent = 'Ingresá tu contraseña';

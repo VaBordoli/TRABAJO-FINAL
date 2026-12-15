@@ -127,13 +127,13 @@ function configurarVisibilidadContrasena(idEntrada, idBoton) {
   const boton = document.getElementById(idBoton);
   const icono = boton.querySelector('img');
 
-  const ocultar = () => {
+  const ocultar = function () {
     entrada.type = 'password';
     icono.src = 'img/contrasena-oculta.png';
   };
 
   ocultar();
-  boton.addEventListener('click', () => {
+  boton.addEventListener('click', function () {
     const mostrar = entrada.type === 'password';
     if (mostrar) {
       entrada.type = 'text';
@@ -216,7 +216,7 @@ function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }
   const idUsuario = requerirSesion();
   if (!idUsuario) return;
   const sinEspacios = dato !== 'contraseña';
-  const leer = (id) => {
+  const leer = function (id) {
     const valor = document.getElementById(id).value;
     if (sinEspacios) {
       return valor.trim();
@@ -224,12 +224,12 @@ function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }
     return valor;
   };
 
-  document.getElementById('boton-circulo').addEventListener('click', () => {
+  document.getElementById('boton-circulo').addEventListener('click', function () {
     window.location.href = PAGINAS.perfil;
   });
   document.getElementById('cerrar-sesion').addEventListener('click', cerrarSesion);
 
-  document.getElementById('link-regresar').addEventListener('click', async (e) => {
+  document.getElementById('link-regresar').addEventListener('click', async function (e) {
     e.preventDefault();
     const nuevo = leer(idNuevo);
     const confirmar = leer(idConfirmar);

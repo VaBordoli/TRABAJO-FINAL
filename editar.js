@@ -6,7 +6,7 @@ configurarCamposNumericos();
 
   const params = new URLSearchParams(window.location.search);
   const idCampo = params.get('id');
-  const irHome = () => { window.location.href = PAGINAS.home; };
+  const irHome = function () { window.location.href = PAGINAS.home; };
   if (!idCampo) {
     irHome();
     return;
@@ -62,7 +62,7 @@ configurarCamposNumericos();
   }
   validarLimites();
 
-  document.getElementById('form-editar').addEventListener('submit', async (e) => {
+  document.getElementById('form-editar').addEventListener('submit', async function (e) {
     e.preventDefault();
     const nuevoNombre = inputNombre.value.trim();
     if (nuevoNombre === '') {
@@ -74,7 +74,7 @@ configurarCamposNumericos();
       e.currentTarget.reportValidity();
       return;
     }
-    const leer = (id) => valorNumerico(document.getElementById(id));
+    const leer = function (id) { return valorNumerico(document.getElementById(id)); };
 
     try {
       if (nuevoNombre !== campo.nombre) {

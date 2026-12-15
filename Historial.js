@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
   if (!requerirSesion()) return;
 
   const parametros = new URLSearchParams(window.location.search);
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   titulo.textContent = 'Historial de "' + parcela + '"';
 
-  document.getElementById('boton-regresar').addEventListener('click', () => {
+  document.getElementById('boton-regresar').addEventListener('click', function () {
     if (!idCampo || !dispositivo) {
       window.location.href = PAGINAS.home;
       return;
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      mediciones.sort((a, b) => new Date(b.dia_hora) - new Date(a.dia_hora));
+      mediciones.sort(function (a, b) { return new Date(b.dia_hora) - new Date(a.dia_hora); });
 
       mediciones.forEach(agregarFila);
       estado.textContent = mediciones.length + ' mediciones históricas';

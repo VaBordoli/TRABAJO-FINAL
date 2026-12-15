@@ -3,7 +3,7 @@ configurarCamposNumericos();
 const idUsuario = requerirSesion();
 const form = document.getElementById('form-agregar');
 
-form.addEventListener('submit', async (e) => {
+form.addEventListener('submit', async function (e) {
   e.preventDefault();
   if (!idUsuario) return;
   if (!validarLimites()) {
@@ -11,7 +11,7 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
-  const leer = (id) => valorNumerico(document.getElementById(id));
+  const leer = function (id) { return valorNumerico(document.getElementById(id)); };
   const nombre = document.getElementById('nombre-parcela').value.trim();
   const sensor = document.getElementById('nSensor').value.trim();
   if (!nombre || !sensor) {
