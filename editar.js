@@ -37,24 +37,26 @@ configurarCamposNumericos();
   inputSensor.value = campo.id_dispositivo;
   inputSensor.readOnly = true;
 
-  const IDS_RANGOS = [
-    ['humedad-min', 'humedad', 'valorminimo'],
-    ['humedad-max', 'humedad', 'valormaximo'],
-    ['temperatura-min', 'temperatura', 'valorminimo'],
-    ['temperatura-max', 'temperatura', 'valormaximo'],
-    ['conductividad-min', 'conductividad', 'valorminimo'],
-    ['conductividad-max', 'conductividad', 'valormaximo']
+  const VARIABLES = [
+    { nombre: 'humedad', minimo: 'humedad-min', maximo: 'humedad-max' },
+    { nombre: 'temperatura', minimo: 'temperatura-min', maximo: 'temperatura-max' },
+    { nombre: 'conductividad', minimo: 'conductividad-min', maximo: 'conductividad-max' }
   ];
   try {
     const rangos = await pedirRangos(campo.id);
     if (rangos) {
-      IDS_RANGOS.forEach(function (fila) {
-        const numero = Number(rangos[fila[1]][fila[2]]);
-        if (numero) {
-          mostrarValor(document.getElementById(fila[0]), numero);
-        } else {
-          mostrarValor(document.getElementById(fila[0]), 0);
+      VARIABLES.forEach(function (v) {
+        const datos = rangos[v.nombre];
+        let minimo = Number(datos.valorminimo);
+        let maximo = Number(datos.valormaximo);
+        if (!minimo) {
+          minimo = 0;
         }
+        if (!maximo) {
+          maximo = 0;
+        }
+        mostrarValor(document.getElementById(v.minimo), minimo);
+        mostrarValor(document.getElementById(v.maximo), maximo);
       });
     }
   } catch (err) {
