@@ -106,5 +106,11 @@
     "id_usuario": 13,
     "nombre": "AY",
     "id_dispositivo": "sensor--9"
+  },
+  {
+    "id": 18,
+    "id_usuario": 13,
+    "nombre": "Peter",
+    "id_dispositivo": "344"
   }
 ]
