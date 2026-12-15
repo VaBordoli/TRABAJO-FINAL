@@ -90,11 +90,7 @@ configurarCamposNumericos();
         );
         if (!respuestaNombre.ok) {
           const datosError = await respuestaNombre.json();
-          let mensajeError = 'Error HTTP: ' + respuestaNombre.status;
-          if (datosError.message) {
-            mensajeError = datosError.message;
-          }
-          throw new Error(mensajeError);
+          throw new Error(datosError.message);
         }
       }
 
@@ -114,11 +110,7 @@ configurarCamposNumericos();
       );
       if (!respuestaRangos.ok) {
         const datosError = await respuestaRangos.json();
-        let mensajeError = 'Error HTTP: ' + respuestaRangos.status;
-        if (datosError.message) {
-          mensajeError = datosError.message;
-        }
-        throw new Error(mensajeError);
+        throw new Error(datosError.message);
       }
 
       irHome();

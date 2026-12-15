@@ -159,15 +159,8 @@ async function cerrarSesion() {
 async function pedir(url) {
   const respuesta = await fetch(url);
   if (!respuesta.ok) {
-    let mensaje = 'Error HTTP: ' + respuesta.status;
-    try {
-      const datosError = await respuesta.json();
-      if (datosError.message) {
-        mensaje = datosError.message;
-      }
-    } catch (e) {
-    }
-    throw new Error(mensaje);
+    const datosError = await respuesta.json();
+    throw new Error(datosError.message);
   }
   return respuesta.json();
 }
@@ -255,11 +248,7 @@ function configurarEdicionUsuario({ dato, idNuevo, idConfirmar, idContraActual }
 
       if (!respuesta.ok) {
         const datosError = await respuesta.json();
-        let mensajeError = 'Error HTTP: ' + respuesta.status;
-        if (datosError.message) {
-          mensajeError = datosError.message;
-        }
-        throw new Error(mensajeError);
+        throw new Error(datosError.message);
       }
 
       window.location.href = PAGINAS.home;

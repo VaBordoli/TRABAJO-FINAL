@@ -207,11 +207,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       if (!respuesta.ok) {
         const datosError = await respuesta.json();
-        let mensajeError = 'Error HTTP: ' + respuesta.status;
-        if (datosError.message) {
-          mensajeError = datosError.message;
-        }
-        throw new Error(mensajeError);
+        throw new Error(datosError.message);
       }
       campos = await listarCampos();
       crearListaGrande();
