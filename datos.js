@@ -204,56 +204,6 @@ async function pedirMedicionesHistoricas(dispositivo) {
   return datos.datos;
 }
 
-function etiquetaHace(ms) {
-  const minutos = Math.round(ms / 60000);
-  if (minutos < 60) {
-    return 'Hace ' + minutos + ' min';
-  }
-  const dias = Math.round((minutos / 1440) * 10) / 10;
-  if (dias >= 1) {
-    return 'Hace ' + String(dias).replace('.', ',') + ' días';
-  }
-  return 'Hace ' + Math.round(minutos / 60) + ' horas';
-}
-
-async function pedirHistorial(dispositivo, tipo, rango) {
-  const datos = await pedirMedicionesHistoricas(dispositivo);
-  const duraciones = {
-    '30m': 30 * 60 * 1000,
-    '7d': 7 * 24 * 60 * 60 * 1000
-  };
-  const ventana = duraciones[rango] || duraciones['30m'];
-  const ahora = Date.now();
-  const inicio = ahora - ventana;
-  const valores = [];
-  const etiquetas = [];
-
-  for (let i = 0; i < 5; i++) {
-    const desde = inicio + (ventana / 5) * i;
-    const hasta = inicio + (ventana / 5) * (i + 1);
-    etiquetas.push(etiquetaHace(ahora - desde));
-    let suma = 0;
-    let cantidad = 0;
-
-    datos.forEach(function (medicion) {
-      const t = new Date(medicion.dia_hora).getTime();
-      const valor = medicion.medidas_tierras ? medicion.medidas_tierras[tipo] : null;
-      if (t >= desde && t < hasta && typeof valor === 'number') {
-        suma = suma + valor;
-        cantidad++;
-      }
-    });
-
-    if (cantidad > 0) {
-      valores.push(suma / cantidad);
-    } else {
-      valores.push(null);
-    }
-  }
-
-  return { valores: valores, etiquetas: etiquetas };
-}
-
 async function pedirNotificaciones() {
   const url = API_URL + '/api/notificaciones?id_usuario=' + obtenerIdUsuario();
   const datos = await pedir(url);

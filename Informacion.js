@@ -6,13 +6,15 @@ document.addEventListener('DOMContentLoaded', () => {
     humedad:     { unidad: '%',  minimo: 0, maximo: 100, paso: 25 }
   };
 
-  const ETIQUETAS_VACIAS = ['', '', '', '', ''];
-  let etiquetas = ETIQUETAS_VACIAS;
+  const DURACIONES = {
+    '30m': 30 * 60 * 1000,
+    '7d': 7 * 24 * 60 * 60 * 1000
+  };
 
   const COLORES = {
     fondo: '#472B2B',
     texto: '#FFFFFF',
-    rejilla: 'rgba(255, 255, 255, 0.3)',
+    rejilla: '#FFFFFF',
     linea: '#98C35D',
     limiteMinimo: '#BAD98E',
     limiteMaximo: '#94AE70'
@@ -58,6 +60,15 @@ document.addEventListener('DOMContentLoaded', () => {
   activarToggle('toggle-tipo', 'tipo', 'tipo');
   activarToggle('toggle-rango', 'rango', 'rango');
 
+  function formatearEtiqueta(valor, rango) {
+    const fecha = new Date(valor);
+    if (rango === '7d') {
+      return fecha.toLocaleDateString('es-AR') + ' ' +
+        fecha.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+    }
+    return fecha.toLocaleTimeString('es-AR');
+  }
+
   async function cargarDatos() {
     try {
       if (!idCampo || !dispositivo) {
@@ -66,9 +77,22 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!rangos) {
         rangos = await pedirRangos(idCampo);
       }
-      const respuestaHistorial = await pedirHistorial(dispositivo, estado.tipo, estado.rango);
-      const valores = respuestaHistorial.valores;
-      etiquetas = respuestaHistorial.etiquetas;
+      const mediciones = await pedirMedicionesHistoricas(dispositivo);
+
+      const desde = Date.now() - DURACIONES[estado.rango];
+      const enRango = mediciones.filter(function (medicion) {
+        return new Date(medicion.dia_hora).getTime() >= desde;
+      });
+      enRango.sort(function (a, b) {
+        return new Date(a.dia_hora) - new Date(b.dia_hora);
+      });
+
+      const etiquetas = enRango.map(function (medicion) {
+        return formatearEtiqueta(medicion.dia_hora, estado.rango);
+      });
+      const valores = enRango.map(function (medicion) {
+        return medicion.medidas_tierras ? medicion.medidas_tierras[estado.tipo] : null;
+      });
 
       const hayDatos = valores.some(valor => valor !== null);
       if (hayDatos) {
@@ -78,54 +102,46 @@ document.addEventListener('DOMContentLoaded', () => {
         mensaje.hidden = false;
       }
 
+      const escala = ESCALAS[estado.tipo];
+      let limiteMinimo = null;
+      let limiteMaximo = null;
       const rangoCampo = rangos ? rangos[estado.tipo] : null;
       if (rangoCampo) {
         mensajeRangos.hidden = true;
-        dibujar(valores, Number(rangoCampo.valorminimo), Number(rangoCampo.valormaximo));
+        limiteMinimo = Number(rangoCampo.valorminimo);
+        limiteMaximo = Number(rangoCampo.valormaximo);
       } else {
         mensajeRangos.textContent = 'No se pudieron cargar los límites; verificá el campo y la sesión';
         mensajeRangos.hidden = false;
-        dibujar(valores, null, null);
       }
+
+      grafico.data.labels = etiquetas;
+      grafico.data.datasets[0].data = valores;
+      grafico.data.datasets[1].data = etiquetas.map(() => limiteMaximo);
+      grafico.data.datasets[2].data = etiquetas.map(() => limiteMinimo);
+      grafico.options.scales.y.min = escala.minimo;
+      grafico.options.scales.y.max = escala.maximo;
+      grafico.options.scales.y.ticks.stepSize = escala.paso;
+      grafico.options.scales.y.ticks.callback = (valor) => valor + escala.unidad;
+      grafico.update();
     } catch (error) {
       console.error('Error al pedir datos:', error);
-      dibujar([null, null, null, null, null], null, null);
       mensaje.textContent = error.message || 'No se pudieron obtener los datos';
       mensaje.hidden = false;
     }
   }
 
-  function dibujar(valores, limiteMinimo, limiteMaximo) {
-    const escala = ESCALAS[estado.tipo];
-    const limitar = (valor) => {
-      if (valor === null || isNaN(valor)) return null;
-      return Math.min(Math.max(valor, escala.minimo), escala.maximo);
-    };
-
-    grafico.data.labels = etiquetas;
-    grafico.data.datasets[0].data = valores;
-    grafico.data.datasets[1].data = [limiteMaximo, limiteMaximo, limiteMaximo, limiteMaximo, limiteMaximo].map(limitar);
-    grafico.data.datasets[2].data = [limiteMinimo, limiteMinimo, limiteMinimo, limiteMinimo, limiteMinimo].map(limitar);
-    grafico.options.scales.y.min = escala.minimo;
-    grafico.options.scales.y.max = escala.maximo;
-    grafico.options.scales.y.ticks.stepSize = escala.paso;
-    grafico.options.scales.y.ticks.callback = (valor) => valor + escala.unidad;
-    grafico.update('none');
-  }
-
   const grafico = new Chart(canvas, {
     type: 'line',
     data: {
-      labels: ETIQUETAS_VACIAS,
+      labels: [],
       datasets: [
         {
           label: 'Medición',
-          data: [null, null, null, null, null],
+          data: [],
           borderColor: COLORES.linea,
           backgroundColor: COLORES.linea,
-          borderWidth: 2.5,
-          pointRadius: 5,
-          spanGaps: false,
+          pointRadius: 4,
           tension: 0
         },
         {
@@ -133,7 +149,6 @@ document.addEventListener('DOMContentLoaded', () => {
           data: [],
           borderColor: COLORES.limiteMaximo,
           borderDash: [6, 4],
-          borderWidth: 2,
           pointRadius: 0
         },
         {
@@ -141,7 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
           data: [],
           borderColor: COLORES.limiteMinimo,
           borderDash: [6, 4],
-          borderWidth: 2,
           pointRadius: 0
         }
       ]
@@ -149,25 +163,24 @@ document.addEventListener('DOMContentLoaded', () => {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: false,
       scales: {
         x: {
           grid: { color: COLORES.rejilla },
-          ticks: { color: COLORES.texto, font: { size: 13 }, maxRotation: 0, autoSkip: false }
+          ticks: { color: COLORES.texto }
         },
         y: {
           min: 0,
-          max: 40,
           grid: { color: COLORES.rejilla },
-          ticks: { color: COLORES.texto, font: { size: 13 }, stepSize: 10 }
+          ticks: { color: COLORES.texto }
         }
       },
       plugins: {
-        legend: { display: false },
+        legend: {
+          labels: { color: COLORES.texto }
+        },
         tooltip: {
-          filter: (item) => item.datasetIndex === 0,
           callbacks: {
-            label: (item) => item.parsed.y.toFixed(1) + ESCALAS[estado.tipo].unidad
+            label: (item) => item.dataset.label + ': ' + item.parsed.y + ESCALAS[estado.tipo].unidad
           }
         }
       }
