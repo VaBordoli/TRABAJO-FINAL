@@ -18,7 +18,12 @@ document.addEventListener('DOMContentLoaded', async function () {
   document.getElementById('cerrar-sesion').addEventListener('click', cerrarSesion);
 
   try {
-    const datos = await pedir(API_URL + '/api/auth/perfil?id_usuario=' + idUsuario);
+    const respuesta = await fetch(API_URL + '/api/auth/perfil?id_usuario=' + idUsuario);
+    if (!respuesta.ok) {
+      const datosError = await respuesta.json();
+      throw new Error(datosError.message);
+    }
+    const datos = await respuesta.json();
     if (datos.usuario.nombredeusuario) {
       inputNombre.value = datos.usuario.nombredeusuario;
     }

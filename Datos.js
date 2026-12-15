@@ -78,7 +78,7 @@ function mostrarValor(input, n) {
   if (input.dataset.max) {
     max = Number(input.dataset.max);
   }
-  n = Math.max(0, Math.min(n, max));
+  n =  Math.min(n, max);
   input.value = n + input.dataset.sufijo;
   return n;
 }
@@ -156,25 +156,26 @@ async function cerrarSesion() {
   window.location.href = PAGINAS.bienvenida;
 }
 
-async function pedir(url) {
+async function listarCampos() {
+  const url = API_URL + '/api/campos?id_usuario=' + obtenerIdUsuario();
   const respuesta = await fetch(url);
   if (!respuesta.ok) {
     const datosError = await respuesta.json();
     throw new Error(datosError.message);
   }
-  return respuesta.json();
-}
-
-async function listarCampos() {
-  const url = API_URL + '/api/campos?id_usuario=' + obtenerIdUsuario();
-  const datos = await pedir(url);
+  const datos = await respuesta.json();
   return datos.campos;
 }
 
 async function pedirRangos(idCampo) {
   const url = API_URL + '/api/campos/' + idCampo + '/valores-predeterminados?id_usuario=' + obtenerIdUsuario();
   try {
-    const datos = await pedir(url);
+    const respuesta = await fetch(url);
+    if (!respuesta.ok) {
+      const datosError = await respuesta.json();
+      throw new Error(datosError.message);
+    }
+    const datos = await respuesta.json();
     return datos.valores;
   } catch (e) {
     return null;
@@ -185,7 +186,12 @@ async function pedirValorActual(dispositivo) {
   const ruta = API_URL + '/api/sensores/' + encodeURIComponent(dispositivo) + '/ultimos-datos';
   const url = ruta + '?id_usuario=' + obtenerIdUsuario();
   try {
-    const datos = await pedir(url);
+    const respuesta = await fetch(url);
+    if (!respuesta.ok) {
+      const datosError = await respuesta.json();
+      throw new Error(datosError.message);
+    }
+    const datos = await respuesta.json();
     return datos.dato.medidas_tierras;
   } catch (e) {
     return { temperatura: null, humedad: null, conductividad: null };
@@ -195,13 +201,23 @@ async function pedirValorActual(dispositivo) {
 async function pedirMedicionesHistoricas(dispositivo) {
   const ruta = API_URL + '/api/sensores/' + encodeURIComponent(dispositivo) + '/datos';
   const url = ruta + '?id_usuario=' + obtenerIdUsuario();
-  const datos = await pedir(url);
+  const respuesta = await fetch(url);
+  if (!respuesta.ok) {
+    const datosError = await respuesta.json();
+    throw new Error(datosError.message);
+  }
+  const datos = await respuesta.json();
   return datos.datos;
 }
 
 async function pedirNotificaciones() {
   const url = API_URL + '/api/notificaciones?id_usuario=' + obtenerIdUsuario();
-  const datos = await pedir(url);
+  const respuesta = await fetch(url);
+  if (!respuesta.ok) {
+    const datosError = await respuesta.json();
+    throw new Error(datosError.message);
+  }
+  const datos = await respuesta.json();
   return datos.notificaciones;
 }
 
