@@ -29,11 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
     const numero = Number(valor);
-    if (isNaN(numero)) {
-      document.getElementById(id).textContent = valor;
-    } else {
-      document.getElementById(id).textContent = Math.round(numero * 100) / 100;
-    }
+    document.getElementById(id).textContent = Math.round(numero * 100) / 100;
   }
 
   async function cargarDatos() {
