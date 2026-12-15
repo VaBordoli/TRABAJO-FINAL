@@ -60,6 +60,18 @@ document.addEventListener('DOMContentLoaded', () => {
   activarToggle('toggle-tipo', 'tipo', 'tipo');
   activarToggle('toggle-rango', 'rango', 'rango');
 
+  function etiquetaHace(fecha) {
+    const minutos = Math.round((Date.now() - fecha.getTime()) / 60000);
+    if (minutos < 2 || (estado.rango === '7d' && minutos < 1440)) {
+      return 'ahora';
+    }
+    if (minutos >= 1440) {
+      const dias = Math.round(minutos / 1440);
+      return dias + (dias === 1 ? ' día' : ' días');
+    }
+    return Math.round(minutos / 5) * 5 + ' min';
+  }
+
   async function cargarDatos() {
     try {
       if (!idCampo || !dispositivo) {
@@ -161,11 +173,13 @@ document.addEventListener('DOMContentLoaded', () => {
           type: 'time',
           time: {
             unit: 'minute',
-            displayFormats: { minute: 'HH:mm', hour: 'HH:mm', day: 'dd/MM/yyyy' },
             tooltipFormat: 'dd/MM/yyyy HH:mm'
           },
           grid: { color: COLORES.rejilla },
-          ticks: { color: COLORES.texto }
+          ticks: {
+            color: COLORES.texto,
+            callback: (valor) => etiquetaHace(new Date(valor))
+          }
         },
         y: {
           min: 0,
