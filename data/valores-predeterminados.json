@@ -228,11 +228,11 @@
     "id_campo": 17,
     "humedad": {
       "valorminimo": 3,
-      "valormaximo": 7
+      "valormaximo": 90
     },
     "temperatura": {
       "valorminimo": 8,
-      "valormaximo": 9
+      "valormaximo": 30
     },
     "conductividad": {
       "valorminimo": 2,

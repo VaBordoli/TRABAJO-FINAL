@@ -6,6 +6,23 @@
       "temperatura": 12,
       "conductividad": 10
     }
+  },{
+    "id_dispositivo": "sensor--9",
+    "dia_hora": "2026-12-14T21:43:00Z",
+    "medidas_tierras": {
+      "humedad": 35,
+      "temperatura": 12,
+      "conductividad": 10
+    }
+  },
+   {
+    "id_dispositivo": "sensor--9",
+    "dia_hora": "2026-12-14T23:59:00Z",
+    "medidas_tierras": {
+      "humedad": 35,
+      "temperatura": 23,
+      "conductividad": 10
+    }
   },
    {
     "id_dispositivo": "sensor_6",
