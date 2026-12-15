@@ -133,10 +133,6 @@ input.linea {
   outline: none;
 }
 
-.campo-num:invalid {
-  outline: 2px solid var(--color-error);
-}
-
 .enlace-boton {
   position: absolute;
   left: 45.56%;

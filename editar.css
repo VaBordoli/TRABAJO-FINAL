@@ -127,12 +127,8 @@ body {
   outline: none;
 }
 
-.pildora:focus {
-  box-shadow: 0 0 0 2px var(--color-barra);
-}
-
-.pildora.campo-num:invalid {
-  box-shadow: 0 0 0 2px var(--color-error);
+.pildora::placeholder {
+  color: var(--color-texto);
 }
 
 .pildora[readonly] {
