@@ -60,15 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
   activarToggle('toggle-tipo', 'tipo', 'tipo');
   activarToggle('toggle-rango', 'rango', 'rango');
 
-  function formatearEtiqueta(valor, rango) {
-    const fecha = new Date(valor);
-    if (rango === '7d') {
-      return fecha.toLocaleDateString('es-AR') + ' ' +
-        fecha.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-    }
-    return fecha.toLocaleTimeString('es-AR');
-  }
-
   async function cargarDatos() {
     try {
       if (!idCampo || !dispositivo) {
@@ -81,20 +72,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const desde = Date.now() - DURACIONES[estado.rango];
       const enRango = mediciones.filter(function (medicion) {
-        return new Date(medicion.dia_hora).getTime() >= desde;
+        const fecha = new Date(medicion.dia_hora);
+        return !isNaN(fecha) && fecha.getTime() >= desde;
       });
       enRango.sort(function (a, b) {
         return new Date(a.dia_hora) - new Date(b.dia_hora);
       });
 
-      const etiquetas = enRango.map(function (medicion) {
-        return formatearEtiqueta(medicion.dia_hora, estado.rango);
-      });
-      const valores = enRango.map(function (medicion) {
-        return medicion.medidas_tierras ? medicion.medidas_tierras[estado.tipo] : null;
+      const puntos = enRango.map(function (medicion) {
+        return {
+          x: new Date(medicion.dia_hora),
+          y: medicion.medidas_tierras ? medicion.medidas_tierras[estado.tipo] : null
+        };
       });
 
-      const hayDatos = valores.some(valor => valor !== null);
+      const hayDatos = puntos.some(punto => punto.y !== null);
       if (hayDatos) {
         mensaje.hidden = true;
       } else {
@@ -115,10 +107,12 @@ document.addEventListener('DOMContentLoaded', () => {
         mensajeRangos.hidden = false;
       }
 
-      grafico.data.labels = etiquetas;
-      grafico.data.datasets[0].data = valores;
-      grafico.data.datasets[1].data = etiquetas.map(() => limiteMaximo);
-      grafico.data.datasets[2].data = etiquetas.map(() => limiteMinimo);
+      grafico.data.datasets[0].data = puntos;
+      grafico.data.datasets[1].data = puntos.map(punto => ({ x: punto.x, y: limiteMaximo }));
+      grafico.data.datasets[2].data = puntos.map(punto => ({ x: punto.x, y: limiteMinimo }));
+      grafico.options.scales.x.min = desde;
+      grafico.options.scales.x.max = Date.now();
+      grafico.options.scales.x.time.unit = estado.rango === '7d' ? 'day' : 'minute';
       grafico.options.scales.y.min = escala.minimo;
       grafico.options.scales.y.max = escala.maximo;
       grafico.options.scales.y.ticks.stepSize = escala.paso;
@@ -134,7 +128,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const grafico = new Chart(canvas, {
     type: 'line',
     data: {
-      labels: [],
       datasets: [
         {
           label: 'Medición',
@@ -165,6 +158,12 @@ document.addEventListener('DOMContentLoaded', () => {
       maintainAspectRatio: false,
       scales: {
         x: {
+          type: 'time',
+          time: {
+            unit: 'minute',
+            displayFormats: { minute: 'HH:mm', hour: 'HH:mm', day: 'dd/MM/yyyy' },
+            tooltipFormat: 'dd/MM/yyyy HH:mm'
+          },
           grid: { color: COLORES.rejilla },
           ticks: { color: COLORES.texto }
         },
