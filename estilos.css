@@ -4,8 +4,8 @@
   --color-acento: #98C35D;
   --color-pildora: #8A7968;
   --color-panel: #472B2B;
-  --color-texto: #000000;
-  --color-texto-claro: #FFFFFF;
+  --color-texto: black;
+  --color-texto-claro: white;
   --color-error: #B3261E;
 }
 
@@ -88,16 +88,6 @@ html, body {
   height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
-}
-
-.boton-visibilidad:focus-visible {
-  outline: 2px solid var(--color-texto-claro);
-  border-radius: 4px;
-}
-
-input[type="password"]::-webkit-caps-lock-indicator {
-  display: none !important;
-  visibility: hidden;
 }
 
 input::-ms-reveal,
