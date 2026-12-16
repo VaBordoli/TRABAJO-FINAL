@@ -13,10 +13,10 @@ html, body {
 
 .campo-texto {
   position: absolute;
-  left: 20.56%;
-  top: 13.74%;
-  width: 58.39%;
-  height: 6.73%;
+  left: 21%;
+  top: 14%;
+  width: 58%;
+  height: 7%;
   font-family: sans-serif;
   color: var(--color-texto);
   font-size: 4vh;
@@ -37,7 +37,7 @@ html, body {
   height: 100%;
   width: 44%;
   margin: 0;
-  padding: 2.5% 5%;
+  padding: 3% 5%;
   list-style: none;
   background: var(--color-panel);
   border-radius: 8px;
@@ -48,9 +48,9 @@ html, body {
 .lista::before {
   content: "";
   position: absolute;
-  left: 1.97%;
-  top: 2.98%;
-  width: 4.43%;
+  left: 2%;
+  top: 3%;
+  width: 4%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-barra);
@@ -111,10 +111,10 @@ input.linea {
 
 .enlace-boton {
   position: absolute;
-  left: 45.56%;
-  top: 85.09%;
-  width: 8.55%;
-  height: 7.02%;
+  left: 46%;
+  top: 85%;
+  width: 9%;
+  height: 7%;
   padding: 0;
   border: none;
   background: none;
@@ -131,10 +131,10 @@ input.linea {
 
 .texto-boton {
   position: absolute;
-  left: 3.85%;
+  left: 4%;
   top: 50%;
-  width: 61.5%;
-  height: 45.8%;
+  width: 62%;
+  height: 46%;
   transform: translateY(-50%);
   border-radius: 999px;
   background: var(--color-pildora);
@@ -148,7 +148,7 @@ input.linea {
   position: absolute;
   left: 75%;
   top: 50%;
-  width: 21.15%;
+  width: 21%;
   aspect-ratio: 1;
   transform: translateY(-50%);
   border-radius: 50%;
