@@ -24,12 +24,11 @@ document.addEventListener('DOMContentLoaded', async function () {
       throw new Error(datosError.message);
     }
     const datos = await respuesta.json();
-    if (datos.usuario.nombredeusuario) {
+   
       inputNombre.value = datos.usuario.nombredeusuario;
-    }
-    if (datos.usuario.email) {
+
       inputMail.value = datos.usuario.email;
-    }
+    
   } catch (err) {
     alert(err.message);
   }
@@ -85,11 +84,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       localStorage.removeItem(CLAVE_SESION);
       window.location.href = PAGINAS.bienvenida;
     } catch (err) {
-      if (err.message.toLowerCase().includes('contraseña')) {
-        mensaje.textContent = 'La contraseña no coincide';
-      } else {
-        mensaje.textContent = err.message;
-      }
+      mensaje.textContent = err.message;
     }
   });
 });
