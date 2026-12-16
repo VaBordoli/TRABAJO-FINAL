@@ -92,6 +92,7 @@ html, body {
   position: absolute;
   top: 4%;
   width: 100%;
+  font-size: min(2.5vw, 4.5vh);
 }
 
 .tarjeta .numero {
