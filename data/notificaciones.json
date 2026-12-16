@@ -6,5 +6,13 @@
     "variable": "temperatura",
     "valor": 0,
     "mensaje": "La temperatura se encuentra por debajo de los valores minimos"
+  } ,
+  {
+    "id": 18,
+    "id_dispositivo": "344",
+    "dia_hora": "2026-12-15T12:00:01Z",
+    "variable": "temperatura",
+    "valor": 0,
+    "mensaje": "La temperatura se encuentra por debajo de los valores minimos"
   } 
 ]

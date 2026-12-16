@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return nombre;
   }
 
-  function crearListaNotificaciones() {
+  function renderizarNotificaciones() {
     visibles = notificaciones.filter(function (n) { return !localStorage.getItem(claveDescarte(n)); });
     visibles.reverse();
 
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!confirm('¿Ocultar esta notificación?')) return;
       const n = visibles[Number(botonBorrar.dataset.i)];
       if (n) localStorage.setItem(claveDescarte(n), 'si');
-      crearListaNotificaciones();
+      renderizarNotificaciones();
       return;
     }
 
@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (error) {
       console.error('No se pudieron leer las notificaciones', error);
     }
-    crearListaNotificaciones();
+    renderizarNotificaciones();
   }
 
   botonAgregar.addEventListener('click', function () {

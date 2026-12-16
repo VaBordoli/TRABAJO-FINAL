@@ -91,7 +91,9 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      mediciones.sort(function (a, b) { return new Date(b.dia_hora) - new Date(a.dia_hora); });
+      mediciones.sort(function (a, b) { 
+        return new Date(b.dia_hora) - new Date(a.dia_hora); 
+      });
 
       mediciones.forEach(agregarFila);
       estado.textContent = mediciones.length + ' mediciones históricas';

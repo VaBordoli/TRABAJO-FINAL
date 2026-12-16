@@ -47,16 +47,16 @@ configurarCamposNumericos();
     if (rangos) {
       VARIABLES.forEach(function (v) {
         const datos = rangos[v.nombre];
-        let minimo = Number(datos.valorminimo);
-        let maximo = Number(datos.valormaximo);
-        if (!minimo) {
-          minimo = 0;
+        let MIN = Number(datos.valorminimo);
+        let MAX = Number(datos.valormaximo);
+        if (!MIN) {
+          MIN = 0;
         }
-        if (!maximo) {
-          maximo = 0;
+        if (!MAX) {
+          MAX = 0;
         }
-        mostrarValor(document.getElementById(v.minimo), minimo);
-        mostrarValor(document.getElementById(v.maximo), maximo);
+        mostrarValor(document.getElementById(v.minimo), MIN);
+        mostrarValor(document.getElementById(v.maximo), MAX);
       });
     }
   } catch (err) {
@@ -87,7 +87,9 @@ configurarCamposNumericos();
             headers: {
               'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ nombre: nuevoNombre })
+            body: JSON.stringify({
+               nombre: nuevoNombre
+               })
           }
         );
         if (!respuestaNombre.ok) {
