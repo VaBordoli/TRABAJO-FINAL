@@ -99,7 +99,9 @@ document.addEventListener('DOMContentLoaded', function () {
       });
 
       const marcas = MARCAS_MIN[estado.rango];
+
       const valores = marcas.map(function () { return null; });
+
       enRango.forEach(function (medicion) {
         const minutos = (Date.now() - new Date(medicion.dia_hora).getTime()) / 60000;
         let mejor = 0;
