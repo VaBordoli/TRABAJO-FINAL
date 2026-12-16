@@ -92,11 +92,11 @@ body {
 }
 
 .fila-campo {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 26px 150px 26px;
   gap: 14px;
+  justify-content: center;
+  align-items: center;
   margin-bottom: 48px;
 }
 
@@ -142,10 +142,6 @@ body {
 }
 
 .candado {
-  position: absolute;
-  left: calc(50% + 89px);
-  top: calc(50% - 13px);
-  width: 26px;
   height: 26px;
 }
 
