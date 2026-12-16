@@ -142,7 +142,10 @@ body {
 }
 
 .candado {
+  width: 26px;
   height: 26px;
+  object-fit: contain;
+  justify-self: center;
 }
 
 .par-limites {
