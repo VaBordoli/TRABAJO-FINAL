@@ -144,11 +144,9 @@ body {
 .candado {
   position: absolute;
   left: calc(50% + 89px);
-  top: 50%;
-  transform: translateY(-50%);
+  top: calc(50% - 13px);
   width: 26px;
   height: 26px;
-  color: var(--color-barra);
 }
 
 .par-limites {
