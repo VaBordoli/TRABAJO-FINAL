@@ -8,85 +8,74 @@
   <link rel="stylesheet" href="lista.css">
 </head>
 <body>
-  <form id="form-agregar" class="ventana">
+  <header class="barra">
+    <a class="circulo-barra" href="Home.html" title="Volver">
+      <img src="img/logo.png" alt="Logo">
+    </a>
+  </header>
 
-    <header class="barra-titulo">
-      <button type="button" class="circulo">
-        <img src="img/logo.png" alt="Logo">
-      </button>
-    </header>
+  <h1 class="titulo">Creación de Campos</h1>
 
-    <div class="campo-texto">Creación de Campos</div>
+  <form id="form-agregar" class="paneles">
+    <div class="contenedor-paneles">
 
-    <div class="listas">
-      <ul class="lista">
-      <li class="item-lista item-encabezado">
-        <div class="linea">Nombre y Parcelas</div>
-      </li>
-      <li class="item-lista">
-        <div class="marca"></div>
-        <input class="linea" id="nombre-parcela" type="text" placeholder="Nombre de Campos" required>
-      </li>
-      <li class="item-lista">
-        <div class="marca"></div>
-        <input class="linea" id="nSensor" type="text" placeholder="Nombre de Sensor" required>
-      </li>
-    </ul>
+      <section class="panel">
+        <span class="punto-panel"></span>
+        <h2 class="subtitulo">Nombre y Parcelas</h2>
 
-    <ul class="lista">
-      <li class="item-lista item-encabezado">
-        <div class="linea">Valores Predeterminados</div>
-      </li>
+        <div class="fila-campo">
+          <span class="punto"></span>
+          <input type="text" id="nombre-parcela" class="pildora" placeholder="Nombre de Campos" required>
+        </div>
 
-      <li class="item-lista">
-        <div class="marca"></div>
-        <div class="linea etiqueta-valor">Humedad</div>
-      </li>
+        <div class="fila-campo">
+          <span class="punto"></span>
+          <input type="text" id="nSensor" class="pildora" placeholder="Nombre del Sensor" required>
+        </div>
+      </section>
 
-      <li class="item-lista">
-        <input class="linea linea-min campo-num" id="humedad-min" type="text" inputmode="numeric" autocomplete="off"
-               data-sufijo="%" data-max="100" placeholder="Valor Min." required>
+      <section class="panel">
+        <span class="punto-panel"></span>
+        <h2 class="subtitulo">Valores Predeterminados</h2>
 
-        <input class="linea linea-max campo-num" id="humedad-max" type="text" inputmode="numeric" autocomplete="off"
-               data-sufijo="%" data-max="100" placeholder="Valor Max" required>
-      </li>
+        <div class="fila-valor">
+          <span class="punto"></span>
+          <div class="pildora etiqueta-valor">Humedad</div>
+        </div>
+        <div class="par-limites">
+          <input type="text" id="humedad-min" class="pildora campo-num" data-sufijo="%" data-max="100" placeholder="Valor Min." inputmode="numeric" autocomplete="off" required>
+          <input type="text" id="humedad-max" class="pildora campo-num" data-sufijo="%" data-max="100" placeholder="Valor Max" inputmode="numeric" autocomplete="off" required>
+        </div>
 
-      <li class="item-lista">
-        <div class="marca"></div>
-        <div class="linea etiqueta-valor">Temperatura</div>
-      </li>
+        <div class="fila-valor">
+          <span class="punto"></span>
+          <div class="pildora etiqueta-valor">Temperatura</div>
+        </div>
+        <div class="par-limites">
+          <input type="text" id="temperatura-min" class="pildora campo-num" data-sufijo="°C" data-max="40" placeholder="Valor Min." inputmode="numeric" autocomplete="off" required>
+          <input type="text" id="temperatura-max" class="pildora campo-num" data-sufijo="°C" data-max="40" placeholder="Valor Max" inputmode="numeric" autocomplete="off" required>
+        </div>
 
-      <li class="item-lista">
-        <input class="linea linea-min campo-num" id="temperatura-min" type="text" inputmode="numeric" autocomplete="off"
-               data-sufijo="°C" data-max="40"  placeholder="Valor Min." required>
+        <div class="fila-valor">
+          <span class="punto"></span>
+          <div class="pildora etiqueta-valor">Conductividad</div>
+        </div>
+        <div class="par-limites">
+          <input type="text" id="conductividad-min" class="pildora campo-num" data-sufijo="S" placeholder="Valor Min." inputmode="numeric" autocomplete="off" required>
+          <input type="text" id="conductividad-max" class="pildora campo-num" data-sufijo="S" placeholder="Valor Max" inputmode="numeric" autocomplete="off" required>
+        </div>
+      </section>
 
-        <input class="linea linea-max campo-num" id="temperatura-max" type="text" inputmode="numeric" autocomplete="off"
-               data-sufijo="°C" placeholder="Valor Max" required>
-      </li>
-
-      <li class="item-lista">
-        <div class="marca"></div>
-        <div class="linea etiqueta-valor">Conductividad</div>
-      </li>
-
-      <li class="item-lista">
-        <input class="linea linea-min campo-num" id="conductividad-min" type="text" inputmode="numeric" autocomplete="off"
-               data-sufijo="S" placeholder="Valor Min." required>
-
-        <input class="linea linea-max campo-num" id="conductividad-max" type="text" inputmode="numeric" autocomplete="off"
-               data-sufijo="S" placeholder="Valor Max" required>
-      </li>
-    </ul>
     </div>
 
-    <button type="submit" class="enlace-boton">
-      <div class="boton">
-        <div class="texto-boton">Guardar</div>
-        <div class="punto-boton"></div>
-      </div>
-    </button>
-
+    <div class="zona-guardar">
+      <button type="submit" class="boton-guardar">
+        <span class="texto-boton">Guardar</span>
+        <span class="punto-boton"></span>
+      </button>
+    </div>
   </form>
+
   <script src="Datos.js"></script>
   <script src="lista.js"></script>
 </body>

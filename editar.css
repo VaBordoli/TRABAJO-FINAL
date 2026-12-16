@@ -92,6 +92,7 @@ body {
 }
 
 .fila-campo {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -141,10 +142,13 @@ body {
 }
 
 .candado {
+  position: absolute;
+  left: calc(50% + 89px);
+  top: 50%;
+  transform: translateY(-50%);
   width: 26px;
   height: 26px;
   color: var(--color-barra);
-  flex-shrink: 0;
 }
 
 .par-limites {
