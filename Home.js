@@ -87,9 +87,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function nombreDelCampo(idDispositivo) {
     let nombre = idDispositivo;
-    campos.forEach(function (campo) {
-      if (campo.id_dispositivo === idDispositivo) {
-        nombre = campo.nombre;
+    campos.forEach(function (c) {
+      if (c.id_dispositivo === idDispositivo) {
+        nombre = c.nombre;
       }
     });
     return nombre;
@@ -141,24 +141,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function abrirModal(notificacion) {
     const detalles = [
-      ['Parcela', nombreDelCampo(notificacion.id_dispositivo)],
-      ['Fecha y hora', notificacion.dia_hora],
-      ['Variable', notificacion.variable],
-      ['Valor', notificacion.valor],
-      ['Mensaje', notificacion.mensaje]
+      { titulo: 'Parcela', valor: nombreDelCampo(notificacion.id_dispositivo) },
+      { titulo: 'Fecha y hora', valor: notificacion.dia_hora },
+      { titulo: 'Variable', valor: notificacion.variable },
+      { titulo: 'Valor', valor: notificacion.valor },
+      { titulo: 'Mensaje', valor: notificacion.mensaje }
     ];
 
     datosModal.replaceChildren();
-    detalles.forEach(function (par) {
-      const dt = document.createElement('dt');
-      dt.textContent = par[0];
-      const dd = document.createElement('dd');
-      if (par[1] === null || par[1] === undefined || par[1] === '') {
-        dd.textContent = '—';
+    detalles.forEach(function (detalle) {
+      const titulo = document.createElement('dt');
+      titulo.textContent = detalle.titulo;
+      const dato = document.createElement('dd');
+      if (detalle.valor === null || detalle.valor === undefined || detalle.valor === '') {
+        dato.textContent = '—';
       } else {
-        dd.textContent = par[1];
+        dato.textContent = detalle.valor;
       }
-      datosModal.append(dt, dd);
+      datosModal.append(titulo, dato);
     });
     modal.hidden = false;
   }
