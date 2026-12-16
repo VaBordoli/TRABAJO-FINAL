@@ -31,6 +31,8 @@
 
 .enlace-boton {
   width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .enlace-boton .boton {
