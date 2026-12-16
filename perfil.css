@@ -248,3 +248,8 @@ html, body {
   color: var(--color-texto);
   cursor: pointer;
 }
+
+modal-input::placeholder {
+  color: var(--color-texto);
+}
+
