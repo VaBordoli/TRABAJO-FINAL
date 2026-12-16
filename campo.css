@@ -67,28 +67,24 @@ html, body {
   background: var(--color-panel);
 }
 
-.tarjeta {
+.fila-tarjetas {
   position: absolute;
   top: 42%;
-  width: 24%;
+  left: 7%;
+  width: 86%;
   height: 44%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.tarjeta {
+  width: 24%;
+  height: 100%;
   border-radius: min(2.7vw, 4.8vh);
   background: var(--color-panel);
   text-align: center;
   font-size: min(3.3vw, 5.9vh);
   color: var(--color-texto-claro);
-}
-
-.tarjeta:nth-child(1) {
-  left: 7%;
-}
-
-.tarjeta:nth-child(2) {
-  left: 38%;
-}
-
-.tarjeta:nth-child(3) {
-  left: 69%;
 }
 
 .tarjeta .titulo {
