@@ -22,11 +22,19 @@ html, body {
   font-size: 4vh;
 }
 
-.lista {
+.listas {
   position: absolute;
   top: 24%;
+  left: 12%;
+  width: 76%;
   height: 59%;
-  width: 33.39%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.lista {
+  height: 100%;
+  width: 44%;
   margin: 0;
   padding: 2.5% 5%;
   list-style: none;
@@ -35,9 +43,6 @@ html, body {
   display: flex;
   flex-direction: column;
 }
-
-.lista-izq { left: 12.17%; }
-.lista-der { left: 54.61%; }
 
 .lista::before {
   content: "";
